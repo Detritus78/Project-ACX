@@ -720,6 +720,7 @@ namespace ACE.Server.Managers
                 ("surface_bonus_xp", new Property<double>(0.25, "Project ACX: extra kill experience outside dungeons; 0.25 = 25% more (ClassicACE)")),
                 ("acx_tar_decay_delay", new Property<double>(120, "Project ACX: T.A.R.: seconds after a camp was last used before it starts to recover (ClassicACE)")),
                 ("acx_tar_decay_seconds", new Property<double>(300, "Project ACX: T.A.R.: seconds to recover one interaction on Type, Area and turn-in camps (ClassicACE)")),
+                ("acx_tar_type_decay_seconds", new Property<double>(130, "Project ACX: T.A.R.: seconds to recover one interaction on a Type camp: 130 = a fully farmed type (acx_tar_type_interactions 2000) back in about 3 days (JJ 2026-11-27; was acx_tar_decay_seconds' 300, about 7 days)")),
                 ("acx_tar_rest_decay_seconds", new Property<double>(3, "Project ACX: T.A.R.: seconds to recover one interaction on the Rest camp (ClassicACE)")),
                 ("allegiance_passup_multiplier", new Property<double>(1.0, "Project ACX: multiplies allegiance pass-up experience; 3.0 = ClassicACE's 3x pass-up")),
                 ("acx_melee_reach", new Property<double>(1.5, "Project ACX: how far from a target (metres, edge to edge) a player's melee swing starts without running in first. ACE's 4 relies on the client sliding the attacker in, which AC:Unreal doesn't do for your own character")),

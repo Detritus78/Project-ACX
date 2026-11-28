@@ -72,7 +72,10 @@ namespace ACE.Server.Managers
             _ => PropertyManager.GetLong("acx_tar_area_interactions").Item,
         };
 
-        private static double DecaySeconds(string key) => PropertyManager.GetDouble(key == RestKey ? "acx_tar_rest_decay_seconds" : "acx_tar_decay_seconds").Item;
+        // Project ACX: the Type camp recovers on its own clock (JJ 2026-11-27: "I want the recovery for type to be around 3
+        // days.. one weeks seems extreme"); Area and turn-in camps keep acx_tar_decay_seconds
+        private static double DecaySeconds(string key) => PropertyManager.GetDouble(key == RestKey ? "acx_tar_rest_decay_seconds"
+            : key.StartsWith('T') ? "acx_tar_type_decay_seconds" : "acx_tar_decay_seconds").Item;
 
         private static double DecayDelay => PropertyManager.GetDouble("acx_tar_decay_delay").Item;
 

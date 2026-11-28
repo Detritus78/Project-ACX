@@ -1,3 +1,4 @@
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
@@ -28,7 +29,7 @@ namespace ACE.Server.Network.Handlers
         {
             string clientString = message.Payload.ReadString16L();
 
-            if (clientString != session.Account)
+            if (!string.Equals(clientString, session.Account, StringComparison.OrdinalIgnoreCase))
                 return;
 
             if (ServerManager.ShutdownInProgress)
@@ -195,6 +196,8 @@ namespace ACE.Server.Network.Handlers
                 session.SendCharacterError(CharacterError.LogonServerFull);
         }
 
+        // Project ACX: the account-name checks here (create, delete, enter) ignore capitals, as login does (2026-11-28: Brokk's
+        // client began sending "brokk" and every Enter was refused with "You do not own this character")
         [GameMessage(GameMessageOpcode.CharacterEnterWorld, SessionState.AuthConnected)]
         public static void CharacterEnterWorld(ClientMessage message, Session session)
         {
@@ -208,7 +211,7 @@ namespace ACE.Server.Network.Handlers
                 return;
             }
 
-            if (clientString != session.Account)
+            if (!string.Equals(clientString, session.Account, StringComparison.OrdinalIgnoreCase))
             {
                 session.SendCharacterError(CharacterError.EnterGameCharacterNotOwned);
                 return;
@@ -288,7 +291,7 @@ namespace ACE.Server.Network.Handlers
                 return;
             }
 
-            if (clientString != session.Account)
+            if (!string.Equals(clientString, session.Account, StringComparison.OrdinalIgnoreCase))
             {
                 session.SendCharacterError(CharacterError.Delete);
                 return;

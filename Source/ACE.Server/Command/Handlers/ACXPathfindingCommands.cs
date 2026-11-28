@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using ACE.Entity.Enum;
 using ACE.Server.Network;
@@ -15,7 +16,7 @@ namespace ACE.Server.Command.Handlers
     {
         [CommandHandler("acxmeshbuild", AccessLevel.Admin, CommandHandlerFlag.None, 1,
             "Builds pathfinding navmeshes in the background, one dungeon at a time. all: every dungeon landblock that has no mesh yet (all force: rebuild every one). here: rebuild the dungeon you are in.",
-            "all [force] | here | status | stop")]
+            "all [force] | here | lb <hex>... | status | stop")]
         public static void HandleAcxMeshBuild(Session session, params string[] parameters)
         {
             void report(string message) => CommandHandlerHelper.WriteOutputInfo(session, message);
@@ -52,6 +53,21 @@ namespace ACE.Server.Command.Handlers
                     report(startMessage);
                     return;
 
+                case "lb":
+                    // Project ACX: /acxmeshbuild lb <hex>...: rebuild the named dungeon landblocks (from the console too)
+                    var named = new List<ushort>();
+                    foreach (var arg in parameters.Skip(1))
+                        if (ushort.TryParse(arg, System.Globalization.NumberStyles.HexNumber, null, out var lb) && DungeonLandblocks.IsDungeon(lb))
+                            named.Add(lb);
+                    if (named.Count == 0)
+                    {
+                        report("Usage: /acxmeshbuild lb <dungeon landblock hex> [...]");
+                        return;
+                    }
+                    MeshBuildJob.Start($"landblocks {string.Join(" ", named.Select(l => l.ToString("X4")))}", () => named, true, jobReport, out startMessage);
+                    report(startMessage);
+                    return;
+
                 case "status":
                     report(MeshBuildJob.Status());
                     report($"Pathfinding is {(Pathfinder.Enabled ? "ON" : "OFF")} (/modifybool pathfinding true|false). {Pathfinder.LoadedLandblockCount} landblocks have meshes in memory, {Pathfinder.FailedBuilds.Count} builds failed since the server started. Meshes: {Pathfinder.MeshDirectory}");
@@ -62,7 +78,7 @@ namespace ACE.Server.Command.Handlers
                     return;
 
                 default:
-                    report("Usage: /acxmeshbuild all [force] | here | status | stop");
+                    report("Usage: /acxmeshbuild all [force] | here | lb <hex>... | status | stop");
                     return;
             }
         }
