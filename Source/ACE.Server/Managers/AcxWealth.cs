@@ -240,7 +240,9 @@ namespace ACE.Server.Managers
             {
                 foreach (var note in player.GetAllPossessions().Where(i => i.ItemType == ItemType.PromissoryNote).ToList())
                 {
-                    var value = (long)(note.Value ?? 0) * (note.StackSize ?? 1);
+                    // a stack's Value is already the whole stack's (SetStackSize): Value x StackSize paid a stack of N notes N
+                    // times over (JJ 2026-11-29: two 50,000 notes deposited 200,000). Unit value x count, or Value for one note.
+                    var value = note.StackUnitValue.HasValue ? (long)note.StackUnitValue.Value * (note.StackSize ?? 1) : (long)(note.Value ?? 0);
                     if (value > 0 && player.TryConsumeFromInventoryWithNetworking(note))
                         pyreals += value;
                 }
@@ -308,6 +310,7 @@ namespace ACE.Server.Managers
                 parts.Add($"{pyreals:N0} pyreals");
             }
             parts.AddRange(deposited.Select(d => $"{d.Value:N0} {CurrencyName(d.Key, d.Value)}"));
+            log.Info($"[BANK] {player.Name} deposited {string.Join(", ", parts)}; balance {GetBalance(player):N0}");
             return $"Deposited {string.Join(", ", parts)}. {Balance(player)}";
         }
 
