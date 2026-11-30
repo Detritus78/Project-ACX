@@ -140,8 +140,15 @@ namespace ACE.Server.Managers
         public static void CheckLeader(Board board)
         {
             var top = GetTop(board);
-            if (top.Count > 0)
-                OnNewLeader(board, top[0].Name);
+            if (top.Count == 0)
+                return;
+
+            // a tie keeps the current leader: tied players come back in no fixed order, so anyone else's death (or a
+            // relog) flipped the top spot between them and announced it (JJ 2026-11-29: Eitri and Gunnar tied at 14)
+            if (leaders.TryGetValue(board, out var current) && top.Any(t => t.Name == current && t.Value == top[0].Value))
+                return;
+
+            OnNewLeader(board, top[0].Name);
         }
 
         public static void OnNewLeader(Board board, string name)
@@ -160,7 +167,7 @@ namespace ACE.Server.Managers
             {
                 Board.Wealth => $"{name} is now the wealthiest in Dereth!",
                 Board.Jobs => $"{name} has now done more town jobs than anyone in Dereth!",
-                Board.Deaths => $"{name} has now died more than anyone in Dereth. Be careful out there!",
+                Board.Deaths => null,   // not announced: AC:Unreal read "<name> has now died..." as that player dying and stopped their plugins (JJ 2026-11-29)
                 Board.Monsters => $"{name} are now the deadliest monsters in Dereth!",
                 Board.Explored => $"{name} has now explored more of Dereth than anyone!",
                 _ => null,
