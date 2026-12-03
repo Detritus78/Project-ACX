@@ -104,6 +104,9 @@ namespace ACE.Entity.Enum.Properties
         AcxAuraScript                    = 30001,
         AcxAuraScript2                   = 30002,
         AcxAuraScript3                   = 30003,
+        // sent with the bomb's appraisal (JJ 2026-11-30: "yes send the bomb tier with the appraisal"), so a client plugin can
+        // work out the vulnerability the bomb leaves (Tank's weapon choice); no client window shows it
+        [AssessmentProperty]
         AcxBombTier                      = 30004,   // an Alchemist's bomb: the loot tier it dropped at, which sets its debuff (AcxBombWcids.GetDebuffSpell)
     }
 

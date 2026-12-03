@@ -120,6 +120,10 @@ namespace ACE.Server.WorldObjects
             // the player sees themselves more see-through than others see them
             Translucency = ghost ? AcxGhostSelfTranslucency : null;
             Session?.Network.EnqueueSend(new GameMessageUpdateObject(this));
+            // the client rebuilds its own character from that refresh with no stats (0/0 vitals, vitals bars reset,
+            // a use left hanging; JJ and Fiornos 2026-12-03): send the full character again, as login does
+            if (Session != null)
+                Session.Network.EnqueueSend(new GameEventPlayerDescription(Session));
             Translucency = ghost ? AcxGhostTranslucency : null;
             EnqueueBroadcastPhysicsState();
             EnqueueBroadcast(false, new GameMessageUpdateObject(this));

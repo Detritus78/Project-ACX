@@ -2174,9 +2174,13 @@ namespace ACE.Server.Managers
             var stance = MotionStance.Magic;
             var windups = spell.Formula.WindupGestures.Where(g => g != MotionCommand.Invalid && (uint)g != 0x80000000u)
                 .Sum(g => MotionTable.GetAnimationLength(p.MotionTableId, stance, g, Player.CastSpeed));
+            // Project ACX: load the components first (the talisman sets the cast gesture), and use Player_Magic.FinishCast's
+            // recoil: 1.0 s for NPK, the gesture-to-Ready animation for PK (FastTick)
+            if (spell.Formula.CastGesture == MotionCommand.Invalid)
+                spell.Formula.GetMonsterFormula();
             var gesture = spell.Formula.CastGesture == MotionCommand.Invalid ? MotionCommand.Ready : spell.Formula.CastGesture;
             var cast = MotionTable.GetAnimationLength(p.MotionTableId, stance, gesture, Player.CastSpeed);
-            var back = MotionTable.GetAnimationLength(p.MotionTableId, stance, gesture, MotionCommand.Ready);
+            var back = p.FastTick ? MotionTable.GetAnimationLength(p.MotionTableId, stance, gesture, MotionCommand.Ready) : 1.0;
             return (windups + cast + back, windups + cast);
         }
 
