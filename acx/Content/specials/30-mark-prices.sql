@@ -30,7 +30,6 @@ INSERT INTO acx_mark_price VALUES
     (45514, 50, 1),     -- Black Skull of Xikma Gem: Undead slayer +50%
     (45513, 50, 1),     -- Spectral Skull Gem: Skeleton slayer +50%
     (45516, 15, 1),      -- Lucky White Rabbit's Foot Gem: damage range 20% tighter, one per weapon
-    (20908, 50, 0),     -- Major Prismatic Stone: turns a plain Isparian weapon Shimmering (kept when used, attuned)
     (30092, 2, 0),      -- Infinite Ivory: unattunes quest items (attuned Isparians: hand one to a tinker), never used up
     (30093, 2, 0);      -- Infinite Leather: makes an item Retained, never used up
 
@@ -38,9 +37,12 @@ DELETE p FROM weenie_properties_int p JOIN acx_mark_price m ON m.class_Id = p.ob
 INSERT INTO weenie_properties_int (object_Id, type, value) SELECT class_Id, 19, price FROM acx_mark_price;                     -- Value
 INSERT INTO weenie_properties_int (object_Id, type, value) SELECT class_Id, 15, price FROM acx_mark_price WHERE stackable;     -- StackUnitValue
 
--- also sold: the Major Prismatic Stone, which nothing in the world gives out (JJ 2026-11-16: "Lets make it purchasable")
+-- no longer sold: the Major Prismatic Stone (sold 2026-11-16 as "nothing gives it out"; wrong: Josef in Martine's dungeon
+-- gives Gaerlan's Key, its Singularity Chest holds Unfashioned Prismatic Stones, and an Intricate Carving Tool makes the
+-- Major one. JJ 2026-12-04: "that should be removed"). Its value goes back to retail's 0.
 DELETE FROM weenie_properties_create_list WHERE object_Id = 45501 AND destination_Type = 4 AND weenie_Class_Id = 20908;
-INSERT INTO weenie_properties_create_list (object_Id, destination_Type, weenie_Class_Id, stack_Size, palette, shade, try_To_Bond) VALUES (45501, 4, 20908, -1, 0, 0, 0);
+UPDATE weenie_properties_int SET value = 0 WHERE object_Id = 20908 AND type = 19;
+
 -- and retail's Infinite Ivory and Infinite Leather (JJ 2026-12-04: "add infinite ivory and leather to the acx mark seller").
 -- Sold as themselves, tradable like the dyes, not as attuned copies: the ivory and leather recipes are picked by the
 -- item's exact class (RecipeManager_New), so a copy would do nothing.
