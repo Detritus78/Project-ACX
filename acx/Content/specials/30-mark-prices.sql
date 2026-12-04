@@ -30,7 +30,9 @@ INSERT INTO acx_mark_price VALUES
     (45514, 50, 1),     -- Black Skull of Xikma Gem: Undead slayer +50%
     (45513, 50, 1),     -- Spectral Skull Gem: Skeleton slayer +50%
     (45516, 15, 1),      -- Lucky White Rabbit's Foot Gem: damage range 20% tighter, one per weapon
-    (20908, 50, 0);     -- Major Prismatic Stone: turns a plain Isparian weapon Shimmering (kept when used, attuned)
+    (20908, 50, 0),     -- Major Prismatic Stone: turns a plain Isparian weapon Shimmering (kept when used, attuned)
+    (30092, 25, 0),     -- Infinite Ivory: unattunes quest items (attuned Isparians: hand one to a tinker), never used up
+    (30093, 25, 0);     -- Infinite Leather: makes an item Retained, never used up
 
 DELETE p FROM weenie_properties_int p JOIN acx_mark_price m ON m.class_Id = p.object_Id WHERE p.type = 19 OR (p.type = 15 AND m.stackable);
 INSERT INTO weenie_properties_int (object_Id, type, value) SELECT class_Id, 19, price FROM acx_mark_price;                     -- Value
@@ -39,5 +41,11 @@ INSERT INTO weenie_properties_int (object_Id, type, value) SELECT class_Id, 15, 
 -- also sold: the Major Prismatic Stone, which nothing in the world gives out (JJ 2026-11-16: "Lets make it purchasable")
 DELETE FROM weenie_properties_create_list WHERE object_Id = 45501 AND destination_Type = 4 AND weenie_Class_Id = 20908;
 INSERT INTO weenie_properties_create_list (object_Id, destination_Type, weenie_Class_Id, stack_Size, palette, shade, try_To_Bond) VALUES (45501, 4, 20908, -1, 0, 0, 0);
+-- and retail's Infinite Ivory and Infinite Leather (JJ 2026-12-04: "add infinite ivory and leather to the acx mark seller").
+-- Sold as themselves, tradable like the dyes, not as attuned copies: the ivory and leather recipes are picked by the
+-- item's exact class (RecipeManager_New), so a copy would do nothing.
+DELETE FROM weenie_properties_create_list WHERE object_Id = 45501 AND destination_Type = 4 AND weenie_Class_Id IN (30092, 30093);
+INSERT INTO weenie_properties_create_list (object_Id, destination_Type, weenie_Class_Id, stack_Size, palette, shade, try_To_Bond) VALUES
+    (45501, 4, 30092, -1, 0, 0, 0), (45501, 4, 30093, -1, 0, 0, 0);
 
 DROP TEMPORARY TABLE acx_mark_price;
