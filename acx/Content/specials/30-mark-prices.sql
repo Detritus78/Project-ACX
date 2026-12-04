@@ -31,8 +31,8 @@ INSERT INTO acx_mark_price VALUES
     (45513, 50, 1),     -- Spectral Skull Gem: Skeleton slayer +50%
     (45516, 15, 1),      -- Lucky White Rabbit's Foot Gem: damage range 20% tighter, one per weapon
     (20908, 50, 0),     -- Major Prismatic Stone: turns a plain Isparian weapon Shimmering (kept when used, attuned)
-    (30092, 25, 0),     -- Infinite Ivory: unattunes quest items (attuned Isparians: hand one to a tinker), never used up
-    (30093, 25, 0);     -- Infinite Leather: makes an item Retained, never used up
+    (30092, 2, 0),      -- Infinite Ivory: unattunes quest items (attuned Isparians: hand one to a tinker), never used up
+    (30093, 2, 0);      -- Infinite Leather: makes an item Retained, never used up
 
 DELETE p FROM weenie_properties_int p JOIN acx_mark_price m ON m.class_Id = p.object_Id WHERE p.type = 19 OR (p.type = 15 AND m.stackable);
 INSERT INTO weenie_properties_int (object_Id, type, value) SELECT class_Id, 19, price FROM acx_mark_price;                     -- Value
