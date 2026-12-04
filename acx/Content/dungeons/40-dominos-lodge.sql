@@ -23,3 +23,10 @@ INSERT INTO weenie_properties_string (object_Id, type, value) VALUES (7582, 16,
 DELETE FROM landblock_instance WHERE guid IN (0x7BD9D000, 0x7BC9D100);
 INSERT INTO landblock_instance (guid, weenie_Class_Id, obj_Cell_Id, origin_X, origin_Y, origin_Z, angles_W, angles_X, angles_Y, angles_Z, is_Link_Child)
 VALUES (0x7BC9D100, 7582, 0xBC9D003C, 180.756958, 87.178589, 1.105, 0.257846, 0, 0, 0.966186, 0);
+
+-- the landing: retail's destination (0x02EC0133 [40 0 0]) is outside that cell, a black void (JJ 2026-12-04: "its a black
+-- area"). Never placed in retail, so never fixed. Now the floor of the dungeon's first cell, 0x02EC0101 [40 -100 -12]
+-- (cell origin from client_cell_1.dat).
+UPDATE weenie_properties_position SET obj_Cell_Id = 0x02EC0101, origin_X = 40, origin_Y = -100, origin_Z = -11.995,
+    angles_W = 1, angles_X = 0, angles_Y = 0, angles_Z = 0
+WHERE object_Id = 7582 AND position_Type = 2;
