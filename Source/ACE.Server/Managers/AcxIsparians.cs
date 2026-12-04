@@ -54,7 +54,19 @@ namespace ACE.Server.Managers
                 }
             }
 
-            // the spell transfers: the spells, the count, and the item's spellcraft, lore and mana (never lowered)
+            if (CarryTransfers(from, to))
+                changed = true;
+
+            return changed;
+        }
+
+        /// <summary>
+        /// The spell transfers: the spells, the count, and the item's spellcraft, lore and mana (never lowered).
+        /// Also used for Atlans (AcxAtlans.CarryOver). Returns true if there were any.
+        /// </summary>
+        public static bool CarryTransfers(WorldObject from, WorldObject to)
+        {
+            var changed = false;
             if ((from.ExtraSpellsCount ?? 0) > 0 || from.ExtraSpellsList != null)
             {
                 foreach (var entry in (from.ExtraSpellsList ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))

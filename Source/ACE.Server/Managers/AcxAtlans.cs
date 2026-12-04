@@ -46,19 +46,26 @@ namespace ACE.Server.Managers
         }
 
         /// <summary>
-        /// Called when a recipe turns one item into another: an Atlan keeps its flavor through every stone change
+        /// Called when a recipe turns one item into another: an Atlan keeps its flavor and spell transfers through every stone change
         /// </summary>
         public static bool CarryOver(WorldObject from, WorldObject to)
         {
             if (from == null || to == null || !IsAtlan(from) || !IsAtlan(to))
                 return false;
 
+            var changed = false;
             var flavor = from.ImbuedEffect & Flavors;
-            if (flavor == 0)
-                return false;
+            if (flavor != 0)
+            {
+                SetFlavor(to, flavor);
+                changed = true;
+            }
 
-            SetFlavor(to, flavor);
-            return true;
+            // spell transfers carry too, as on Isparians (JJ 2026-12-03)
+            if (AcxIsparians.CarryTransfers(from, to))
+                changed = true;
+
+            return changed;
         }
 
         private static void SetFlavor(WorldObject wo, ImbuedEffectType flavor)
