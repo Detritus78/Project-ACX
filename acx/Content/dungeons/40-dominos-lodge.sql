@@ -16,10 +16,10 @@ INSERT INTO weenie_properties_string (object_Id, type, value) VALUES (7582, 1, '
 -- their own) bored the tunnel; the old folk of Cragstone killed it and sealed the way; nobody comes back: "leave it a mystery"
 DELETE FROM weenie_properties_string WHERE object_Id = 7582 AND type = 16;
 INSERT INTO weenie_properties_string (object_Id, type, value) VALUES (7582, 16,
-    'In the early years of Cragstone, a stonecutter named Domino swore the black rocks the golems shed were worth more than any gem. He dug his lodge into the hill above this beach, chasing a seam of them, until his pick broke into a tunnel no human hand had cut: round, warm, and lit by veins of magma. What had bored it came up after him. The burning wyrm scattered Domino and his lodge across the hill, and only the old folk of Cragstone, standing together on the beach, brought it down. Its carcass lies here in the surf to this day, and the way down now runs through its belly. Cragstone sealed it with wards that open only for the greatest of warriors. Many have gone through since. None has ever come back.');
+    'In the early years of Cragstone, a stonecutter named Domino swore the black rocks the golems shed were worth more than any gem. He built his lodge on this beach and dug beneath it, chasing a seam of them, until his pick broke into a tunnel no human hand had cut: round, warm, and lit by veins of magma. What had bored it came up after him. The burning wyrm scattered Domino and his lodge across the sand, and only the old folk of Cragstone, standing together on the beach, brought it down. Its carcass lies here in the surf to this day, and the way down now runs through its belly. Cragstone sealed it with wards that open only for the greatest of warriors. Many have gone through since. None has ever come back.');
 
 -- the placement: in the beached wyrm's belly on the shore (JJ 2026-12-04: "Right in the belly of the beast"; first placed
--- on the hill at 0xBD9D0031, guid 0x7BD9D000)
-DELETE FROM landblock_instance WHERE guid IN (0x7BD9D000, 0x7BC9D000);
+-- on the hill at 0xBD9D0031, guid 0x7BD9D000). 0x7BC9D100: the landblock's retail placements use 0x7BC9D000-006
+DELETE FROM landblock_instance WHERE guid IN (0x7BD9D000, 0x7BC9D100);
 INSERT INTO landblock_instance (guid, weenie_Class_Id, obj_Cell_Id, origin_X, origin_Y, origin_Z, angles_W, angles_X, angles_Y, angles_Z, is_Link_Child)
-VALUES (0x7BC9D000, 7582, 0xBC9D003C, 180.756958, 87.178589, 1.105, 0.257846, 0, 0, 0.966186, 0);
+VALUES (0x7BC9D100, 7582, 0xBC9D003C, 180.756958, 87.178589, 1.105, 0.257846, 0, 0, 0.966186, 0);
