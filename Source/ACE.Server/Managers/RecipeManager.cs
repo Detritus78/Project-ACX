@@ -1172,6 +1172,8 @@ namespace ACE.Server.Managers
 
             if (AcxAtlans.CarryOver(target, result))   // Project ACX: an Atlan keeps its flavor through stone changes
                 player.Session.Network.EnqueueSend(new GameMessageUpdateObject(result));
+            if (AcxIsparians.CarryOver(target, result))   // Project ACX: an Isparian keeps its imbue and spell transfers
+                player.Session.Network.EnqueueSend(new GameMessageUpdateObject(result));
 
             var modified = ModifyItem(player, recipe, source, target, result, success);
 
