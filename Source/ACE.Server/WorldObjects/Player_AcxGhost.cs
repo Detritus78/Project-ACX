@@ -122,8 +122,22 @@ namespace ACE.Server.WorldObjects
             Session?.Network.EnqueueSend(new GameMessageUpdateObject(this));
             // the client rebuilds its own character from that refresh with no stats (0/0 vitals, vitals bars reset,
             // a use left hanging; JJ and Fiornos 2026-12-03): send the full character again, as login does
+            // 12-05: sent at once it could still land first (UI queue vs the refresh's Smartbox queue, and it is many
+            // fragments), and the refresh then wiped it again (JJ: both characters 0/0 after a death): send it a second
+            // later, with the three vitals
             if (Session != null)
-                Session.Network.EnqueueSend(new GameEventPlayerDescription(Session));
+            {
+                var later = new ActionChain();
+                later.AddDelaySeconds(1.0);
+                later.AddAction(this, () =>
+                {
+                    if (Session == null) return;
+                    Session.Network.EnqueueSend(new GameEventPlayerDescription(Session));
+                    Session.Network.EnqueueSend(new GameMessagePrivateUpdateVital(this, Health),
+                        new GameMessagePrivateUpdateVital(this, Stamina), new GameMessagePrivateUpdateVital(this, Mana));
+                });
+                later.EnqueueChain();
+            }
             Translucency = ghost ? AcxGhostTranslucency : null;
             EnqueueBroadcastPhysicsState();
             EnqueueBroadcast(false, new GameMessageUpdateObject(this));
