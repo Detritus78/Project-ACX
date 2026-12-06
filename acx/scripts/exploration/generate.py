@@ -7,7 +7,13 @@ each dungeon's walkable spot farthest from its entrance. This turns the plan int
                                                 monsters, for the server (Managers/AcxExploration.cs, AcxContracts.cs)
   acx/Content/exploration/10-dungeon-markers.sql the marker weenie (900500) and one marker per dungeon
 Run: python3 acx/scripts/exploration/generate.py ~/acx-data/preview/Pathfinding/marker-plan.json
-     python3 acx/scripts/exploration/generate.py --monsters-only   (refresh only markers.json's monster lists)
+     python3 acx/scripts/exploration/generate.py --monsters-only   (refresh only markers.json's levels and monster lists)
+
+2026-12-06 (JJ: "lvl 80 contract in a lvl 200+ dungeon"; audit in ~/Work/ac/notes/contract-dungeon-audit-2026-12-06.md):
+the level is worked out here from what really spawns, no longer copied from marker-input.json. Both used to follow a
+chest's treasure profile (where_Create 72: its id is a treasure table, not a weenie) as if it were a generator, and
+the Legendary chests' tables 2002-2004 are also the High North Mountains outdoor generators' wcids, so 18 dungeons of
+level 200-300 read as 100 with outdoor kill targets that never spawn there.
 """
 import collections, json, os, statistics, subprocess, sys
 
@@ -31,9 +37,35 @@ weenies = {int(w): (int(t), n, int(lv)) for w, t, n, lv in query(
     "SELECT w.class_Id, w.type, IFNULL(n.value,''), IFNULL(l.value,0) FROM weenie w LEFT JOIN weenie_properties_string n ON n.object_Id=w.class_Id AND n.type=1 "
     "LEFT JOIN weenie_properties_int l ON l.object_Id=w.class_Id AND l.type=25;")}
 unattackable = {int(r[0]) for r in query("SELECT object_Id FROM weenie_properties_bool WHERE type=19 AND value=0;")}
-generators = collections.defaultdict(list)
-for o, w in query("SELECT object_Id, weenie_Class_Id FROM weenie_properties_generator;"):
-    generators[int(o)].append(int(w))
+# each generator's profiles in order: (wcid, how many it keeps out). Contain/Wield/Shop/Treasure profiles (where_Create
+# & 0x78) put items in or on the generator; their id isn't a weenie. RNG profiles (probability != -1) share the
+# generator's MaxGeneratedObjects (int 81) by ACE's adjusted chance (WorldObject_Generators.GetTotalProbability): a slot
+# with the same cumulative value as the one before it never spawns.
+gen_max = {int(o): int(v) for o, v in query("SELECT object_Id, value FROM weenie_properties_int WHERE type=81;")}
+raw = collections.defaultdict(list)
+for o, w, pr, mx, ini, wh in query("SELECT object_Id, weenie_Class_Id, probability, max_Create, init_Create, where_Create FROM weenie_properties_generator ORDER BY object_Id, id;"):
+    raw[int(o)].append((int(w), float(pr), int(mx), int(ini), int(wh)))
+generators = {}
+for o, profs in raw.items():
+    rng = [(w, pr, wh) for w, pr, mx, ini, wh in profs if pr != -1]
+    total, last, deltas = 0.0, 0.0, []
+    for w, pr, wh in rng:
+        if last > pr:
+            last = 0.0
+        deltas.append(pr - last)
+        total += pr - last
+        last = pr
+    out, k = [], 0
+    for w, pr, mx, ini, wh in profs:
+        if pr == -1:
+            n = mx if mx > 0 else max(ini, 1)
+        else:
+            n = gen_max.get(o, 1) * (deltas[k] / total if total > 0 else 0.0)
+            k += 1
+        if wh & 0x78 or n <= 0:
+            continue
+        out.append((w, n))
+    generators[o] = out
 # 2026-11-18: a generator tied to a game event (GeneratorEvent, string 34) only spawns while that event is on; 452 such
 # events are off (springbabies among them), so their monsters never appear: Shreth Hive's contracts asked for Carrion
 # Shrethlets (JJ's buddy: they only spawn in a certain season). Skip those generators.
@@ -46,40 +78,104 @@ placed = collections.defaultdict(list)
 for w, c in query(f"SELECT weenie_Class_Id, obj_Cell_Id >> 16 FROM landblock_instance WHERE (obj_Cell_Id >> 16) IN ({lbs});"):
     placed[int(c)].append(int(w))
 
-def spawns(wcid, depth=0):
+def hostile(wcid):
     t = weenies.get(wcid)
-    if not t or depth > 3:
+    return t and t[0] == 10 and 0 < t[2] < 999 and wcid not in unattackable and "Target Drudge" not in t[1]
+
+def spawns(wcid, weight=1.0, depth=0):
+    """(monster, expected number out) for one placed object and everything its generators keep out"""
+    if wcid not in weenies or depth > 5:
         return []
-    out = [wcid] if t[0] == 10 and t[2] > 0 and wcid not in unattackable else []
+    out = [(wcid, weight)] if hostile(wcid) else []
     if wcid in event_off:
         return out
-    for g in generators.get(wcid, []):
-        out += spawns(g, depth + 1)
+    for g, n in generators.get(wcid, []):
+        out += spawns(g, weight * n, depth + 1)
     return out
 
-def monsters(lb, level):
-    counts = collections.Counter(m for w in placed[lb] for m in spawns(w))
-    picks = [(w, n) for w, n in counts.items() if n >= 5 and level * 0.6 <= weenies[w][2] <= level * 1.6 + 10]
-    return [{"wcid": w, "name": weenies[w][1], "count": n} for w, n in sorted(picks, key=lambda x: -x[1])[:4]]
+def counts_of(lb):
+    c = collections.Counter()
+    for w in placed[lb]:
+        for m, n in spawns(w):
+            c[m] += n
+    return c
+
+# the lowest MinLevel (int 86) of the outdoor portals into each landblock (0 when one has none): a dungeon's level never
+# reads below it (the contract gem skips the portal's own check)
+portal_min = {}
+for dest, mn in query("SELECT p.obj_Cell_Id >> 16, IFNULL(m.value,0) FROM weenie_properties_position p JOIN weenie w ON w.class_Id=p.object_Id AND w.type=7 "
+                      "JOIN landblock_instance l ON l.weenie_Class_Id=p.object_Id AND (l.obj_Cell_Id >> 16) <> (p.obj_Cell_Id >> 16) "
+                      "LEFT JOIN weenie_properties_int m ON m.object_Id=p.object_Id AND m.type=86 WHERE p.position_Type=2;"):
+    dest, mn = int(dest), int(mn)
+    portal_min[dest] = min(portal_min.get(dest, mn), mn)
+
+# kill targets that aren't on the way from the contract gem's drop point: behind quest/level-gated inner portals, or in
+# another wing of a shared landblock with its own outdoor portal (audit 2026-12-06). Where some are, only those listed
+# here are kill targets (the audit had no way-in check for other monsters there); [] = exploration only.
+ONLY_TARGETS = {
+    "0045": [], "0195": [], "594E": [], "0075": [],            # Stirring Shadow, Xi Ru's Chapel, Deep Caves, Grael's Chamber
+    "536D": [], "004E": [],                                    # Nuhmudira's Dungeon, Vault of Eternal Slumber (8% reachable)
+    "007B": ["Acolyte of Storms"],                             # Tanada House of Storms (Breath and Wind are behind a quest)
+    "006E": ["Void Knight", "Twisted Shadow", "Wretched"],     # Empyrean Workshop (Incendiary Knight is behind a quest)
+    "6449": ["Dark Revenant"],                                 # Dragon's Power (the rest live in other wings)
+    "0033": ["Miasma"],                                        # Icy Hideout (the golems live in the Coral Caves wing)
+    "0048": ["Abhorrent Eater", "Viamontian Tribune", "Adept of Acid"],   # Viamontian Direlands Mine
+    "00EE": ["Drudge Mystic", "Drudge Bloodletter"],           # Cave (Peerless/Ascendant are in Under Drudge Fort)
+    "0087": ["Faisi Sclavus Lord", "Sata Sclavus Lord"],       # Ikzisik Tika Ri Zikma
+}
+# levels set by hand where the landblock's whole population misleads (the part you reach is another level)
+LEVEL_FIXED = {"536D": 25,    # Nuhmudira's Dungeon: 15-30 before the level-120 bookcase
+               "0193": 15}    # Knath Lair: its 80-100 K'naths are behind locked (Lockpick 300) doors
+
+def level_of(lb_hex, old):
+    lb = int(lb_hex, 16)
+    if lb_hex.upper() in LEVEL_FIXED:
+        return LEVEL_FIXED[lb_hex.upper()]
+    c = counts_of(lb)
+    total = sum(c.values())
+    if total >= 1:
+        acc, med = 0.0, 0
+        for m in sorted(c, key=lambda m: weenies[m][2]):
+            acc += c[m]
+            if acc >= total / 2:
+                med = weenies[m][2]
+                break
+    else:
+        med = min(old, 275)   # no monsters: exploration only
+    return max(med, portal_min.get(lb, 0))
+
+def monsters(lb_hex, level):
+    lb = int(lb_hex, 16)
+    only = ONLY_TARGETS.get(lb_hex.upper())
+    c = counts_of(lb)
+    picks = [(w, n) for w, n in c.items() if n >= 5 and (only is None or weenies[w][1] in only) and level * 0.6 <= weenies[w][2] <= level * 1.6 + 10]
+    return [{"wcid": w, "name": weenies[w][1], "count": round(n)} for w, n in sorted(picks, key=lambda x: -x[1])[:4]]
 
 if MONSTERS_ONLY:
-    changed = 0
+    changed, relevel = 0, []
     for d in ok:
-        new = monsters(int(d["landblock"], 16), d["level"])
+        lv = level_of(d["landblock"], d["level"])
+        if lv != d["level"]:
+            relevel.append((d["name"], d["level"], lv))
+        d["level"] = lv
+        new = monsters(d["landblock"], lv)
         if [m["wcid"] for m in new] != [m["wcid"] for m in d["monsters"]]:
             changed += 1
         d["monsters"] = new
     json.dump(ok, open(os.path.join(out_dir, "markers.json"), "w"), indent=1)
-    print(f"monster lists refreshed: {changed} of {len(ok)} dungeons changed, {sum(1 for d in ok if not d['monsters'])} with none (exploration-only)")
+    for n, a, b in sorted(relevel, key=lambda x: -abs(x[2] - x[1])):
+        print(f"  level {a:>4} -> {b:>4}  {n}")
+    print(f"refreshed: {len(relevel)} levels and {changed} monster lists changed of {len(ok)} dungeons, {sum(1 for d in ok if not d['monsters'])} with no kill targets (exploration-only)")
     sys.exit(0)
 
 entrances = {e["landblock"]: e for e in json.load(open(os.path.join(os.path.dirname(os.path.expanduser(sys.argv[1])), "marker-input.json")))}
 dungeons = []
 for d in ok:
     e = entrances[d["landblock"]]
+    d["level"] = level_of(d["landblock"], d["level"])
     dungeons.append({"landblock": d["landblock"], "name": d["name"], "level": d["level"], "distance": round(d["distance"]),
                      "entrance": {"cell": e["cell"], "x": e["x"], "y": e["y"], "z": e["z"]},
-                     "monsters": monsters(int(d["landblock"], 16), d["level"])})
+                     "monsters": monsters(d["landblock"], d["level"])})
 json.dump(dungeons, open(os.path.join(out_dir, "markers.json"), "w"), indent=1)
 
 # markers the plan put past a dungeon's exit portal (the dead end behind it), so walking to them ports you out: moved

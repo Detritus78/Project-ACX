@@ -36,7 +36,7 @@
  {
   "landblock": "0002",
   "name": "Viamontian Garrison",
-  "level": 70,
+  "level": 80,
   "distance": 450,
   "entrance": {
    "cell": 131620,
@@ -70,7 +70,7 @@
  {
   "landblock": "0004",
   "name": "Northern Power Forge",
-  "level": 80,
+  "level": 85,
   "distance": 548,
   "entrance": {
    "cell": 262400,
@@ -90,14 +90,14 @@
     "count": 40
    },
    {
-    "wcid": 10798,
-    "name": "Ethereal Rift",
-    "count": 13
-   },
-   {
     "wcid": 10789,
     "name": "Terebrous Hollow Minion",
-    "count": 13
+    "count": 29
+   },
+   {
+    "wcid": 10825,
+    "name": "Virindi Observer",
+    "count": 14
    }
   ]
  },
@@ -172,7 +172,7 @@
  {
   "landblock": "0008",
   "name": "Defiled Temple Lower Wing",
-  "level": 55,
+  "level": 50,
   "distance": 138,
   "entrance": {
    "cell": 524644,
@@ -636,6 +636,11 @@
   },
   "monsters": [
    {
+    "wcid": 34014,
+    "name": "Tanada Nanjou Shou-jen",
+    "count": 38
+   },
+   {
     "wcid": 31004,
     "name": "Tukora Sentinel",
     "count": 33
@@ -649,18 +654,13 @@
     "wcid": 31003,
     "name": "Tukora Commander",
     "count": 19
-   },
-   {
-    "wcid": 34014,
-    "name": "Tanada Nanjou Shou-jen",
-    "count": 19
    }
   ]
  },
  {
   "landblock": "002B",
   "name": "Egg Orchard",
-  "level": 185,
+  "level": 160,
   "distance": 408,
   "entrance": {
    "cell": 2818929,
@@ -670,13 +670,13 @@
   },
   "monsters": [
    {
-    "wcid": 31005,
-    "name": "Olthoi Ripper",
-    "count": 64
-   },
-   {
     "wcid": 34014,
     "name": "Tanada Nanjou Shou-jen",
+    "count": 128
+   },
+   {
+    "wcid": 31005,
+    "name": "Olthoi Ripper",
     "count": 64
    },
    {
@@ -714,13 +714,13 @@
     "count": 34
    },
    {
-    "wcid": 31015,
-    "name": "Mu-miyah Sentinel",
-    "count": 10
-   },
-   {
     "wcid": 34014,
     "name": "Tanada Nanjou Shou-jen",
+    "count": 20
+   },
+   {
+    "wcid": 31015,
+    "name": "Mu-miyah Sentinel",
     "count": 10
    }
   ]
@@ -728,7 +728,7 @@
  {
   "landblock": "002D",
   "name": "Dark Design",
-  "level": 185,
+  "level": 175,
   "distance": 145,
   "entrance": {
    "cell": 2950003,
@@ -738,6 +738,11 @@
   },
   "monsters": [
    {
+    "wcid": 34014,
+    "name": "Tanada Nanjou Shou-jen",
+    "count": 98
+   },
+   {
     "wcid": 31009,
     "name": "Mosswart Worshipper",
     "count": 49
@@ -745,11 +750,6 @@
    {
     "wcid": 31010,
     "name": "Mosswart Elder",
-    "count": 49
-   },
-   {
-    "wcid": 34014,
-    "name": "Tanada Nanjou Shou-jen",
     "count": 49
    },
    {
@@ -772,6 +772,11 @@
   },
   "monsters": [
    {
+    "wcid": 34014,
+    "name": "Tanada Nanjou Shou-jen",
+    "count": 48
+   },
+   {
     "wcid": 31016,
     "name": "Agitated Phyntos Wasp",
     "count": 28
@@ -779,11 +784,6 @@
    {
     "wcid": 31017,
     "name": "Kirit Zefir",
-    "count": 24
-   },
-   {
-    "wcid": 34014,
-    "name": "Tanada Nanjou Shou-jen",
     "count": 24
    },
    {
@@ -868,21 +868,6 @@
    "z": 0.005
   },
   "monsters": [
-   {
-    "wcid": 28049,
-    "name": "Ancient Coral Golem",
-    "count": 27
-   },
-   {
-    "wcid": 28050,
-    "name": "Ancient Coral Golem",
-    "count": 23
-   },
-   {
-    "wcid": 28051,
-    "name": "Ancient Coral Golem",
-    "count": 13
-   },
    {
     "wcid": 14514,
     "name": "Miasma",
@@ -1066,18 +1051,7 @@
    "y": -420.0,
    "z": 0.006
   },
-  "monsters": [
-   {
-    "wcid": 23089,
-    "name": "Shadow Phantom",
-    "count": 51
-   },
-   {
-    "wcid": 23090,
-    "name": "Shadow Spectre",
-    "count": 43
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "0047",
@@ -1129,11 +1103,6 @@
     "wcid": 28652,
     "name": "Viamontian Tribune",
     "count": 47
-   },
-   {
-    "wcid": 28653,
-    "name": "Viamontian Knight",
-    "count": 17
    },
    {
     "wcid": 80056,
@@ -1218,6 +1187,11 @@
   },
   "monsters": [
    {
+    "wcid": 34014,
+    "name": "Tanada Nanjou Shou-jen",
+    "count": 38
+   },
+   {
     "wcid": 31004,
     "name": "Tukora Sentinel",
     "count": 33
@@ -1231,18 +1205,13 @@
     "wcid": 31003,
     "name": "Tukora Commander",
     "count": 19
-   },
-   {
-    "wcid": 34014,
-    "name": "Tanada Nanjou Shou-jen",
-    "count": 19
    }
   ]
  },
  {
   "landblock": "004D",
   "name": "Eastern Temple Catacombs",
-  "level": 115,
+  "level": 105,
   "distance": 990,
   "entrance": {
    "cell": 5048037,
@@ -1252,9 +1221,14 @@
   },
   "monsters": [
    {
-    "wcid": 33285,
-    "name": "Enraged Ancient Soul",
-    "count": 22
+    "wcid": 24869,
+    "name": "Sishalti Tentacle",
+    "count": 63
+   },
+   {
+    "wcid": 24868,
+    "name": "Sishalti Tendril",
+    "count": 63
    },
    {
     "wcid": 24867,
@@ -1262,21 +1236,16 @@
     "count": 21
    },
    {
-    "wcid": 24869,
-    "name": "Sishalti Tentacle",
-    "count": 21
-   },
-   {
-    "wcid": 24868,
-    "name": "Sishalti Tendril",
-    "count": 21
+    "wcid": 25345,
+    "name": "Falatacot Abbess",
+    "count": 13
    }
   ]
  },
  {
   "landblock": "004E",
   "name": "Vault of Eternal Slumber",
-  "level": 115,
+  "level": 105,
   "distance": 41,
   "entrance": {
    "cell": 5113178,
@@ -1284,33 +1253,12 @@
    "y": -440.0,
    "z": 0.005
   },
-  "monsters": [
-   {
-    "wcid": 24867,
-    "name": "Sishalti Eye Stalk",
-    "count": 20
-   },
-   {
-    "wcid": 24869,
-    "name": "Sishalti Tentacle",
-    "count": 20
-   },
-   {
-    "wcid": 24868,
-    "name": "Sishalti Tendril",
-    "count": 20
-   },
-   {
-    "wcid": 33285,
-    "name": "Enraged Ancient Soul",
-    "count": 17
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "004F",
   "name": "Temple of the Black Spear",
-  "level": 185,
+  "level": 160,
   "distance": 1056,
   "entrance": {
    "cell": 5178179,
@@ -1320,24 +1268,9 @@
   },
   "monsters": [
    {
-    "wcid": 31897,
-    "name": "Barbaric Mukkir",
-    "count": 11
-   },
-   {
-    "wcid": 31901,
-    "name": "Fanatical Mukkir",
-    "count": 11
-   },
-   {
-    "wcid": 33130,
-    "name": "Mukkir",
-    "count": 11
-   },
-   {
     "wcid": 31280,
     "name": "Twisted Shadow",
-    "count": 10
+    "count": 8
    }
   ]
  },
@@ -1436,7 +1369,7 @@
  {
   "landblock": "0064",
   "name": "Egg Orchard East",
-  "level": 185,
+  "level": 160,
   "distance": 410,
   "entrance": {
    "cell": 6554481,
@@ -1446,13 +1379,13 @@
   },
   "monsters": [
    {
-    "wcid": 31005,
-    "name": "Olthoi Ripper",
-    "count": 64
-   },
-   {
     "wcid": 34014,
     "name": "Tanada Nanjou Shou-jen",
+    "count": 128
+   },
+   {
+    "wcid": 31005,
+    "name": "Olthoi Ripper",
     "count": 64
    },
    {
@@ -1494,7 +1427,7 @@
  {
   "landblock": "0068",
   "name": "Viamontian Laboratory",
-  "level": 70,
+  "level": 60,
   "distance": 196,
   "entrance": {
    "cell": 6816134,
@@ -1552,7 +1485,7 @@
  {
   "landblock": "006E",
   "name": "Empyrean Workshop",
-  "level": 125,
+  "level": 160,
   "distance": 605,
   "entrance": {
    "cell": 7210334,
@@ -1561,11 +1494,6 @@
    "z": 0.005
   },
   "monsters": [
-   {
-    "wcid": 31827,
-    "name": "Incendiary Knight",
-    "count": 43
-   },
    {
     "wcid": 25663,
     "name": "Void Knight",
@@ -1632,17 +1560,17 @@
    {
     "wcid": 87578,
     "name": "Ruschk Stalker",
-    "count": 47
+    "count": 16
    },
    {
     "wcid": 33748,
     "name": "Decaying Ruschk Sadist",
-    "count": 47
+    "count": 16
    },
    {
     "wcid": 29344,
     "name": "Ruschk Sadist",
-    "count": 47
+    "count": 16
    }
   ]
  },
@@ -1657,28 +1585,7 @@
    "y": -212.783,
    "z": 18.005
   },
-  "monsters": [
-   {
-    "wcid": 33632,
-    "name": "Degenerate Shadow",
-    "count": 66
-   },
-   {
-    "wcid": 31280,
-    "name": "Twisted Shadow",
-    "count": 66
-   },
-   {
-    "wcid": 33799,
-    "name": "Ruschk Haktar",
-    "count": 66
-   },
-   {
-    "wcid": 29342,
-    "name": "Ruschk Laktar",
-    "count": 66
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "0076",
@@ -1695,12 +1602,7 @@
    {
     "wcid": 33625,
     "name": "Depraved Mukkir",
-    "count": 26
-   },
-   {
-    "wcid": 33624,
-    "name": "Degenerate Mukkir",
-    "count": 13
+    "count": 20
    },
    {
     "wcid": 29343,
@@ -1708,9 +1610,14 @@
     "count": 12
    },
    {
-    "wcid": 31898,
-    "name": "Umbral Mukkir",
-    "count": 9
+    "wcid": 33624,
+    "name": "Degenerate Mukkir",
+    "count": 7
+   },
+   {
+    "wcid": 33634,
+    "name": "Depraved Shadow",
+    "count": 6
    }
   ]
  },
@@ -1727,19 +1634,9 @@
   },
   "monsters": [
    {
-    "wcid": 34295,
-    "name": "Acolyte of Breath",
-    "count": 16
-   },
-   {
-    "wcid": 34297,
-    "name": "Acolyte of Wind",
-    "count": 15
-   },
-   {
     "wcid": 34296,
     "name": "Acolyte of Storms",
-    "count": 14
+    "count": 11
    }
   ]
  },
@@ -1853,22 +1750,12 @@
    {
     "wcid": 23486,
     "name": "Faisi Sclavus Lord",
-    "count": 33
-   },
-   {
-    "wcid": 23484,
-    "name": "Chomu Sclavus Lord",
-    "count": 33
-   },
-   {
-    "wcid": 34045,
-    "name": "Siessa Sclavus",
-    "count": 33
+    "count": 16
    },
    {
     "wcid": 23487,
     "name": "Sata Sclavus Lord",
-    "count": 33
+    "count": 16
    }
   ]
  },
@@ -1921,12 +1808,12 @@
    {
     "wcid": 35315,
     "name": "Acolyte of Decay",
-    "count": 30
+    "count": 15
    },
    {
     "wcid": 87681,
     "name": "Master of Decay",
-    "count": 30
+    "count": 15
    }
   ]
  },
@@ -2030,7 +1917,7 @@
  {
   "landblock": "00A9",
   "name": "Trial of the Deep",
-  "level": 115,
+  "level": 105,
   "distance": 102,
   "entrance": {
    "cell": 11075874,
@@ -2040,18 +1927,18 @@
   },
   "monsters": [
    {
-    "wcid": 24867,
-    "name": "Sishalti Eye Stalk",
-    "count": 13
-   },
-   {
     "wcid": 24869,
     "name": "Sishalti Tentacle",
-    "count": 13
+    "count": 39
    },
    {
     "wcid": 24868,
     "name": "Sishalti Tendril",
+    "count": 39
+   },
+   {
+    "wcid": 24867,
+    "name": "Sishalti Eye Stalk",
     "count": 13
    }
   ]
@@ -2105,12 +1992,12 @@
    {
     "wcid": 28000,
     "name": "Mosswart Scavenger",
-    "count": 21
+    "count": 12
    },
    {
     "wcid": 28001,
     "name": "Mosswart Scrounger",
-    "count": 21
+    "count": 9
    }
   ]
  },
@@ -2185,7 +2072,7 @@
  {
   "landblock": "00C0",
   "name": "South Gate",
-  "level": 710,
+  "level": 275,
   "distance": 1833,
   "entrance": {
    "cell": 12583490,
@@ -2346,7 +2233,7 @@
  {
   "landblock": "00C8",
   "name": "Egg Orchard West",
-  "level": 185,
+  "level": 160,
   "distance": 410,
   "entrance": {
    "cell": 13108081,
@@ -2356,13 +2243,13 @@
   },
   "monsters": [
    {
-    "wcid": 31005,
-    "name": "Olthoi Ripper",
-    "count": 64
-   },
-   {
     "wcid": 34014,
     "name": "Tanada Nanjou Shou-jen",
+    "count": 128
+   },
+   {
+    "wcid": 31005,
+    "name": "Olthoi Ripper",
     "count": 64
    },
    {
@@ -2380,7 +2267,7 @@
  {
   "landblock": "00C9",
   "name": "Chamber of Scrolls",
-  "level": 135,
+  "level": 115,
   "distance": 404,
   "entrance": {
    "cell": 13173153,
@@ -2392,17 +2279,17 @@
    {
     "wcid": 30447,
     "name": "Virindi Desecrator",
-    "count": 28
+    "count": 14
    },
    {
     "wcid": 23555,
     "name": "Telumiat Hollow Minion",
-    "count": 16
+    "count": 8
    },
    {
     "wcid": 87710,
     "name": "Guardian of Stasis",
-    "count": 12
+    "count": 6
    }
   ]
  },
@@ -2424,19 +2311,9 @@
     "count": 124
    },
    {
-    "wcid": 88290,
-    "name": "Moarsman Marauder",
-    "count": 12
-   },
-   {
-    "wcid": 88292,
-    "name": "Sclavus Marauder",
-    "count": 12
-   },
-   {
-    "wcid": 88294,
-    "name": "Falatacot Marauder",
-    "count": 12
+    "wcid": 39193,
+    "name": "Patriarch's Executioner",
+    "count": 5
    }
   ]
  },
@@ -2455,22 +2332,22 @@
    {
     "wcid": 88189,
     "name": "Gotrok Extias",
-    "count": 140
+    "count": 18
    },
    {
     "wcid": 88191,
     "name": "Gotrok Ornost",
-    "count": 140
+    "count": 18
    },
    {
     "wcid": 88186,
     "name": "Renegade Adept Shaman",
-    "count": 70
+    "count": 9
    },
    {
     "wcid": 88187,
     "name": "Guardian of the Ritual",
-    "count": 70
+    "count": 9
    }
   ]
  },
@@ -2489,12 +2366,12 @@
    {
     "wcid": 87689,
     "name": "Fist of the Depths",
-    "count": 24
+    "count": 12
    },
    {
     "wcid": 35315,
     "name": "Acolyte of Decay",
-    "count": 24
+    "count": 12
    }
   ]
  },
@@ -2578,7 +2455,7 @@
  {
   "landblock": "00DF",
   "name": "Temple of Tthuun",
-  "level": 100,
+  "level": 180,
   "distance": 632,
   "entrance": {
    "cell": 14615225,
@@ -2588,14 +2465,9 @@
   },
   "monsters": [
    {
-    "wcid": 71102,
+    "wcid": 71103,
     "name": "Temple Guardian",
-    "count": 29
-   },
-   {
-    "wcid": 71101,
-    "name": "Temple Guardian",
-    "count": 25
+    "count": 18
    }
   ]
  },
@@ -2636,6 +2508,11 @@
   },
   "monsters": [
    {
+    "wcid": 34014,
+    "name": "Tanada Nanjou Shou-jen",
+    "count": 38
+   },
+   {
     "wcid": 31004,
     "name": "Tukora Sentinel",
     "count": 33
@@ -2648,11 +2525,6 @@
    {
     "wcid": 31003,
     "name": "Tukora Commander",
-    "count": 19
-   },
-   {
-    "wcid": 34014,
-    "name": "Tanada Nanjou Shou-jen",
     "count": 19
    }
   ]
@@ -2672,12 +2544,17 @@
    {
     "wcid": 38076,
     "name": "Lost Menilesh Denizen",
-    "count": 38
+    "count": 40
    },
    {
     "wcid": 38084,
     "name": "Menilesh Guard",
     "count": 6
+   },
+   {
+    "wcid": 87217,
+    "name": "Tainted Desolation Moarsman",
+    "count": 5
    }
   ]
  },
@@ -2770,16 +2647,6 @@
     "wcid": 23480,
     "name": "Drudge Bloodletter",
     "count": 33
-   },
-   {
-    "wcid": 24282,
-    "name": "Peerless Drudge",
-    "count": 32
-   },
-   {
-    "wcid": 7091,
-    "name": "Ascendant Drudge",
-    "count": 26
    }
   ]
  },
@@ -3328,7 +3195,7 @@
  {
   "landblock": "013D",
   "name": "Forbidden Crypts",
-  "level": 45,
+  "level": 50,
   "distance": 455,
   "entrance": {
    "cell": 20775637,
@@ -3386,7 +3253,7 @@
  {
   "landblock": "0140",
   "name": "Virindi Fort",
-  "level": 35,
+  "level": 40,
   "distance": 389,
   "entrance": {
    "cell": 20972041,
@@ -3756,7 +3623,7 @@
    {
     "wcid": 16,
     "name": "Undead",
-    "count": 16
+    "count": 15
    }
   ]
  },
@@ -4561,23 +4428,7 @@
    "y": -250.0,
    "z": 0.005
   },
-  "monsters": [
-   {
-    "wcid": 27857,
-    "name": "Muck Glutton",
-    "count": 24
-   },
-   {
-    "wcid": 27856,
-    "name": "Miry Moarsman",
-    "count": 22
-   },
-   {
-    "wcid": 4248,
-    "name": "Putrid Moarsman",
-    "count": 20
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "019A",
@@ -4783,7 +4634,7 @@
  {
   "landblock": "01A4",
   "name": "Mite Tunnels",
-  "level": 8,
+  "level": 15,
   "distance": 253,
   "entrance": {
    "cell": 27525606,
@@ -4792,11 +4643,6 @@
    "z": 0.0
   },
   "monsters": [
-   {
-    "wcid": 944,
-    "name": "Mite Digger",
-    "count": 68
-   },
    {
     "wcid": 945,
     "name": "Mite Sentry",
@@ -4808,9 +4654,14 @@
     "count": 25
    },
    {
-    "wcid": 943,
-    "name": "Mite Scion",
-    "count": 19
+    "wcid": 946,
+    "name": "Mite Squire",
+    "count": 14
+   },
+   {
+    "wcid": 218,
+    "name": "Black Rat",
+    "count": 7
    }
   ]
  },
@@ -6259,7 +6110,7 @@
  {
   "landblock": "01E9",
   "name": "Underground City",
-  "level": 15,
+  "level": 8,
   "distance": 364,
   "entrance": {
    "cell": 32047533,
@@ -6268,6 +6119,11 @@
    "z": -11.995
   },
   "monsters": [
+   {
+    "wcid": 192,
+    "name": "Drudge Prowler",
+    "count": 18
+   },
    {
     "wcid": 947,
     "name": "Barker Mosswart",
@@ -6279,9 +6135,9 @@
     "count": 10
    },
    {
-    "wcid": 218,
-    "name": "Black Rat",
-    "count": 5
+    "wcid": 948,
+    "name": "Mosswart Feeder",
+    "count": 8
    }
   ]
  },
@@ -6486,7 +6342,7 @@
  {
   "landblock": "01F8",
   "name": "Mite Maze",
-  "level": 60,
+  "level": 50,
   "distance": 483,
   "entrance": {
    "cell": 33030612,
@@ -6532,17 +6388,17 @@
    {
     "wcid": 26020,
     "name": "Burun Ruuk Shaman",
-    "count": 58
+    "count": 61
+   },
+   {
+    "wcid": 26017,
+    "name": "Burun Ruuk Savage",
+    "count": 31
    },
    {
     "wcid": 27852,
     "name": "Guruk Hulk",
     "count": 29
-   },
-   {
-    "wcid": 26017,
-    "name": "Burun Ruuk Savage",
-    "count": 28
    },
    {
     "wcid": 27983,
@@ -6899,11 +6755,6 @@
     "wcid": 11695,
     "name": "Olthoi Legionary",
     "count": 7
-   },
-   {
-    "wcid": 212,
-    "name": "Olthoi Noble",
-    "count": 5
    }
   ]
  },
@@ -7684,7 +7535,7 @@
  {
   "landblock": "02BE",
   "name": "Small Temple",
-  "level": 23,
+  "level": 20,
   "distance": 62,
   "entrance": {
    "cell": 46006557,
@@ -7787,18 +7638,18 @@
   },
   "monsters": [
    {
-    "wcid": 4261,
-    "name": "Slithayr Eye Stalk",
-    "count": 24
-   },
-   {
     "wcid": 4260,
     "name": "Slithayr Tentacle",
-    "count": 24
+    "count": 48
    },
    {
     "wcid": 4259,
     "name": "Slithayr Tendril",
+    "count": 48
+   },
+   {
+    "wcid": 4261,
+    "name": "Slithayr Eye Stalk",
     "count": 24
    }
   ]
@@ -7806,7 +7657,7 @@
  {
   "landblock": "02C5",
   "name": "Treacherous Tunnels",
-  "level": 40,
+  "level": 79,
   "distance": 442,
   "entrance": {
    "cell": 46465740,
@@ -7816,19 +7667,24 @@
   },
   "monsters": [
    {
-    "wcid": 4246,
-    "name": "Rank Moarsman",
-    "count": 19
+    "wcid": 8469,
+    "name": "Sulthis Tentacle",
+    "count": 12
    },
    {
-    "wcid": 4258,
-    "name": "Slithis Eye Stalk",
-    "count": 5
+    "wcid": 8468,
+    "name": "Sulthis Tendril",
+    "count": 12
    },
    {
-    "wcid": 4256,
-    "name": "Slithis Tendril",
-    "count": 5
+    "wcid": 4247,
+    "name": "Foul Moarsman",
+    "count": 11
+   },
+   {
+    "wcid": 4248,
+    "name": "Putrid Moarsman",
+    "count": 6
    }
   ]
  },
@@ -8346,7 +8202,7 @@
  {
   "landblock": "02EB",
   "name": "Viamontian Torture Chamber",
-  "level": 30,
+  "level": 40,
   "distance": 503,
   "entrance": {
    "cell": 48955951,
@@ -8359,11 +8215,6 @@
     "wcid": 29362,
     "name": "Viamontian Executioner",
     "count": 23
-   },
-   {
-    "wcid": 29363,
-    "name": "Viamontian Torturer",
-    "count": 20
    }
   ]
  },
@@ -9042,7 +8893,7 @@
  {
   "landblock": "536D",
   "name": "Nuhmudira's Dungeon",
-  "level": 115,
+  "level": 25,
   "distance": 172,
   "entrance": {
    "cell": 1399653001,
@@ -9050,18 +8901,7 @@
    "y": -129.946,
    "z": -5.995
   },
-  "monsters": [
-   {
-    "wcid": 34043,
-    "name": "Afesse Sclavus",
-    "count": 8
-   },
-   {
-    "wcid": 23484,
-    "name": "Chomu Sclavus Lord",
-    "count": 7
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "5456",
@@ -9268,13 +9108,18 @@
     "wcid": 14521,
     "name": "Glacial Golem",
     "count": 10
+   },
+   {
+    "wcid": 14512,
+    "name": "Frost",
+    "count": 6
    }
   ]
  },
  {
   "landblock": "5643",
   "name": "Gromnie Clan Training Camp",
-  "level": 45,
+  "level": 50,
   "distance": 1249,
   "entrance": {
    "cell": 1447232469,
@@ -9308,7 +9153,7 @@
  {
   "landblock": "5644",
   "name": "Mask Clan Training Camp",
-  "level": 46,
+  "level": 50,
   "distance": 1163,
   "entrance": {
    "cell": 1447297283,
@@ -9741,7 +9586,7 @@
  {
   "landblock": "5756",
   "name": "Temple",
-  "level": 100,
+  "level": 240,
   "distance": 178,
   "entrance": {
    "cell": 1465254241,
@@ -9751,24 +9596,24 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 160
+    "wcid": 44046,
+    "name": "Mu-miyah Vizier",
+    "count": 9
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 120
+    "wcid": 44099,
+    "name": "Mu-miyah Sentinel",
+    "count": 6
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 100
+    "wcid": 44100,
+    "name": "Mu-miyah Guardian",
+    "count": 6
    },
    {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 100
+    "wcid": 44044,
+    "name": "Mu-miyah Guardian",
+    "count": 6
    }
   ]
  },
@@ -9787,22 +9632,22 @@
    {
     "wcid": 46351,
     "name": "Armored Siessa Sclavus Veteran",
-    "count": 103
+    "count": 11
+   },
+   {
+    "wcid": 46353,
+    "name": "Armored Afessa Sclavus Veteran",
+    "count": 9
    },
    {
     "wcid": 38291,
     "name": "Shoguth Moarsman",
-    "count": 101
+    "count": 9
    },
    {
     "wcid": 38286,
     "name": "Maguth Moarsman",
-    "count": 101
-   },
-   {
-    "wcid": 34972,
-    "name": "Falatacot Blood Elder",
-    "count": 101
+    "count": 9
    }
   ]
  },
@@ -9821,14 +9666,14 @@
    {
     "wcid": 45691,
     "name": "Incendiary Guard",
-    "count": 27
+    "count": 29
    }
   ]
  },
  {
   "landblock": "576A",
   "name": "Charged Refuge",
-  "level": 28,
+  "level": 220,
   "distance": 418,
   "entrance": {
    "cell": 1466565044,
@@ -9836,7 +9681,13 @@
    "y": -269.055,
    "z": 0.015
   },
-  "monsters": []
+  "monsters": [
+   {
+    "wcid": 45698,
+    "name": "Galvanic Guard",
+    "count": 16
+   }
+  ]
  },
  {
   "landblock": "576C",
@@ -9853,14 +9704,14 @@
    {
     "wcid": 45700,
     "name": "Caustic Guard",
-    "count": 18
+    "count": 19
    }
   ]
  },
  {
   "landblock": "576E",
   "name": "Shadowy Refuge",
-  "level": 190,
+  "level": 220,
   "distance": 139,
   "entrance": {
    "cell": 1466827143,
@@ -9872,7 +9723,7 @@
    {
     "wcid": 45705,
     "name": "Formless Shadow",
-    "count": 7
+    "count": 10
    }
   ]
  },
@@ -9904,14 +9755,14 @@
    {
     "wcid": 45706,
     "name": "Glacial Guard",
-    "count": 19
+    "count": 20
    }
   ]
  },
  {
   "landblock": "5771",
   "name": "Venerable Mausoleum",
-  "level": 200,
+  "level": 205,
   "distance": 194,
   "entrance": {
    "cell": 1467024355,
@@ -10047,7 +9898,7 @@
  {
   "landblock": "5777",
   "name": "Falcon Clan Training Camp",
-  "level": 43,
+  "level": 50,
   "distance": 1164,
   "entrance": {
    "cell": 1467417613,
@@ -10081,7 +9932,7 @@
  {
   "landblock": "5778",
   "name": "Serpent Clan Training Camp",
-  "level": 45,
+  "level": 50,
   "distance": 804,
   "entrance": {
    "cell": 1467482890,
@@ -10115,7 +9966,7 @@
  {
   "landblock": "5779",
   "name": "Shreth Clan Training Camp",
-  "level": 46,
+  "level": 50,
   "distance": 1291,
   "entrance": {
    "cell": 1467548387,
@@ -10149,7 +10000,7 @@
  {
   "landblock": "577A",
   "name": "Reedshark Clan Training Camp",
-  "level": 45,
+  "level": 50,
   "distance": 1157,
   "entrance": {
    "cell": 1467614060,
@@ -10231,7 +10082,7 @@
  {
   "landblock": "5848",
   "name": "Tusker Freehold",
-  "level": 50,
+  "level": 40,
   "distance": 360,
   "entrance": {
    "cell": 1481113896,
@@ -10362,7 +10213,7 @@
  {
   "landblock": "584D",
   "name": "Frigid Grotto",
-  "level": 100,
+  "level": 205,
   "distance": 536,
   "entrance": {
    "cell": 1481442138,
@@ -10372,31 +10223,31 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
+    "wcid": 46306,
+    "name": "Frigid Mist Golem",
     "count": 24
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 18
+    "wcid": 28659,
+    "name": "Uber Penguin",
+    "count": 24
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 15
+    "wcid": 46144,
+    "name": "Penguin Guardian",
+    "count": 21
    },
    {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 15
+    "wcid": 46305,
+    "name": "Frigid Ice Golem",
+    "count": 20
    }
   ]
  },
  {
   "landblock": "584E",
   "name": "Serpent Burial Grounds",
-  "level": 100,
+  "level": 220,
   "distance": 631,
   "entrance": {
    "cell": 1481507420,
@@ -10406,24 +10257,24 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 72
+    "wcid": 72808,
+    "name": "Slithis Tendril Vine",
+    "count": 49
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 54
+    "wcid": 72811,
+    "name": "Sclavus Neophyte",
+    "count": 24
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 45
+    "wcid": 72800,
+    "name": "Sclavus Neophyte",
+    "count": 23
    },
    {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 45
+    "wcid": 72801,
+    "name": "Sclavus Neophyte",
+    "count": 23
    }
   ]
  },
@@ -10477,7 +10328,7 @@
  {
   "landblock": "5856",
   "name": "Foundry of Izexi",
-  "level": 100,
+  "level": 210,
   "distance": 1211,
   "entrance": {
    "cell": 1482032362,
@@ -10487,24 +10338,24 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 72
+    "wcid": 47049,
+    "name": "Ensnared Soul",
+    "count": 33
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 54
+    "wcid": 47218,
+    "name": "Ensorcelled Weapon",
+    "count": 21
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 45
+    "wcid": 47217,
+    "name": "Ensorcelled Weapon",
+    "count": 16
    },
    {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 45
+    "wcid": 47226,
+    "name": "Ensorcelled Weapon",
+    "count": 12
    }
   ]
  },
@@ -10591,12 +10442,12 @@
    {
     "wcid": 48715,
     "name": "Prism Shard",
-    "count": 10
+    "count": 12
    },
    {
     "wcid": 48711,
     "name": "Scorching Flame",
-    "count": 9
+    "count": 11
    },
    {
     "wcid": 48712,
@@ -10608,7 +10459,7 @@
  {
   "landblock": "5862",
   "name": "Count Phainor's Tomb",
-  "level": 100,
+  "level": 240,
   "distance": 517,
   "entrance": {
    "cell": 1482818449,
@@ -10618,31 +10469,31 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 48
+    "wcid": 48756,
+    "name": "Raging Wight",
+    "count": 10
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 36
+    "wcid": 48755,
+    "name": "Wight Frost Mage",
+    "count": 10
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 30
+    "wcid": 48763,
+    "name": "Skeleton Ranger",
+    "count": 8
    },
    {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 30
+    "wcid": 48753,
+    "name": "Roused Spirit",
+    "count": 8
    }
   ]
  },
  {
   "landblock": "5864",
   "name": "Samurai Hausu",
-  "level": 100,
+  "level": 265,
   "distance": 472,
   "entrance": {
    "cell": 1482949111,
@@ -10652,24 +10503,19 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 72
+    "wcid": 48930,
+    "name": "Clay Golem Sekkou",
+    "count": 13
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 54
+    "wcid": 48931,
+    "name": "Iron Golem Sekkou",
+    "count": 12
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 45
-   },
-   {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 45
+    "wcid": 48929,
+    "name": "Bronze Golem Sekkou",
+    "count": 11
    }
   ]
  },
@@ -10695,7 +10541,7 @@
  {
   "landblock": "5866",
   "name": "Sanctuary of the Recluse",
-  "level": 100,
+  "level": 300,
   "distance": 262,
   "entrance": {
    "cell": 1483080145,
@@ -10705,31 +10551,26 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 144
+    "wcid": 44040,
+    "name": "Mu-miyah Lord",
+    "count": 21
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 108
+    "wcid": 49586,
+    "name": "Infectious Rat",
+    "count": 15
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 90
-   },
-   {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 90
+    "wcid": 44032,
+    "name": "Dust Golem",
+    "count": 13
    }
   ]
  },
  {
   "landblock": "5867",
   "name": "Virindi Edifice",
-  "level": 100,
+  "level": 220,
   "distance": 276,
   "entrance": {
    "cell": 1483145835,
@@ -10739,24 +10580,24 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 144
+    "wcid": 49613,
+    "name": "Hollow Reaver",
+    "count": 14
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 108
+    "wcid": 49615,
+    "name": "Virindi Fulguris",
+    "count": 12
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 90
+    "wcid": 49611,
+    "name": "Simulacrum Emulat",
+    "count": 9
    },
    {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 90
+    "wcid": 49616,
+    "name": "Virindi Signat",
+    "count": 9
    }
   ]
  },
@@ -10787,7 +10628,7 @@
  {
   "landblock": "586C",
   "name": "Masked Preface",
-  "level": 100,
+  "level": 220,
   "distance": 93,
   "entrance": {
    "cell": 1483473926,
@@ -10797,24 +10638,24 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 192
+    "wcid": 51287,
+    "name": "Virindi Clandestine",
+    "count": 32
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 144
+    "wcid": 49613,
+    "name": "Hollow Reaver",
+    "count": 27
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 120
+    "wcid": 51288,
+    "name": "Simulacrum Mimic",
+    "count": 19
    },
    {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 120
+    "wcid": 49637,
+    "name": "Elemental Protector",
+    "count": 5
    }
   ]
  },
@@ -10869,7 +10710,7 @@
  {
   "landblock": "586F",
   "name": "Tusker Den",
-  "level": 185,
+  "level": 240,
   "distance": 634,
   "entrance": {
    "cell": 1483670171,
@@ -10898,7 +10739,7 @@
  {
   "landblock": "5870",
   "name": "Curator of Torment's Study",
-  "level": 100,
+  "level": 220,
   "distance": 139,
   "entrance": {
    "cell": 1483735802,
@@ -10908,24 +10749,19 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 144
+    "wcid": 51376,
+    "name": "Olthoi Hive Warrior",
+    "count": 33
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 108
+    "wcid": 51399,
+    "name": "Simulacrum Doppelganger",
+    "count": 28
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 90
-   },
-   {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 90
+    "wcid": 51349,
+    "name": "Hollow Servant",
+    "count": 9
    }
   ]
  },
@@ -10980,7 +10816,7 @@
  {
   "landblock": "5876",
   "name": "Rynthid Foundry",
-  "level": 100,
+  "level": 265,
   "distance": 472,
   "entrance": {
    "cell": 1484128775,
@@ -10990,31 +10826,31 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 96
+    "wcid": 51611,
+    "name": "Corrupt Sorcerer",
+    "count": 32
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 72
+    "wcid": 51609,
+    "name": "Corrupt Slayer",
+    "count": 29
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 60
+    "wcid": 51661,
+    "name": "Corrupt Gear Sentry",
+    "count": 14
    },
    {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 60
+    "wcid": 51663,
+    "name": "Corrupt Gear Sentry",
+    "count": 10
    }
   ]
  },
  {
   "landblock": "5877",
   "name": "Fear Factory",
-  "level": 15,
+  "level": 240,
   "distance": 358,
   "entrance": {
    "cell": 1484194295,
@@ -11024,31 +10860,31 @@
   },
   "monsters": [
    {
-    "wcid": 211,
-    "name": "Mudlurk Mosswart",
-    "count": 24
+    "wcid": 51684,
+    "name": "Corrupt Lugian",
+    "count": 28
    },
    {
-    "wcid": 4111,
-    "name": "Hunter Shreth",
-    "count": 20
+    "wcid": 51608,
+    "name": "Corrupt Minion of Rage",
+    "count": 13
    },
    {
-    "wcid": 11537,
-    "name": "Virtuous Doll",
-    "count": 12
+    "wcid": 51609,
+    "name": "Corrupt Slayer",
+    "count": 10
    },
    {
-    "wcid": 1622,
-    "name": "Mire Phyntos Wasp",
-    "count": 8
+    "wcid": 51607,
+    "name": "Corrupt Minion",
+    "count": 9
    }
   ]
  },
  {
   "landblock": "5878",
   "name": "Spirited Halls",
-  "level": 100,
+  "level": 265,
   "distance": 403,
   "entrance": {
    "cell": 1484260110,
@@ -11058,31 +10894,31 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 96
+    "wcid": 51714,
+    "name": "Spirit Sorcerer",
+    "count": 26
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 72
+    "wcid": 51711,
+    "name": "Spirit Minion",
+    "count": 17
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 60
+    "wcid": 51713,
+    "name": "Spirit Slayer",
+    "count": 11
    },
    {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 60
+    "wcid": 51712,
+    "name": "Spirit Rager",
+    "count": 7
    }
   ]
  },
  {
   "landblock": "5879",
   "name": "Path of Sorrows",
-  "level": 250,
+  "level": 240,
   "distance": 529,
   "entrance": {
    "cell": 1484325461,
@@ -11092,24 +10928,24 @@
   },
   "monsters": [
    {
-    "wcid": 51760,
-    "name": "Rynthid Sorcerer",
-    "count": 180
+    "wcid": 51738,
+    "name": "Discorporate Rynthid of Torment",
+    "count": 16
    },
    {
-    "wcid": 51756,
-    "name": "Rynthid Slayer",
-    "count": 180
+    "wcid": 51730,
+    "name": "Discorporate Rynthid of Rage",
+    "count": 14
    },
    {
-    "wcid": 51752,
-    "name": "Rynthid Rager",
-    "count": 180
+    "wcid": 51877,
+    "name": "Enraged Shadow",
+    "count": 12
    },
    {
-    "wcid": 51748,
-    "name": "Rynthid Minion of Rage",
-    "count": 180
+    "wcid": 51876,
+    "name": "Tormented Shadow",
+    "count": 12
    }
   ]
  },
@@ -11322,33 +11158,12 @@
    "y": -246.0,
    "z": 0.01
   },
-  "monsters": [
-   {
-    "wcid": 45802,
-    "name": "A'nekshay",
-    "count": 101
-   },
-   {
-    "wcid": 45803,
-    "name": "A'nekshay Temple Guardian",
-    "count": 101
-   },
-   {
-    "wcid": 45804,
-    "name": "A'nekshay Temple Servant",
-    "count": 101
-   },
-   {
-    "wcid": 45805,
-    "name": "A'nekshay Temple Servant",
-    "count": 101
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "5951",
   "name": "Presk's Bunker",
-  "level": 100,
+  "level": 240,
   "distance": 673,
   "entrance": {
    "cell": 1498480953,
@@ -11358,31 +11173,21 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 96
+    "wcid": 51902,
+    "name": "Lugian Lackey",
+    "count": 24
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 72
-   },
-   {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 60
-   },
-   {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 60
+    "wcid": 51904,
+    "name": "Lugian Minion",
+    "count": 10
    }
   ]
  },
  {
   "landblock": "5952",
   "name": "Bah'Ktar's Tower",
-  "level": 100,
+  "level": 240,
   "distance": 777,
   "entrance": {
    "cell": 1498546776,
@@ -11392,24 +11197,24 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 96
+    "wcid": 72043,
+    "name": "Tormented Slayer",
+    "count": 26
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 72
+    "wcid": 51936,
+    "name": "Tormented Minion",
+    "count": 21
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 60
+    "wcid": 51938,
+    "name": "Tormented Sorcerer",
+    "count": 18
    },
    {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 60
+    "wcid": 72887,
+    "name": "Tormented Spark",
+    "count": 8
    }
   ]
  },
@@ -11487,6 +11292,11 @@
   },
   "monsters": [
    {
+    "wcid": 14517,
+    "name": "Frost",
+    "count": 21
+   },
+   {
     "wcid": 19537,
     "name": "Avalanche",
     "count": 17
@@ -11500,11 +11310,6 @@
     "wcid": 7098,
     "name": "Plasma Golem",
     "count": 11
-   },
-   {
-    "wcid": 20190,
-    "name": "Gelid",
-    "count": 7
    }
   ]
  },
@@ -11775,7 +11580,7 @@
  {
   "landblock": "5C46",
   "name": "Tusker Gauntlet",
-  "level": 100,
+  "level": 115,
   "distance": 347,
   "entrance": {
    "cell": 1548091841,
@@ -12416,19 +12221,19 @@
     "count": 51
    },
    {
+    "wcid": 23486,
+    "name": "Faisi Sclavus Lord",
+    "count": 45
+   },
+   {
     "wcid": 23488,
     "name": "Ulu Sclavus Lord",
     "count": 41
    },
    {
-    "wcid": 23486,
-    "name": "Faisi Sclavus Lord",
-    "count": 36
-   },
-   {
-    "wcid": 23485,
-    "name": "Essa Sclavus Lord",
-    "count": 14
+    "wcid": 23484,
+    "name": "Chomu Sclavus Lord",
+    "count": 18
    }
   ]
  },
@@ -12471,17 +12276,17 @@
    {
     "wcid": 23990,
     "name": "Olthoi Swarm Eviscerator",
-    "count": 69
+    "count": 138
    },
    {
     "wcid": 23989,
     "name": "Olthoi Swarm Soldier",
-    "count": 69
+    "count": 138
    },
    {
     "wcid": 23988,
     "name": "Olthoi Swarm Noble",
-    "count": 69
+    "count": 138
    }
   ]
  },
@@ -12500,12 +12305,12 @@
    {
     "wcid": 31007,
     "name": "Olthoi Slasher",
-    "count": 69
+    "count": 207
    },
    {
     "wcid": 31008,
     "name": "Olthoi Slayer",
-    "count": 69
+    "count": 207
    }
   ]
  },
@@ -12669,17 +12474,17 @@
    {
     "wcid": 24301,
     "name": "Olthoi Swarm Harvester",
-    "count": 69
+    "count": 138
    },
    {
     "wcid": 24300,
     "name": "Olthoi Swarm Gardener",
-    "count": 69
+    "count": 138
    },
    {
     "wcid": 24304,
     "name": "Olthoi Swarm Nymph",
-    "count": 69
+    "count": 138
    }
   ]
  },
@@ -12698,17 +12503,17 @@
    {
     "wcid": 24302,
     "name": "Olthoi Swarm Legionary",
-    "count": 69
+    "count": 138
    },
    {
     "wcid": 24306,
     "name": "Olthoi Swarm Worker",
-    "count": 69
+    "count": 138
    },
    {
     "wcid": 24299,
     "name": "Olthoi Swarm Drone",
-    "count": 69
+    "count": 138
    }
   ]
  },
@@ -12759,6 +12564,11 @@
   },
   "monsters": [
    {
+    "wcid": 25755,
+    "name": "Scold Lump",
+    "count": 8
+   },
+   {
     "wcid": 194,
     "name": "Copper Golem",
     "count": 7
@@ -12778,31 +12588,16 @@
   },
   "monsters": [
    {
-    "wcid": 7334,
-    "name": "Skeleton Bone Knight",
-    "count": 24
-   },
-   {
     "wcid": 4217,
     "name": "Dark Revenant",
     "count": 23
-   },
-   {
-    "wcid": 7345,
-    "name": "Banderling Striker",
-    "count": 18
-   },
-   {
-    "wcid": 7121,
-    "name": "Skeleton Bone Lord",
-    "count": 14
    }
   ]
  },
  {
   "landblock": "6651",
   "name": "Hoshino Tower",
-  "level": 100,
+  "level": 240,
   "distance": 132,
   "entrance": {
    "cell": 1716584707,
@@ -12810,28 +12605,7 @@
    "y": -21.5515,
    "z": 0.01
   },
-  "monsters": [
-   {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 96
-   },
-   {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 72
-   },
-   {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 60
-   },
-   {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 60
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "6678",
@@ -12855,7 +12629,7 @@
  {
   "landblock": "6679",
   "name": "Crumbling Empyrean Mansion",
-  "level": 30,
+  "level": 50,
   "distance": 996,
   "entrance": {
    "cell": 1719206517,
@@ -12893,7 +12667,7 @@
  {
   "landblock": "6757",
   "name": "Tanada Toresen Temple",
-  "level": 100,
+  "level": 240,
   "distance": 418,
   "entrance": {
    "cell": 1733755515,
@@ -12903,31 +12677,26 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 72
+    "wcid": 72621,
+    "name": "Tanada Nanjou Gunjinn",
+    "count": 50
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 54
+    "wcid": 72622,
+    "name": "Tanada Nanjou Tureinaa",
+    "count": 27
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 45
-   },
-   {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 45
+    "wcid": 72620,
+    "name": "Tanada Neophyte",
+    "count": 20
    }
   ]
  },
  {
   "landblock": "8904",
   "name": "Empyrean Facility Upper Level",
-  "level": 115,
+  "level": 135,
   "distance": 90,
   "entrance": {
    "cell": 2298741444,
@@ -13029,7 +12798,7 @@
  {
   "landblock": "9302",
   "name": "Geraine's Study",
-  "level": 100,
+  "level": 220,
   "distance": 166,
   "entrance": {
    "cell": 2466382193,
@@ -13039,24 +12808,24 @@
   },
   "monsters": [
    {
-    "wcid": 7184,
-    "name": "Silver Tusker",
-    "count": 192
+    "wcid": 72333,
+    "name": "Frozen Wight Sorcerer",
+    "count": 7
    },
    {
-    "wcid": 23566,
-    "name": "Tumerok Trooper",
-    "count": 144
+    "wcid": 72335,
+    "name": "Cultist Cohort",
+    "count": 7
    },
    {
-    "wcid": 4216,
-    "name": "Diamond Golem",
-    "count": 120
+    "wcid": 72328,
+    "name": "Gurog Henchman",
+    "count": 6
    },
    {
-    "wcid": 7096,
-    "name": "Gold Golem",
-    "count": 120
+    "wcid": 72329,
+    "name": "Gurog Minion",
+    "count": 5
    }
   ]
  },
@@ -13081,11 +12850,6 @@
     "wcid": 7117,
     "name": "Guardian Mu-miyah",
     "count": 12
-   },
-   {
-    "wcid": 24312,
-    "name": "Reedshark Stalker",
-    "count": 2
    }
   ]
  },
@@ -13110,16 +12874,6 @@
     "wcid": 29315,
     "name": "K'nath Di'vda",
     "count": 8
-   },
-   {
-    "wcid": 29316,
-    "name": "K'nath Ri'shc",
-    "count": 4
-   },
-   {
-    "wcid": 29314,
-    "name": "K'nath Ban'ry",
-    "count": 3
    }
   ]
  },
@@ -13144,11 +12898,6 @@
     "wcid": 7090,
     "name": "Augmented Drudge",
     "count": 5
-   },
-   {
-    "wcid": 7089,
-    "name": "Altered Drudge",
-    "count": 3
    }
   ]
  },
@@ -13192,11 +12941,6 @@
     "wcid": 22933,
     "name": "Mist Golem",
     "count": 13
-   },
-   {
-    "wcid": 7126,
-    "name": "Cursed Wisp",
-    "count": 1
    }
   ]
  }
