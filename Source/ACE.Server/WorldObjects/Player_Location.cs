@@ -769,6 +769,7 @@ namespace ACE.Server.WorldObjects
             Hidden = false;
             Teleporting = false;
             AcxOnTeleportComplete();   // Project ACX: arrived (Player_AcxPortalSafety)
+            AcxGhostSheetOnArrival();   // Project ACX: a held-back character resend after a ghost ends
             
             CheckMonsters();
             CheckHouse();

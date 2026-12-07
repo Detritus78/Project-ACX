@@ -156,6 +156,35 @@ namespace ACE.Server.Managers
             return $"Marker plan started for {input.Count} dungeons ({samples} samples each). Progress goes to the server log.";
         }
 
+        /// <summary>
+        /// Project ACX (2026-12-06): the first cell, breadth-first through the doorways from this one, with mesh near its
+        /// origin (up to 40 cells out)
+        /// </summary>
+        private static Position NearestCellOnMesh(uint cellId)
+        {
+            var seen = new HashSet<uint> { cellId };
+            var queue = new Queue<uint>();
+            queue.Enqueue(cellId);
+            while (queue.Count > 0 && seen.Count <= 40)
+            {
+                var id = queue.Dequeue();
+                var cell = ACE.DatLoader.DatManager.CellDat.ReadFromDat<ACE.DatLoader.FileTypes.EnvCell>(id);
+                if (cell == null)
+                    continue;
+                var spot = new Position(id, cell.Position.Origin, System.Numerics.Quaternion.Identity);
+                var p = Pathfinder.GetClosestPointOnMesh(spot, AgentWidth.Narrow, 5f);
+                if (p != null)
+                    return p;
+                foreach (var portal in cell.CellPortals)
+                {
+                    var next = (id & 0xFFFF0000) | portal.OtherCellId;
+                    if (portal.OtherCellId != ushort.MaxValue && seen.Add(next))
+                        queue.Enqueue(next);
+                }
+            }
+            return null;
+        }
+
         private static PlanOutput PlanOne(PlanInput d, int samples, CancellationToken token)
         {
             var result = new PlanOutput { Landblock = d.Landblock, Name = d.Name, Level = d.Level, Status = "no mesh" };
@@ -175,6 +204,12 @@ namespace ACE.Server.Managers
             {
                 var entrance = new Position(d.Cell, new System.Numerics.Vector3(d.X, d.Y, d.Z), System.Numerics.Quaternion.Identity);
                 var start = Pathfinder.GetClosestPointOnMesh(entrance, AgentWidth.Narrow);
+                // a drop point a little off the floor: look wider (5 m, then 10 m)
+                start ??= Pathfinder.GetClosestPointOnMesh(entrance, AgentWidth.Narrow, 5f);
+                start ??= Pathfinder.GetClosestPointOnMesh(entrance, AgentWidth.Narrow, 10f);
+                // still nothing (a drop point far above its cell, or an arrival room too small for the mesh): walk out through
+                // the doorways from the entrance cell and start at the first cell the mesh reaches
+                start ??= NearestCellOnMesh(d.Cell);
                 if (start == null)
                 {
                     result.Status = "entrance off the mesh";

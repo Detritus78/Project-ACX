@@ -615,12 +615,26 @@ namespace ACE.Server.Pathfinding
             return GetClosestPointOnMesh(mesh, location);
         }
 
-        internal static Position GetClosestPointOnMesh(DtNavMesh mesh, Position location)
+        /// <summary>
+        /// Project ACX (2026-12-06): the same within a wider box (half extents in metres), for drop points that land a little
+        /// above or beside the floor (the marker plan: 20 dungeons' portal drops were further than 1.25 m from the mesh)
+        /// </summary>
+        public static Position GetClosestPointOnMesh(Position location, AgentWidth agentWidth, float halfExtent)
+        {
+            if (!TryGetMesh(location, agentWidth, out var mesh))
+                return null;
+
+            return GetClosestPointOnMesh(mesh, location, new RcVec3f(halfExtent, halfExtent, halfExtent));
+        }
+
+        internal static Position GetClosestPointOnMesh(DtNavMesh mesh, Position location) => GetClosestPointOnMesh(mesh, location, HalfExtents);
+
+        internal static Position GetClosestPointOnMesh(DtNavMesh mesh, Position location, RcVec3f halfExtents)
         {
             var query = new DtNavMeshQuery(mesh);
             var filter = new DtQueryDefaultFilter();
 
-            query.FindNearestPoly(ToRecast(location), HalfExtents, filter, out long startRef, out var startPt, out _);
+            query.FindNearestPoly(ToRecast(location), halfExtents, filter, out long startRef, out var startPt, out _);
             if (startRef == 0)
                 return null;
 

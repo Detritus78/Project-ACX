@@ -54,10 +54,13 @@ namespace ACE.Server.Command.Handlers
                     return;
 
                 case "lb":
-                    // Project ACX: /acxmeshbuild lb <hex>...: rebuild the named dungeon landblocks (from the console too)
+                    // Project ACX: /acxmeshbuild lb <hex>...: rebuild the named landblocks (from the console too). Any landblock
+                    // with indoor cells, not only pure dungeons (2026-12-06: dungeons sharing a landblock with terrain had no
+                    // mesh, so no exploration marker); the mesh is built from EnvCells only. Monsters still pathfind only
+                    // where Landblock.IsDungeon.
                     var named = new List<ushort>();
                     foreach (var arg in parameters.Skip(1))
-                        if (ushort.TryParse(arg, System.Globalization.NumberStyles.HexNumber, null, out var lb) && DungeonLandblocks.IsDungeon(lb))
+                        if (ushort.TryParse(arg, System.Globalization.NumberStyles.HexNumber, null, out var lb))
                             named.Add(lb);
                     if (named.Count == 0)
                     {

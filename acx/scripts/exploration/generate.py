@@ -169,12 +169,18 @@ if MONSTERS_ONLY:
     sys.exit(0)
 
 entrances = {e["landblock"]: e for e in json.load(open(os.path.join(os.path.dirname(os.path.expanduser(sys.argv[1])), "marker-input.json")))}
+# a dungeon already in markers.json keeps its entrance: its drop cell may have been corrected there since the plan's
+# input was made (2026-11-18 portal drop cells, acx/Content/exploration/30-portal-drop-cells.sql)
+try:
+    kept = {d["landblock"]: d["entrance"] for d in json.load(open(os.path.join(out_dir, "markers.json")))}
+except FileNotFoundError:
+    kept = {}
 dungeons = []
 for d in ok:
     e = entrances[d["landblock"]]
     d["level"] = level_of(d["landblock"], d["level"])
     dungeons.append({"landblock": d["landblock"], "name": d["name"], "level": d["level"], "distance": round(d["distance"]),
-                     "entrance": {"cell": e["cell"], "x": e["x"], "y": e["y"], "z": e["z"]},
+                     "entrance": kept.get(d["landblock"]) or {"cell": e["cell"], "x": e["x"], "y": e["y"], "z": e["z"]},
                      "monsters": monsters(d["landblock"], d["level"])})
 json.dump(dungeons, open(os.path.join(out_dir, "markers.json"), "w"), indent=1)
 

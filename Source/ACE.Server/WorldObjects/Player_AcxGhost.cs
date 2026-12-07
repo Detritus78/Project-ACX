@@ -125,22 +125,40 @@ namespace ACE.Server.WorldObjects
             // 12-05: sent at once it could still land first (UI queue vs the refresh's Smartbox queue, and it is many
             // fragments), and the refresh then wiped it again (JJ: both characters 0/0 after a death): send it a second
             // later, with the three vitals
-            if (Session != null)
-            {
-                var later = new ActionChain();
-                later.AddDelaySeconds(1.0);
-                later.AddAction(this, () =>
-                {
-                    if (Session == null) return;
-                    Session.Network.EnqueueSend(new GameEventPlayerDescription(Session));
-                    Session.Network.EnqueueSend(new GameMessagePrivateUpdateVital(this, Health),
-                        new GameMessagePrivateUpdateVital(this, Stamina), new GameMessagePrivateUpdateVital(this, Mana));
-                });
-                later.EnqueueChain();
-            }
+            // 12-06: a release (/ls, timer) ends the ghost and teleports at once; the resend landed in portal space and
+            // the client kept the blank sheet (JJ: Eitri every skill 0, XP 0, level ???, running at a crawl): when
+            // teleporting, it waits for the arrival (AcxGhostSheetOnArrival) and goes a second after
+            AcxResendSheetLater();
             Translucency = ghost ? AcxGhostTranslucency : null;
             EnqueueBroadcastPhysicsState();
             EnqueueBroadcast(false, new GameMessageUpdateObject(this));
+        }
+
+        private bool acxSheetAfterTeleport;
+
+        private void AcxResendSheetLater()
+        {
+            if (Session == null) return;
+            var later = new ActionChain();
+            later.AddDelaySeconds(1.0);
+            later.AddAction(this, () =>
+            {
+                if (Session == null) return;
+                if (Teleporting) { acxSheetAfterTeleport = true; log.Info($"[GHOST] {Name}: character resend held for the teleport"); return; }
+                log.Info($"[GHOST] {Name}: character resent");
+                Session.Network.EnqueueSend(new GameEventPlayerDescription(Session));
+                Session.Network.EnqueueSend(new GameMessagePrivateUpdateVital(this, Health),
+                    new GameMessagePrivateUpdateVital(this, Stamina), new GameMessagePrivateUpdateVital(this, Mana));
+            });
+            later.EnqueueChain();
+        }
+
+        /// <summary>Called from OnTeleportComplete: the sheet resend held back by a teleport goes now (a second later).</summary>
+        public void AcxGhostSheetOnArrival()
+        {
+            if (!acxSheetAfterTeleport) return;
+            acxSheetAfterTeleport = false;
+            AcxResendSheetLater();
         }
 
         /// <summary>

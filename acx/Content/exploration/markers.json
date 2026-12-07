@@ -1367,6 +1367,35 @@
   ]
  },
  {
+  "landblock": "005B",
+  "name": "Bookcase",
+  "level": 80,
+  "distance": 204,
+  "entrance": {
+   "cell": 5964505,
+   "x": 89.836,
+   "y": -140.516,
+   "z": 15.2618
+  },
+  "monsters": [
+   {
+    "wcid": 25965,
+    "name": "Maddened Zharalim",
+    "count": 40
+   },
+   {
+    "wcid": 25961,
+    "name": "Crazed Zharalim",
+    "count": 25
+   },
+   {
+    "wcid": 25963,
+    "name": "Demented Zharalim",
+    "count": 25
+   }
+  ]
+ },
+ {
   "landblock": "0064",
   "name": "Egg Orchard East",
   "level": 160,
@@ -1479,35 +1508,6 @@
     "wcid": 29341,
     "name": "Ruschk Kartak",
     "count": 18
-   }
-  ]
- },
- {
-  "landblock": "006E",
-  "name": "Empyrean Workshop",
-  "level": 160,
-  "distance": 605,
-  "entrance": {
-   "cell": 7210334,
-   "x": 104.056,
-   "y": -44.0326,
-   "z": 0.005
-  },
-  "monsters": [
-   {
-    "wcid": 25663,
-    "name": "Void Knight",
-    "count": 30
-   },
-   {
-    "wcid": 31280,
-    "name": "Twisted Shadow",
-    "count": 22
-   },
-   {
-    "wcid": 25665,
-    "name": "Wretched",
-    "count": 15
    }
   ]
  },
@@ -1732,6 +1732,25 @@
     "wcid": 33474,
     "name": "Tainted Knight",
     "count": 8
+   }
+  ]
+ },
+ {
+  "landblock": "0085",
+  "name": "Altar Nest",
+  "level": 160,
+  "distance": 157,
+  "entrance": {
+   "cell": 8716625,
+   "x": 50.0,
+   "y": -80.0,
+   "z": 18.0
+  },
+  "monsters": [
+   {
+    "wcid": 33515,
+    "name": "Broodling",
+    "count": 5
    }
   ]
  },
@@ -2885,6 +2904,194 @@
     "wcid": 1609,
     "name": "Drudge Stalker",
     "count": 8
+   }
+  ]
+ },
+ {
+  "landblock": "0105",
+  "name": "Black Spawn Den",
+  "level": 80,
+  "distance": 794,
+  "entrance": {
+   "cell": 17105781,
+   "x": 100.0,
+   "y": -210.0,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 1629,
+    "name": "Tusker Guard",
+    "count": 64
+   },
+   {
+    "wcid": 1628,
+    "name": "Tusker Slave",
+    "count": 19
+   },
+   {
+    "wcid": 1610,
+    "name": "Drudge Ravener",
+    "count": 16
+   },
+   {
+    "wcid": 1609,
+    "name": "Drudge Stalker",
+    "count": 8
+   }
+  ]
+ },
+ {
+  "landblock": "0106",
+  "name": "Setab's Barracks",
+  "level": 8,
+  "distance": 347,
+  "entrance": {
+   "cell": 17170863,
+   "x": 0.0,
+   "y": -10.0,
+   "z": 6.0
+  },
+  "monsters": [
+   {
+    "wcid": 940,
+    "name": "Drudge Sneaker",
+    "count": 13
+   }
+  ]
+ },
+ {
+  "landblock": "0107",
+  "name": "Nor's Folly",
+  "level": 8,
+  "distance": 100,
+  "entrance": {
+   "cell": 17236326,
+   "x": 60.0,
+   "y": -30.0,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 192,
+    "name": "Drudge Prowler",
+    "count": 8
+   },
+   {
+    "wcid": 193,
+    "name": "Drudge Slinker",
+    "count": 6
+   },
+   {
+    "wcid": 940,
+    "name": "Drudge Sneaker",
+    "count": 5
+   }
+  ]
+ },
+ {
+  "landblock": "0108",
+  "name": "Cursed Swamp",
+  "level": 8,
+  "distance": 251,
+  "entrance": {
+   "cell": 17302028,
+   "x": 50.0,
+   "y": -50.0,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 948,
+    "name": "Mosswart Feeder",
+    "count": 14
+   },
+   {
+    "wcid": 8,
+    "name": "Creeper Mosswart",
+    "count": 10
+   },
+   {
+    "wcid": 947,
+    "name": "Barker Mosswart",
+    "count": 5
+   }
+  ]
+ },
+ {
+  "landblock": "010A",
+  "name": "Black Dominion",
+  "level": 80,
+  "distance": 78,
+  "entrance": {
+   "cell": 17433123,
+   "x": 0.0,
+   "y": -70.0,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 10787,
+    "name": "Terebrous Hollow Minion",
+    "count": 25
+   },
+   {
+    "wcid": 7340,
+    "name": "Virindi Observer",
+    "count": 24
+   },
+   {
+    "wcid": 7089,
+    "name": "Altered Drudge",
+    "count": 21
+   }
+  ]
+ },
+ {
+  "landblock": "010B",
+  "name": "Asuger Temple",
+  "level": 20,
+  "distance": 467,
+  "entrance": {
+   "cell": 17498369,
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 14427,
+    "name": "Hollow Minion",
+    "count": 11
+   },
+   {
+    "wcid": 937,
+    "name": "Banderling Guard",
+    "count": 5
+   },
+   {
+    "wcid": 7087,
+    "name": "Banderling Ogre",
+    "count": 5
+   }
+  ]
+ },
+ {
+  "landblock": "010C",
+  "name": "Mysterious Tunnels",
+  "level": 8,
+  "distance": 165,
+  "entrance": {
+   "cell": 17564123,
+   "x": 80.0,
+   "y": -70.0,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 7,
+    "name": "Drudge Skulker",
+    "count": 15
    }
   ]
  },
@@ -5009,35 +5216,6 @@
   ]
  },
  {
-  "landblock": "01B7",
-  "name": "Braid Mansion Ruin",
-  "level": 8,
-  "distance": 161,
-  "entrance": {
-   "cell": 28770726,
-   "x": -0.6,
-   "y": -12.77,
-   "z": 0.0
-  },
-  "monsters": [
-   {
-    "wcid": 4249,
-    "name": "Young Mosswart",
-    "count": 14
-   },
-   {
-    "wcid": 12,
-    "name": "Red Phyntos Wasp",
-    "count": 10
-   },
-   {
-    "wcid": 4108,
-    "name": "Gnawer Shreth",
-    "count": 5
-   }
-  ]
- },
- {
   "landblock": "01B8",
   "name": "A Ruin",
   "level": 8,
@@ -6374,6 +6552,185 @@
   ]
  },
  {
+  "landblock": "01F9",
+  "name": "Accursed Halls",
+  "level": 15,
+  "distance": 588,
+  "entrance": {
+   "cell": 33095937,
+   "x": 0.0,
+   "y": -130.0,
+   "z": -18.0
+  },
+  "monsters": [
+   {
+    "wcid": 218,
+    "name": "Black Rat",
+    "count": 6
+   },
+   {
+    "wcid": 184,
+    "name": "Banderling Captain",
+    "count": 5
+   },
+   {
+    "wcid": 937,
+    "name": "Banderling Guard",
+    "count": 5
+   },
+   {
+    "wcid": 11,
+    "name": "Male Tusker",
+    "count": 5
+   }
+  ]
+ },
+ {
+  "landblock": "01FA",
+  "name": "Crypt of Ashen Tears",
+  "level": 50,
+  "distance": 259,
+  "entrance": {
+   "cell": 33162060,
+   "x": 80.0,
+   "y": -59.0,
+   "z": 6.0
+  },
+  "monsters": [
+   {
+    "wcid": 7345,
+    "name": "Banderling Striker",
+    "count": 39
+   },
+   {
+    "wcid": 1630,
+    "name": "Lich Lord",
+    "count": 26
+   },
+   {
+    "wcid": 7106,
+    "name": "Sewer Rat",
+    "count": 12
+   },
+   {
+    "wcid": 217,
+    "name": "Gold Phyntos Wasp",
+    "count": 5
+   }
+  ]
+ },
+ {
+  "landblock": "01FB",
+  "name": "Yaraq Tunnels",
+  "level": 15,
+  "distance": 317,
+  "entrance": {
+   "cell": 33227270,
+   "x": 92.0,
+   "y": -20.0,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 1632,
+    "name": "Drudge Slave",
+    "count": 40
+   },
+   {
+    "wcid": 1631,
+    "name": "Drudge Servant",
+    "count": 29
+   },
+   {
+    "wcid": 1623,
+    "name": "Desert Rat",
+    "count": 15
+   },
+   {
+    "wcid": 4111,
+    "name": "Hunter Shreth",
+    "count": 6
+   }
+  ]
+ },
+ {
+  "landblock": "01FC",
+  "name": "ReedShark Lair",
+  "level": 8,
+  "distance": 386,
+  "entrance": {
+   "cell": 33292564,
+   "x": 18.9,
+   "y": -58.9,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 12,
+    "name": "Red Phyntos Wasp",
+    "count": 9
+   },
+   {
+    "wcid": 223,
+    "name": "Reedshark Pup",
+    "count": 9
+   }
+  ]
+ },
+ {
+  "landblock": "01FD",
+  "name": "Trothyr's Rest",
+  "level": 20,
+  "distance": 332,
+  "entrance": {
+   "cell": 33358517,
+   "x": 88.76,
+   "y": -59.916,
+   "z": 12.0
+  },
+  "monsters": [
+   {
+    "wcid": 204,
+    "name": "Lich",
+    "count": 26
+   },
+   {
+    "wcid": 1612,
+    "name": "Azure Gromnie",
+    "count": 9
+   }
+  ]
+ },
+ {
+  "landblock": "01FE",
+  "name": "Small Empyrean Vault",
+  "level": 60,
+  "distance": 320,
+  "entrance": {
+   "cell": 33424075,
+   "x": 177.048,
+   "y": -176.394,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 31225,
+    "name": "Famished Eater",
+    "count": 77
+   },
+   {
+    "wcid": 28649,
+    "name": "Crazed Fiun",
+    "count": 14
+   },
+   {
+    "wcid": 28647,
+    "name": "Raving Fiun",
+    "count": 11
+   }
+  ]
+ },
+ {
   "landblock": "0278",
   "name": "Vile-Smelling Refuse",
   "level": 135,
@@ -6683,6 +7040,30 @@
     "wcid": 11480,
     "name": "Olthoi Harvester",
     "count": 29
+   }
+  ]
+ },
+ {
+  "landblock": "0285",
+  "name": "Wasteland Hive",
+  "level": 60,
+  "distance": 213,
+  "entrance": {
+   "cell": 42270986,
+   "x": 100.0,
+   "y": -70.0,
+   "z": -30.0
+  },
+  "monsters": [
+   {
+    "wcid": 11481,
+    "name": "Olthoi Legionary",
+    "count": 98
+   },
+   {
+    "wcid": 212,
+    "name": "Olthoi Noble",
+    "count": 6
    }
   ]
  },
@@ -7955,6 +8336,35 @@
   ]
  },
  {
+  "landblock": "02DC",
+  "name": "Caulnalain Vestibule",
+  "level": 60,
+  "distance": 1649,
+  "entrance": {
+   "cell": 47973213,
+   "x": 280.0,
+   "y": -140.0,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 28554,
+    "name": "Spiked Grievver",
+    "count": 115
+   },
+   {
+    "wcid": 8268,
+    "name": "Shadow Lieutenant",
+    "count": 66
+   },
+   {
+    "wcid": 4253,
+    "name": "Panumbris Shadow",
+    "count": 23
+   }
+  ]
+ },
+ {
   "landblock": "02DD",
   "name": "Penguin Den",
   "level": 8,
@@ -8253,6 +8663,40 @@
   ]
  },
  {
+  "landblock": "02EE",
+  "name": "Aerlinthe Reservoir",
+  "level": 80,
+  "distance": 359,
+  "entrance": {
+   "cell": 49152978,
+   "x": 80.0,
+   "y": -110.0,
+   "z": 6.0
+  },
+  "monsters": [
+   {
+    "wcid": 11478,
+    "name": "Olthoi Eviscerator",
+    "count": 65
+   },
+   {
+    "wcid": 24960,
+    "name": "Olthoi Piercer",
+    "count": 40
+   },
+   {
+    "wcid": 7107,
+    "name": "Wasteland Rat",
+    "count": 15
+   },
+   {
+    "wcid": 7179,
+    "name": "Relic Bones",
+    "count": 7
+   }
+  ]
+ },
+ {
   "landblock": "02F0",
   "name": "Hills Citadel",
   "level": 40,
@@ -8442,6 +8886,209 @@
   ]
  },
  {
+  "landblock": "02F6",
+  "name": "Sclavus Cathedral",
+  "level": 30,
+  "distance": 717,
+  "entrance": {
+   "cell": 49677306,
+   "x": 110.0,
+   "y": -320.0,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 2585,
+    "name": "Essa Sclavus",
+    "count": 82
+   },
+   {
+    "wcid": 2584,
+    "name": "Aste Sclavus",
+    "count": 25
+   }
+  ]
+ },
+ {
+  "landblock": "02F7",
+  "name": "Sclavus Cathedral",
+  "level": 30,
+  "distance": 714,
+  "entrance": {
+   "cell": 49742842,
+   "x": 110.0,
+   "y": -320.0,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 2585,
+    "name": "Essa Sclavus",
+    "count": 82
+   },
+   {
+    "wcid": 2584,
+    "name": "Aste Sclavus",
+    "count": 25
+   }
+  ]
+ },
+ {
+  "landblock": "02F8",
+  "name": "Burun Cathedral",
+  "level": 100,
+  "distance": 715,
+  "entrance": {
+   "cell": 49808378,
+   "x": 110.0,
+   "y": -320.0,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 26015,
+    "name": "Burun Ruuk Lout",
+    "count": 82
+   },
+   {
+    "wcid": 26019,
+    "name": "Burun Ruuk Seer",
+    "count": 54
+   },
+   {
+    "wcid": 26014,
+    "name": "Burun Ruuk Fiend",
+    "count": 27
+   }
+  ]
+ },
+ {
+  "landblock": "02FB",
+  "name": "Olthoi Horde Nest",
+  "level": 60,
+  "distance": 795,
+  "entrance": {
+   "cell": 50004916,
+   "x": 90.0,
+   "y": -650.0,
+   "z": 0.005
+  },
+  "monsters": [
+   {
+    "wcid": 29956,
+    "name": "Olthoi Soldier",
+    "count": 171
+   },
+   {
+    "wcid": 3,
+    "name": "Olthoi Worker",
+    "count": 41
+   }
+  ]
+ },
+ {
+  "landblock": "02FC",
+  "name": "Olthoi Horde Nest",
+  "level": 60,
+  "distance": 785,
+  "entrance": {
+   "cell": 50070438,
+   "x": 90.0,
+   "y": -650.0,
+   "z": 0.005
+  },
+  "monsters": [
+   {
+    "wcid": 29956,
+    "name": "Olthoi Soldier",
+    "count": 115
+   },
+   {
+    "wcid": 212,
+    "name": "Olthoi Noble",
+    "count": 49
+   },
+   {
+    "wcid": 11478,
+    "name": "Olthoi Eviscerator",
+    "count": 33
+   },
+   {
+    "wcid": 11482,
+    "name": "Olthoi Noble",
+    "count": 17
+   }
+  ]
+ },
+ {
+  "landblock": "02FD",
+  "name": "Olthoi Horde Nest",
+  "level": 60,
+  "distance": 791,
+  "entrance": {
+   "cell": 50135974,
+   "x": 90.0,
+   "y": -650.0,
+   "z": 0.005
+  },
+  "monsters": [
+   {
+    "wcid": 29956,
+    "name": "Olthoi Soldier",
+    "count": 115
+   },
+   {
+    "wcid": 212,
+    "name": "Olthoi Noble",
+    "count": 49
+   },
+   {
+    "wcid": 11478,
+    "name": "Olthoi Eviscerator",
+    "count": 33
+   },
+   {
+    "wcid": 11482,
+    "name": "Olthoi Noble",
+    "count": 17
+   }
+  ]
+ },
+ {
+  "landblock": "02FE",
+  "name": "Frozen Library",
+  "level": 100,
+  "distance": 465,
+  "entrance": {
+   "cell": 50201678,
+   "x": 89.8631,
+   "y": -299.018,
+   "z": 0.005
+  },
+  "monsters": [
+   {
+    "wcid": 28650,
+    "name": "Demented Fiun",
+    "count": 38
+   },
+   {
+    "wcid": 28643,
+    "name": "Deranged Fiun",
+    "count": 38
+   },
+   {
+    "wcid": 28644,
+    "name": "Frenzied Fiun",
+    "count": 38
+   },
+   {
+    "wcid": 28636,
+    "name": "Rabid Eater",
+    "count": 18
+   }
+  ]
+ },
+ {
   "landblock": "039B",
   "name": "Steaming Hovel",
   "level": 8,
@@ -8481,6 +9128,35 @@
     "wcid": 235,
     "name": "Goldenback Tusker",
     "count": 14
+   }
+  ]
+ },
+ {
+  "landblock": "039F",
+  "name": "Singular Obsidian Repository",
+  "level": 80,
+  "distance": 1115,
+  "entrance": {
+   "cell": 60752625,
+   "x": 220.0,
+   "y": -330.0,
+   "z": 18.0
+  },
+  "monsters": [
+   {
+    "wcid": 1629,
+    "name": "Tusker Guard",
+    "count": 23
+   },
+   {
+    "wcid": 237,
+    "name": "Virindi Master",
+    "count": 7
+   },
+   {
+    "wcid": 10810,
+    "name": "Rampager",
+    "count": 6
    }
   ]
  },
@@ -8717,6 +9393,98 @@
   ]
  },
  {
+  "landblock": "2842",
+  "name": "Apostate Citadel Mines",
+  "level": 185,
+  "distance": 480,
+  "entrance": {
+   "cell": 675414371,
+   "x": 210.0,
+   "y": -710.0,
+   "z": 0.005
+  },
+  "monsters": [
+   {
+    "wcid": 40495,
+    "name": "Hea Apostate Shock Trooper",
+    "count": 19
+   },
+   {
+    "wcid": 40492,
+    "name": "Gotrok Aetherium Miner",
+    "count": 16
+   },
+   {
+    "wcid": 40499,
+    "name": "Apostate Servant",
+    "count": 13
+   }
+  ]
+ },
+ {
+  "landblock": "472D",
+  "name": "Massilor's Crypt",
+  "level": 180,
+  "distance": 255,
+  "entrance": {
+   "cell": 1194131719,
+   "x": 282.0,
+   "y": 199.0,
+   "z": -25.6
+  },
+  "monsters": [
+   {
+    "wcid": 35100,
+    "name": "Grave Rat",
+    "count": 19
+   },
+   {
+    "wcid": 35091,
+    "name": "Wight",
+    "count": 6
+   },
+   {
+    "wcid": 35093,
+    "name": "Wight Blade Sorcerer",
+    "count": 6
+   }
+  ]
+ },
+ {
+  "landblock": "526C",
+  "name": "Entrance to Portal Space",
+  "level": 105,
+  "distance": 281,
+  "entrance": {
+   "cell": 1382810637,
+   "x": 110.0,
+   "y": -110.0,
+   "z": 2.025
+  },
+  "monsters": [
+   {
+    "wcid": 14555,
+    "name": "Blinding Virindi Energy Cluster",
+    "count": 40
+   },
+   {
+    "wcid": 14557,
+    "name": "Faint Virindi Energy Cluster",
+    "count": 30
+   },
+   {
+    "wcid": 14558,
+    "name": "Vibrant Virindi Energy Cluster",
+    "count": 30
+   },
+   {
+    "wcid": 14556,
+    "name": "Dim Virindi Energy Cluster",
+    "count": 20
+   }
+  ]
+ },
+ {
   "landblock": "526E",
   "name": "Empyrean Acid Propylaeum",
   "level": 80,
@@ -8902,6 +9670,40 @@
    "z": -5.995
   },
   "monsters": []
+ },
+ {
+  "landblock": "536E",
+  "name": "Venemous Nidus",
+  "level": 50,
+  "distance": 245,
+  "entrance": {
+   "cell": 1399718524,
+   "x": 90.0,
+   "y": -50.0,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 15299,
+    "name": "Martinate Simulacrum",
+    "count": 15
+   },
+   {
+    "wcid": 1610,
+    "name": "Drudge Ravener",
+    "count": 11
+   },
+   {
+    "wcid": 1609,
+    "name": "Drudge Stalker",
+    "count": 9
+   },
+   {
+    "wcid": 15300,
+    "name": "Martinate Simulacrum Magician",
+    "count": 7
+   }
+  ]
  },
  {
   "landblock": "5456",
@@ -9113,74 +9915,6 @@
     "wcid": 14512,
     "name": "Frost",
     "count": 6
-   }
-  ]
- },
- {
-  "landblock": "5643",
-  "name": "Gromnie Clan Training Camp",
-  "level": 50,
-  "distance": 1249,
-  "entrance": {
-   "cell": 1447232469,
-   "x": 30.2209,
-   "y": -71.2641,
-   "z": 6.005
-  },
-  "monsters": [
-   {
-    "wcid": 11896,
-    "name": "Tumerok Lieutenant",
-    "count": 35
-   },
-   {
-    "wcid": 11870,
-    "name": "Tumerok Commander",
-    "count": 32
-   },
-   {
-    "wcid": 11876,
-    "name": "Tumerok Standard Bearer",
-    "count": 31
-   },
-   {
-    "wcid": 11899,
-    "name": "Tumerok Major",
-    "count": 16
-   }
-  ]
- },
- {
-  "landblock": "5644",
-  "name": "Mask Clan Training Camp",
-  "level": 50,
-  "distance": 1163,
-  "entrance": {
-   "cell": 1447297283,
-   "x": 1.14627,
-   "y": -69.928,
-   "z": -41.995
-  },
-  "monsters": [
-   {
-    "wcid": 11871,
-    "name": "Tumerok Commander",
-    "count": 38
-   },
-   {
-    "wcid": 11896,
-    "name": "Tumerok Lieutenant",
-    "count": 37
-   },
-   {
-    "wcid": 11899,
-    "name": "Tumerok Major",
-    "count": 23
-   },
-   {
-    "wcid": 11887,
-    "name": "Tumerok Controller",
-    "count": 20
    }
   ]
  },
@@ -9618,6 +10352,40 @@
   ]
  },
  {
+  "landblock": "5760",
+  "name": "Sand Caves",
+  "level": 220,
+  "distance": 396,
+  "entrance": {
+   "cell": 1465910397,
+   "x": 150.03,
+   "y": -68.1271,
+   "z": 23.006
+  },
+  "monsters": [
+   {
+    "wcid": 44034,
+    "name": "Burning Sands Golem",
+    "count": 9
+   },
+   {
+    "wcid": 44032,
+    "name": "Dust Golem",
+    "count": 8
+   },
+   {
+    "wcid": 44020,
+    "name": "War Armoredillo",
+    "count": 7
+   },
+   {
+    "wcid": 44016,
+    "name": "Guardian Armoredillo",
+    "count": 5
+   }
+  ]
+ },
+ {
   "landblock": "5765",
   "name": "Lost Ruins",
   "level": 200,
@@ -9892,142 +10660,6 @@
     "wcid": 24271,
     "name": "Olthoi Gardener",
     "count": 14
-   }
-  ]
- },
- {
-  "landblock": "5777",
-  "name": "Falcon Clan Training Camp",
-  "level": 50,
-  "distance": 1164,
-  "entrance": {
-   "cell": 1467417613,
-   "x": 241.9,
-   "y": 0.190061,
-   "z": 0.005
-  },
-  "monsters": [
-   {
-    "wcid": 11875,
-    "name": "Tumerok Standard Bearer",
-    "count": 47
-   },
-   {
-    "wcid": 11900,
-    "name": "Tumerok Major",
-    "count": 30
-   },
-   {
-    "wcid": 11897,
-    "name": "Tumerok Lieutenant",
-    "count": 30
-   },
-   {
-    "wcid": 11885,
-    "name": "Tumerok Controller",
-    "count": 20
-   }
-  ]
- },
- {
-  "landblock": "5778",
-  "name": "Serpent Clan Training Camp",
-  "level": 50,
-  "distance": 804,
-  "entrance": {
-   "cell": 1467482890,
-   "x": 11.1162,
-   "y": -80.074,
-   "z": 6.005
-  },
-  "monsters": [
-   {
-    "wcid": 11900,
-    "name": "Tumerok Major",
-    "count": 29
-   },
-   {
-    "wcid": 11879,
-    "name": "Tumerok Standard Bearer",
-    "count": 29
-   },
-   {
-    "wcid": 11873,
-    "name": "Tumerok Commander",
-    "count": 15
-   },
-   {
-    "wcid": 11889,
-    "name": "Tumerok Controller",
-    "count": 14
-   }
-  ]
- },
- {
-  "landblock": "5779",
-  "name": "Shreth Clan Training Camp",
-  "level": 50,
-  "distance": 1291,
-  "entrance": {
-   "cell": 1467548387,
-   "x": 70.0,
-   "y": -90.0,
-   "z": -5.995
-  },
-  "monsters": [
-   {
-    "wcid": 11874,
-    "name": "Tumerok Commander",
-    "count": 36
-   },
-   {
-    "wcid": 11898,
-    "name": "Tumerok Major",
-    "count": 36
-   },
-   {
-    "wcid": 11895,
-    "name": "Tumerok Lieutenant",
-    "count": 33
-   },
-   {
-    "wcid": 11880,
-    "name": "Tumerok Standard Bearer",
-    "count": 30
-   }
-  ]
- },
- {
-  "landblock": "577A",
-  "name": "Reedshark Clan Training Camp",
-  "level": 50,
-  "distance": 1157,
-  "entrance": {
-   "cell": 1467614060,
-   "x": 140.0,
-   "y": -200.0,
-   "z": 0.005
-  },
-  "monsters": [
-   {
-    "wcid": 11878,
-    "name": "Tumerok Standard Bearer",
-    "count": 43
-   },
-   {
-    "wcid": 11872,
-    "name": "Tumerok Commander",
-    "count": 39
-   },
-   {
-    "wcid": 11895,
-    "name": "Tumerok Lieutenant",
-    "count": 38
-   },
-   {
-    "wcid": 11888,
-    "name": "Tumerok Controller",
-    "count": 24
    }
   ]
  },
@@ -10491,6 +11123,30 @@
   ]
  },
  {
+  "landblock": "5863",
+  "name": "Desert Dwelling",
+  "level": 220,
+  "distance": 205,
+  "entrance": {
+   "cell": 1482883666,
+   "x": 181.62,
+   "y": -80.047,
+   "z": 21.511
+  },
+  "monsters": [
+   {
+    "wcid": 48802,
+    "name": "Ensorcelled Weapon",
+    "count": 7
+   },
+   {
+    "wcid": 48803,
+    "name": "Ensorcelled Weapon",
+    "count": 5
+   }
+  ]
+ },
+ {
   "landblock": "5864",
   "name": "Samurai Hausu",
   "level": 265,
@@ -10598,6 +11254,40 @@
     "wcid": 49616,
     "name": "Virindi Signat",
     "count": 9
+   }
+  ]
+ },
+ {
+  "landblock": "5868",
+  "name": "Chiming",
+  "level": 200,
+  "distance": 291,
+  "entrance": {
+   "cell": 1483211118,
+   "x": 130.0,
+   "y": -80.0,
+   "z": 14.711
+  },
+  "monsters": [
+   {
+    "wcid": 72420,
+    "name": "Olthoi Hive Soldier",
+    "count": 34
+   },
+   {
+    "wcid": 51287,
+    "name": "Virindi Clandestine",
+    "count": 25
+   },
+   {
+    "wcid": 72421,
+    "name": "Olthoi Hive Piercer",
+    "count": 18
+   },
+   {
+    "wcid": 72422,
+    "name": "Olthoi Hive Noble",
+    "count": 18
    }
   ]
  },
@@ -10810,6 +11500,30 @@
     "wcid": 51599,
     "name": "Pillar of Lightning",
     "count": 8
+   }
+  ]
+ },
+ {
+  "landblock": "5873",
+  "name": "Seed of Anger",
+  "level": 220,
+  "distance": 508,
+  "entrance": {
+   "cell": 1483932062,
+   "x": 140.0,
+   "y": -110.0,
+   "z": 12.0
+  },
+  "monsters": [
+   {
+    "wcid": 51349,
+    "name": "Hollow Servant",
+    "count": 18
+   },
+   {
+    "wcid": 51555,
+    "name": "Virindi Confer",
+    "count": 10
    }
   ]
  },
@@ -11115,6 +11829,40 @@
     "wcid": 22910,
     "name": "Pandemonium Shadow",
     "count": 11
+   }
+  ]
+ },
+ {
+  "landblock": "594C",
+  "name": "Gerent's Compound",
+  "level": 80,
+  "distance": 281,
+  "entrance": {
+   "cell": 1498153283,
+   "x": 50.0,
+   "y": -10.0,
+   "z": 5.995
+  },
+  "monsters": [
+   {
+    "wcid": 1757,
+    "name": "Shadow Lieutenant",
+    "count": 30
+   },
+   {
+    "wcid": 1610,
+    "name": "Drudge Ravener",
+    "count": 15
+   },
+   {
+    "wcid": 4253,
+    "name": "Panumbris Shadow",
+    "count": 15
+   },
+   {
+    "wcid": 4254,
+    "name": "Umbris Shadow",
+    "count": 9
    }
   ]
  },
@@ -11578,40 +12326,6 @@
   ]
  },
  {
-  "landblock": "5C46",
-  "name": "Tusker Gauntlet",
-  "level": 115,
-  "distance": 347,
-  "entrance": {
-   "cell": 1548091841,
-   "x": 40.088,
-   "y": -126.196,
-   "z": 0.005
-  },
-  "monsters": [
-   {
-    "wcid": 22518,
-    "name": "Devastator",
-    "count": 41
-   },
-   {
-    "wcid": 22606,
-    "name": "Tuskie Gunner",
-    "count": 36
-   },
-   {
-    "wcid": 22053,
-    "name": "Assailer",
-    "count": 25
-   },
-   {
-    "wcid": 22514,
-    "name": "Tusker Sycophant",
-    "count": 16
-   }
-  ]
- },
- {
   "landblock": "5C47",
   "name": "Tusker Grotto",
   "level": 30,
@@ -11894,6 +12608,40 @@
     "wcid": 7121,
     "name": "Skeleton Bone Lord",
     "count": 12
+   }
+  ]
+ },
+ {
+  "landblock": "5E45",
+  "name": "Black Death Catacombs",
+  "level": 115,
+  "distance": 467,
+  "entrance": {
+   "cell": 1581581175,
+   "x": 40.0,
+   "y": -160.0,
+   "z": 72.0
+  },
+  "monsters": [
+   {
+    "wcid": 23482,
+    "name": "Olthoi Warrior",
+    "count": 43
+   },
+   {
+    "wcid": 23990,
+    "name": "Olthoi Swarm Eviscerator",
+    "count": 22
+   },
+   {
+    "wcid": 24309,
+    "name": "Olthoi Swarm Eviscerator",
+    "count": 16
+   },
+   {
+    "wcid": 11482,
+    "name": "Olthoi Noble",
+    "count": 14
    }
   ]
  },
@@ -12627,25 +13375,6 @@
   ]
  },
  {
-  "landblock": "6679",
-  "name": "Crumbling Empyrean Mansion",
-  "level": 50,
-  "distance": 996,
-  "entrance": {
-   "cell": 1719206517,
-   "x": 13.6,
-   "y": -70.0,
-   "z": 0.005
-  },
-  "monsters": [
-   {
-    "wcid": 3,
-    "name": "Olthoi Worker",
-    "count": 59
-   }
-  ]
- },
- {
   "landblock": "667A",
   "name": "Mutilator Tunnels",
   "level": 115,
@@ -12826,6 +13555,321 @@
     "wcid": 72329,
     "name": "Gurog Minion",
     "count": 5
+   }
+  ]
+ },
+ {
+  "landblock": "6679",
+  "name": "Crumbling Empyrean Mansion",
+  "level": 50,
+  "distance": 996,
+  "entrance": {
+   "cell": 1719206517,
+   "x": 13.6,
+   "y": -70.0,
+   "z": 0.005
+  },
+  "monsters": [
+   {
+    "wcid": 3,
+    "name": "Olthoi Worker",
+    "count": 59
+   }
+  ]
+ },
+ {
+  "landblock": "006E",
+  "name": "Empyrean Workshop",
+  "level": 160,
+  "distance": 605,
+  "entrance": {
+   "cell": 7210334,
+   "x": 104.056,
+   "y": -44.0326,
+   "z": 0.005
+  },
+  "monsters": [
+   {
+    "wcid": 25663,
+    "name": "Void Knight",
+    "count": 30
+   },
+   {
+    "wcid": 31280,
+    "name": "Twisted Shadow",
+    "count": 22
+   },
+   {
+    "wcid": 25665,
+    "name": "Wretched",
+    "count": 15
+   }
+  ]
+ },
+ {
+  "landblock": "577A",
+  "name": "Reedshark Clan Training Camp",
+  "level": 50,
+  "distance": 1157,
+  "entrance": {
+   "cell": 1467614060,
+   "x": 140.0,
+   "y": -200.0,
+   "z": 0.005
+  },
+  "monsters": [
+   {
+    "wcid": 11878,
+    "name": "Tumerok Standard Bearer",
+    "count": 43
+   },
+   {
+    "wcid": 11872,
+    "name": "Tumerok Commander",
+    "count": 39
+   },
+   {
+    "wcid": 11895,
+    "name": "Tumerok Lieutenant",
+    "count": 38
+   },
+   {
+    "wcid": 11888,
+    "name": "Tumerok Controller",
+    "count": 24
+   }
+  ]
+ },
+ {
+  "landblock": "5779",
+  "name": "Shreth Clan Training Camp",
+  "level": 50,
+  "distance": 1291,
+  "entrance": {
+   "cell": 1467548387,
+   "x": 70.0,
+   "y": -90.0,
+   "z": -5.995
+  },
+  "monsters": [
+   {
+    "wcid": 11874,
+    "name": "Tumerok Commander",
+    "count": 36
+   },
+   {
+    "wcid": 11898,
+    "name": "Tumerok Major",
+    "count": 36
+   },
+   {
+    "wcid": 11895,
+    "name": "Tumerok Lieutenant",
+    "count": 33
+   },
+   {
+    "wcid": 11880,
+    "name": "Tumerok Standard Bearer",
+    "count": 30
+   }
+  ]
+ },
+ {
+  "landblock": "5643",
+  "name": "Gromnie Clan Training Camp",
+  "level": 50,
+  "distance": 1249,
+  "entrance": {
+   "cell": 1447232469,
+   "x": 30.2209,
+   "y": -71.2641,
+   "z": 6.005
+  },
+  "monsters": [
+   {
+    "wcid": 11896,
+    "name": "Tumerok Lieutenant",
+    "count": 35
+   },
+   {
+    "wcid": 11870,
+    "name": "Tumerok Commander",
+    "count": 32
+   },
+   {
+    "wcid": 11876,
+    "name": "Tumerok Standard Bearer",
+    "count": 31
+   },
+   {
+    "wcid": 11899,
+    "name": "Tumerok Major",
+    "count": 16
+   }
+  ]
+ },
+ {
+  "landblock": "5778",
+  "name": "Serpent Clan Training Camp",
+  "level": 50,
+  "distance": 804,
+  "entrance": {
+   "cell": 1467482890,
+   "x": 11.1162,
+   "y": -80.074,
+   "z": 6.005
+  },
+  "monsters": [
+   {
+    "wcid": 11900,
+    "name": "Tumerok Major",
+    "count": 29
+   },
+   {
+    "wcid": 11879,
+    "name": "Tumerok Standard Bearer",
+    "count": 29
+   },
+   {
+    "wcid": 11873,
+    "name": "Tumerok Commander",
+    "count": 15
+   },
+   {
+    "wcid": 11889,
+    "name": "Tumerok Controller",
+    "count": 14
+   }
+  ]
+ },
+ {
+  "landblock": "01B7",
+  "name": "Braid Mansion Ruin",
+  "level": 8,
+  "distance": 161,
+  "entrance": {
+   "cell": 28770726,
+   "x": -0.6,
+   "y": -12.77,
+   "z": 0.0
+  },
+  "monsters": [
+   {
+    "wcid": 4249,
+    "name": "Young Mosswart",
+    "count": 14
+   },
+   {
+    "wcid": 12,
+    "name": "Red Phyntos Wasp",
+    "count": 10
+   },
+   {
+    "wcid": 4108,
+    "name": "Gnawer Shreth",
+    "count": 5
+   }
+  ]
+ },
+ {
+  "landblock": "5644",
+  "name": "Mask Clan Training Camp",
+  "level": 50,
+  "distance": 1163,
+  "entrance": {
+   "cell": 1447297283,
+   "x": 1.14627,
+   "y": -69.928,
+   "z": -41.995
+  },
+  "monsters": [
+   {
+    "wcid": 11871,
+    "name": "Tumerok Commander",
+    "count": 38
+   },
+   {
+    "wcid": 11896,
+    "name": "Tumerok Lieutenant",
+    "count": 37
+   },
+   {
+    "wcid": 11899,
+    "name": "Tumerok Major",
+    "count": 23
+   },
+   {
+    "wcid": 11887,
+    "name": "Tumerok Controller",
+    "count": 20
+   }
+  ]
+ },
+ {
+  "landblock": "5777",
+  "name": "Falcon Clan Training Camp",
+  "level": 50,
+  "distance": 1164,
+  "entrance": {
+   "cell": 1467417613,
+   "x": 241.9,
+   "y": 0.190061,
+   "z": 0.005
+  },
+  "monsters": [
+   {
+    "wcid": 11875,
+    "name": "Tumerok Standard Bearer",
+    "count": 47
+   },
+   {
+    "wcid": 11900,
+    "name": "Tumerok Major",
+    "count": 30
+   },
+   {
+    "wcid": 11897,
+    "name": "Tumerok Lieutenant",
+    "count": 30
+   },
+   {
+    "wcid": 11885,
+    "name": "Tumerok Controller",
+    "count": 20
+   }
+  ]
+ },
+ {
+  "landblock": "5C46",
+  "name": "Tusker Gauntlet",
+  "level": 115,
+  "distance": 347,
+  "entrance": {
+   "cell": 1548091841,
+   "x": 40.088,
+   "y": -126.196,
+   "z": 0.005
+  },
+  "monsters": [
+   {
+    "wcid": 22518,
+    "name": "Devastator",
+    "count": 41
+   },
+   {
+    "wcid": 22606,
+    "name": "Tuskie Gunner",
+    "count": 36
+   },
+   {
+    "wcid": 22053,
+    "name": "Assailer",
+    "count": 25
+   },
+   {
+    "wcid": 22514,
+    "name": "Tusker Sycophant",
+    "count": 16
    }
   ]
  },
