@@ -30,7 +30,6 @@ namespace ACE.Server.WorldObjects
         public const double AcxGhostSeconds = 300;
         private const float AcxGhostLeash = 5.0f;
         private const float AcxGhostTranslucency = 0.5f;
-        private const float AcxGhostSelfTranslucency = 0.65f;   // your own view, a bit clearer than others see (JJ 2026-11-13: ~30% more)
 
         /// <summary>
         /// The corpse made by this player's last death (set in Creature.CreateCorpse)
@@ -117,48 +116,15 @@ namespace ACE.Server.WorldObjects
             Ethereal = ghost;
             ReportCollisions = !ghost;
             Attackable = !ghost;
-            // the player sees themselves more see-through than others see them
-            Translucency = ghost ? AcxGhostSelfTranslucency : null;
-            Session?.Network.EnqueueSend(new GameMessageUpdateObject(this));
-            // the client rebuilds its own character from that refresh with no stats (0/0 vitals, vitals bars reset,
-            // a use left hanging; JJ and Fiornos 2026-12-03): send the full character again, as login does
-            // 12-05: sent at once it could still land first (UI queue vs the refresh's Smartbox queue, and it is many
-            // fragments), and the refresh then wiped it again (JJ: both characters 0/0 after a death): send it a second
-            // later, with the three vitals
-            // 12-06: a release (/ls, timer) ends the ghost and teleports at once; the resend landed in portal space and
-            // the client kept the blank sheet (JJ: Eitri every skill 0, XP 0, level ???, running at a crawl): when
-            // teleporting, it waits for the arrival (AcxGhostSheetOnArrival) and goes a second after
-            AcxResendSheetLater();
+            // 12-08: the player is NOT sent an UpdateObject of themselves any more. The retail client rebuilds its own
+            // character from it with no stats (XP 0, level ???, every skill 0, 0/0 vitals; JJ 2026-12-03..08), and no
+            // later resend of the character repaired it (12-03, 12-05, 12-06 tries; Live log 12-08 08:03:03 "character
+            // resent", sheet still blank). Stock ACE never sends a player this about themselves (Player_Character's
+            // barber code has it commented out for the same desync). The ghost's own client still gets the ethereal
+            // state (EnqueueBroadcastPhysicsState below includes self); only seeing yourself see-through is lost.
             Translucency = ghost ? AcxGhostTranslucency : null;
             EnqueueBroadcastPhysicsState();
             EnqueueBroadcast(false, new GameMessageUpdateObject(this));
-        }
-
-        private bool acxSheetAfterTeleport;
-
-        private void AcxResendSheetLater()
-        {
-            if (Session == null) return;
-            var later = new ActionChain();
-            later.AddDelaySeconds(1.0);
-            later.AddAction(this, () =>
-            {
-                if (Session == null) return;
-                if (Teleporting) { acxSheetAfterTeleport = true; log.Info($"[GHOST] {Name}: character resend held for the teleport"); return; }
-                log.Info($"[GHOST] {Name}: character resent");
-                Session.Network.EnqueueSend(new GameEventPlayerDescription(Session));
-                Session.Network.EnqueueSend(new GameMessagePrivateUpdateVital(this, Health),
-                    new GameMessagePrivateUpdateVital(this, Stamina), new GameMessagePrivateUpdateVital(this, Mana));
-            });
-            later.EnqueueChain();
-        }
-
-        /// <summary>Called from OnTeleportComplete: the sheet resend held back by a teleport goes now (a second later).</summary>
-        public void AcxGhostSheetOnArrival()
-        {
-            if (!acxSheetAfterTeleport) return;
-            acxSheetAfterTeleport = false;
-            AcxResendSheetLater();
         }
 
         /// <summary>
