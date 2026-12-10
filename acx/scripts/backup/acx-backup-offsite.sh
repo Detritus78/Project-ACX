@@ -18,8 +18,10 @@ passphrase="$HOME/.config/acx/backup-passphrase"
 [[ -d "$hdd" ]] || { echo "acx-backup-offsite: the HDD isn't mounted and couldn't be mounted" >&2; exit 1; }
 [[ -s "$passphrase" ]] || { echo "acx-backup-offsite: $passphrase missing" >&2; exit 1; }
 
-last=$(gh release list -R "$repo" --limit 1 --json createdAt -q '.[0].createdAt // empty')
-if [[ -n "$last" ]] && (( $(date +%s) - $(date -d "$last" +%s) < 7 * 86400 - 3600 )); then
+# by publishedAt: a release's createdAt is its commit's date, the same for every release here (2026-12-10: so each new
+# upload was pruned at once as the oldest, and one was made every day). --now uploads whether or not it's due.
+last=$(gh release list -R "$repo" --limit 100 --json publishedAt -q 'map(.publishedAt) | max // empty')
+if [[ "${1:-}" != --now && -n "$last" ]] && (( $(date +%s) - $(date -d "$last" +%s) < 7 * 86400 - 3600 )); then
     echo "not due (last upload $last)"
     exit 0
 fi
@@ -41,6 +43,6 @@ gpg --batch --yes --pinentry-mode loopback --passphrase-file "$passphrase" --sym
 gh release create "$tag" "$tmp/$name.sql.gz.gpg" -R "$repo" --title "Live $tag" \
     --notes "Project ACX Live: auth, shard and world databases (mysqldump, gzip, gpg AES256). sha256 of the .sql.gz: $(sha256sum "$src" | cut -d' ' -f1)" >/dev/null
 
-gh release list -R "$repo" --limit 100 --json tagName,createdAt -q "sort_by(.createdAt) | reverse | .[$keep:] | .[].tagName" \
+gh release list -R "$repo" --limit 100 --json tagName,publishedAt -q "sort_by(.publishedAt) | reverse | .[$keep:] | .[].tagName" \
     | while read -r old; do gh release delete "$old" -R "$repo" --yes --cleanup-tag; done
 echo "uploaded $name"
