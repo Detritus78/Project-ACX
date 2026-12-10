@@ -3266,6 +3266,12 @@ namespace ACE.Server.WorldObjects
                 return;
             }
 
+            if (target is not Player && !AcxMules.TakesFromMule(target, item) && AcxMuleBlocks())   // Project ACX: a mule hands an NPC nothing but its trash
+            {
+                Session.Network.EnqueueSend(new GameEventInventoryServerSaveFailed(Session, itemGuid));
+                return;
+            }
+
             if (item.StackSize < amount)
             {
                 log.WarnFormat("Player 0x{0:X8}:{1} tried to give item with invalid amount ({4}) 0x{2:X8}:{3}.", Guid.Full, Name, item.Guid.Full, item.Name, amount);
@@ -3438,6 +3444,12 @@ namespace ACE.Server.WorldObjects
             if (item.Name == "IOU" && item.WeenieType == WeenieType.Book && target.Name == "Town Crier")
             {
                 HandleIOUTurnIn(target, item);
+                return;
+            }
+
+            if (AcxMules.TakesMuleBag(target, item))   // Project ACX: a Town Crier or a garbage barrel takes a Mule Bag off a mule's hands
+            {
+                AcxMules.GiveUpBag(this, target, (Container)item);
                 return;
             }
 

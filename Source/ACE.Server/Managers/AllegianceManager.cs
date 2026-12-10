@@ -275,7 +275,7 @@ namespace ACE.Server.Managers
             var timeRealAvg = Math.Min(RealCap, RealCap);
             var timeGameAvg = Math.Min(GameCap, GameCap);
 
-            var vassalFactor = Math.Min(0.25f * patronNode.TotalVassals, 1.0f);
+            var vassalFactor = Math.Min(0.25f * AcxMules.VassalsWithoutMules(patronNode), 1.0f)   /* Project ACX: mules don't count toward a patron's pass-up */;
 
             var factor1 = direct ? 50.0f : 16.0f;
             var factor2 = direct ? 22.5f : 8.0f;

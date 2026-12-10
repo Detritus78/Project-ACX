@@ -430,6 +430,9 @@ namespace ACE.Server.Managers
         /// </summary>
         private static Refusal CantTake(Player player, Contract shared, int sharerLevel)
         {
+            if (player.IsAcxMule)
+                return Refusal.Level;
+
             if (!Fellowship.AcxShareRule(new[] { sharerLevel, player.Level ?? 1 }).share)
                 return Refusal.Level;
 

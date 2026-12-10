@@ -47,7 +47,7 @@ namespace ACE.Server.WorldObjects
         public void HandleActionTargetedMissileAttack(uint targetGuid, uint attackHeight, float accuracyLevel)
         {
             AcxTrace($"request target {targetGuid:X8} accuracy {accuracyLevel:0.00} (attacking {Attacking}, current target {(MissileTarget?.IsAlive == true ? MissileTarget.Guid.Full.ToString("X8") : "none")}, busy {IsBusy})");
-            if (AcxGhostBlocks()) { OnAttackDone(); return; }   // Project ACX: ghosts don't fight
+            if (AcxGhostBlocks() || AcxMuleBlocks()) { OnAttackDone(); return; }   // Project ACX: ghosts and mules don't fight
             //log.Info($"-");
 
             if (CombatMode != CombatMode.Missile)

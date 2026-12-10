@@ -73,6 +73,7 @@ namespace ACE.Server.WorldObjects
             AcxGrantTradeSkills();   // Project ACX: trade skills trained free, once per character
             AcxGiveGuide();          // Project ACX: the ACX Guide book, once per character
             AcxTrainers.OnLogin(this);   // Project ACX: an Alchemist's starter bomb, once per character
+            AcxMules.OnLogin(this);      // Project ACX: a new mule's eighth pack
 
             HandlePreOrderItems();
 

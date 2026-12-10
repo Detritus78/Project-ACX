@@ -265,6 +265,9 @@ namespace ACE.Server.Managers
         /// </summary>
         public bool CanSolve(string questFormat)
         {
+            if (Creature is Player { IsAcxMule: true })   // Project ACX: mules do no quests, so quest pickups, timed portals and the like are closed to them
+                return false;
+
             var questName = GetQuestName(questFormat);
 
             // verify max solves / quest timer

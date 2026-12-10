@@ -200,6 +200,7 @@ namespace ACE.Entity.Enum.Properties
         AcxConcordiaRecall               = 30014,
         AcxTradeSkillsGranted            = 30015,
         AcxGuideGiven                    = 30016,
+        AcxMule                          = 30018,   // Project ACX: a storage-only character (Managers/AcxMules.cs)
         AcxExactPlacement                = 30017,   // Project ACX: placed exactly where it stands, never slid off things it overlaps (PhysicsObj)
     }
 }

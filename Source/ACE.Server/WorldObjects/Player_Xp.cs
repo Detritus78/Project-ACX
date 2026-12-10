@@ -23,6 +23,8 @@ namespace ACE.Server.WorldObjects
         {
             //Console.WriteLine($"{Name}.EarnXP({amount}, {sharable}, {fixedAmount})");
 
+            if (IsAcxMule) return;   // Project ACX: a mule earns nothing, so it passes nothing up
+
             amount = AcxCampManager.OnKillXp(this, amount, xpType, xpSource);   // Project ACX: T.A.R. camps scale kill XP first, as in ClassicACE
 
             // apply xp modifiers.  Quest XP is multiplicative with general XP modification

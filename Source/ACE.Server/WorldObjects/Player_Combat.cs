@@ -743,7 +743,7 @@ namespace ACE.Server.WorldObjects
         /// </summary>
         public void HandleActionChangeCombatMode(CombatMode newCombatMode, bool forceHandCombat = false, Action callback = null)
         {
-            if (newCombatMode != CombatMode.NonCombat && AcxGhostBlocks())   // Project ACX: ghosts don't fight
+            if (newCombatMode != CombatMode.NonCombat && (AcxGhostBlocks() || AcxMuleBlocks()))   // Project ACX: ghosts and mules don't fight
             {
                 SetCombatMode(CombatMode.NonCombat);
                 return;

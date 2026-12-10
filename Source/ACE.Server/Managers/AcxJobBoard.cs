@@ -295,6 +295,9 @@ namespace ACE.Server.Managers
         /// </summary>
         public static string TakeJob(Player player, int number)
         {
+            if (player.IsAcxMule)
+                return Player.AcxMuleLine;
+
             var near = player.CurrentLandblock?.GetWorldObjectsForPhysicsHandling()
                 .Where(wo => IsJobObject(wo) && player.GetCylinderDistance(wo) <= TakeRange)
                 .OrderBy(wo => player.GetCylinderDistance(wo)).FirstOrDefault();

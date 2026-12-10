@@ -78,6 +78,9 @@ namespace ACE.Server.Managers
             var session = player.Session;
             session.Network.EnqueueSend(new GameEventInventoryServerSaveFailed(session, itemGuid));
 
+            if (player.AcxMuleBlocks())
+                return true;
+
             if (!corpse.AcxMarkTakers.Add(player.Guid.Full))
             {
                 session.Network.EnqueueSend(new GameEventCommunicationTransientString(session, "Really? You already took yours. Want everyone else's too?"));

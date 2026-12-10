@@ -57,6 +57,8 @@ namespace ACE.Server.WorldObjects
                 return;
             }
 
+            if (AcxMuleBlocksUse(target)) return;   // Project ACX: mules only carry things
+
             // handle objects with built-in spells (transfer scrolls carry a SpellDID but handle their own use)
             if (sourceItem.SpellDID != null && sourceItem.WeenieType != WeenieType.SpellTransferScroll)
             {
@@ -188,6 +190,8 @@ namespace ACE.Server.WorldObjects
             var item = FindObject(itemGuid, SearchLocations.MyInventory | SearchLocations.MyEquippedItems | SearchLocations.Landblock);
 
             if (!VerifyDirectDoorUse(item)) return;
+
+            if (AcxMuleBlocksUse(item)) return;   // Project ACX: mules only carry things
 
             if (IsTrading && item.IsBeingTradedOrContainsItemBeingTraded(ItemsInTradeWindow))
             {

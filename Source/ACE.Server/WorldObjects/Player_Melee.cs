@@ -50,7 +50,7 @@ namespace ACE.Server.WorldObjects
         /// </summary>
         public void HandleActionTargetedMeleeAttack(uint targetGuid, uint attackHeight, float powerLevel)
         {
-            if (AcxGhostBlocks()) { OnAttackDone(); return; }   // Project ACX: ghosts don't fight
+            if (AcxGhostBlocks() || AcxMuleBlocks()) { OnAttackDone(); return; }   // Project ACX: ghosts and mules don't fight
             //log.Info($"-");
 
             if (CombatMode != CombatMode.Melee)

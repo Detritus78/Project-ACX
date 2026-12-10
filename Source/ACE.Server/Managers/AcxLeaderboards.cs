@@ -52,7 +52,7 @@ namespace ACE.Server.Managers
         /// <summary>
         /// Admins stay off the boards and out of wealth ranks, unless acx_leaderboards_include_admins (Preview only, for testing)
         /// </summary>
-        public static bool Counts(IPlayer player) => (player.Account?.AccessLevel ?? 0) == (uint)AccessLevel.Player || PropertyManager.GetBool("acx_leaderboards_include_admins").Item;
+        public static bool Counts(IPlayer player) => player.GetProperty(PropertyBool.AcxMule) != true && ((player.Account?.AccessLevel ?? 0) == (uint)AccessLevel.Player || PropertyManager.GetBool("acx_leaderboards_include_admins").Item);
 
         private static List<IPlayer> RankedPlayers() => PlayerManager.GetAllPlayers().Where(Counts).ToList();
 
