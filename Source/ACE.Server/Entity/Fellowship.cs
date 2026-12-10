@@ -456,9 +456,10 @@ namespace ACE.Server.Entity
             if (fellows.Count == 0)
                 return;
 
-            var (share, even) = AcxShareRule(fellows.Values.Select(f => f.Level ?? 1));
-            ShareXP = share && DesiredShareXP;
-            EvenShare = share && even;
+            // Project ACX (2026-12-10): who shares is worked out for each kill and turn-in (SplitXp), so one member out of
+            // range no longer turns sharing off for everyone; a fellowship that wants to share shows as sharing, evenly
+            ShareXP = DesiredShareXP;
+            EvenShare = ShareXP;
         }
 
         /// <summary>
@@ -510,7 +511,7 @@ namespace ACE.Server.Entity
         /// <param name="amount">The input amount of XP</param>
         /// <param name="xpType">The type of XP (quest XP is handled differently)</param>
         /// <param name="player">The fellowship member who originated the XP</param>
-        public void SplitXp(ulong amount, XpType xpType, ShareType shareType, Player player)
+        public void SplitXp(ulong amount, XpType xpType, ShareType shareType, Player player, Creature acxSource = null)
         {
             // https://asheron.fandom.com/wiki/Announcements_-_2002/02_-_Fever_Dreams#Letter_to_the_Players_1
 
@@ -518,12 +519,15 @@ namespace ACE.Server.Entity
 
             shareType &= ~ShareType.Fellowship;
 
+            // Project ACX: the fellows who share with this earner under the level rules (the earner first)
+            var inBand = AcxInBand(player, fellowshipMembers.Values);
+
             // quest turn-ins: flat share (retail default)
             if (xpType == XpType.Quest && !PropertyManager.GetBool("fellow_quest_bonus").Item)
             {
-                var perAmount = (long)amount / fellowshipMembers.Count;
+                var perAmount = (long)amount / inBand.Count;
 
-                foreach (var member in fellowshipMembers.Values)
+                foreach (var member in inBand)
                 {
                     var fellowXpType = player == member ? XpType.Quest : XpType.Fellowship;
 
@@ -535,15 +539,18 @@ namespace ACE.Server.Entity
             // but with a significant boost to the amount of xp, based on # of fellowship members
             else if (EvenShare)
             {
-                var totalAmount = (ulong)Math.Round(amount * GetMemberSharePercent());
+                // Project ACX: the level rules' fellows, and anyone else here who could fight this monster themselves
+                var sharers = AcxKillSharers(player, inBand, fellowshipMembers.Values, acxSource);
 
-                foreach (var member in fellowshipMembers.Values)
+                var totalAmount = (ulong)Math.Round(amount * AcxSharePercent(sharers.Count));
+
+                foreach (var member in sharers)
                 {
                     var shareAmount = (ulong)Math.Round(totalAmount * GetDistanceScalar(player, member, xpType));
 
                     var fellowXpType = player == member ? xpType : XpType.Fellowship;
 
-                    member.GrantXP((long)shareAmount, fellowXpType, shareType);
+                    member.GrantXP((long)shareAmount, fellowXpType, shareType, acxHunt: xpType == XpType.Kill);
                 }
 
                 return;
@@ -592,7 +599,7 @@ namespace ACE.Server.Entity
                 // updated: retail supposedly did not do this
                 //var shareableMembers = GetFellowshipMembers().Values.Where(f => f.MaximumLuminance != null).ToList();
 
-                var shareableMembers = GetFellowshipMembers().Values.ToList();
+                var shareableMembers = AcxInBand(player, GetFellowshipMembers().Values);   // Project ACX: the level rules, per earner
 
                 if (shareableMembers.Count == 0)
                     return;
@@ -613,11 +620,45 @@ namespace ACE.Server.Entity
             }
         }
 
-        internal double GetMemberSharePercent()
-        {
-            var fellowshipMembers = GetFellowshipMembers();
+        internal double GetMemberSharePercent() => AcxSharePercent(GetFellowshipMembers().Count);
 
-            switch (fellowshipMembers.Count)
+        /// <summary>
+        /// Project ACX: the fellows who share with this earner under the level rules (AcxShareRule, taken two at a time), the
+        /// earner first. Mules never share.
+        /// </summary>
+        private static List<Player> AcxInBand(Player earner, IEnumerable<Player> members)
+        {
+            var list = new List<Player> { earner };
+            foreach (var m in members)
+                if (m != earner && !m.IsAcxMule && AcxShareRule(new[] { earner.Level ?? 1, m.Level ?? 1 }).share)
+                    list.Add(m);
+            return list;
+        }
+
+        /// <summary>
+        /// Project ACX (2026-12-10, "share by the monster"): a fellow outside the level rules still shares a kill when the
+        /// monster is one they could fight themselves, no more than acx_fellowship_monster_gap levels above them (-1 turns
+        /// this off). So a veteran can hunt with low fellows in their dungeon and everyone shares, while low fellows get
+        /// nothing from monsters far above them. Such a fellow only counts while they're here (in sharing range).
+        /// </summary>
+        public static bool AcxCanFight(int memberLevel, int monsterLevel, long gap) => gap >= 0 && monsterLevel <= memberLevel + gap;
+
+        private List<Player> AcxKillSharers(Player earner, List<Player> inBand, IEnumerable<Player> members, Creature monster)
+        {
+            var sharers = new List<Player>(inBand);
+            if (monster?.Level == null)
+                return sharers;
+
+            var gap = PropertyManager.GetLong("acx_fellowship_monster_gap").Item;
+            foreach (var m in members)
+                if (!sharers.Contains(m) && !m.IsAcxMule && AcxCanFight(m.Level ?? 1, monster.Level.Value, gap) && GetDistanceScalar(earner, m, XpType.Kill) > 0)
+                    sharers.Add(m);
+            return sharers;
+        }
+
+        public static double AcxSharePercent(int count)
+        {
+            switch (count)
             {
                 case 1:
                     return 1.0;

@@ -50,7 +50,7 @@ namespace ACE.Server.Command.Handlers
                     break;
             }
 
-            CommandHandlerHelper.WriteOutputInfo(session, player.AcxXphReport());
+            CommandHandlerHelper.WriteOutputInfo(session, player.AcxXphReport() + (AcxCatchUp.Describe(player) is string catchUp ? "\n" + catchUp : ""));   // Project ACX: the catch-up bonus
         }
     }
 }

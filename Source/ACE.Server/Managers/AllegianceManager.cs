@@ -192,16 +192,31 @@ namespace ACE.Server.Managers
         // This function can be called from multi-threaded operations
         // We must add thread safety to prevent AllegianceManager corruption
         // We must also protect against cross-thread operations on vassal/patron (non-concurrent collections)
-        public static void PassXP(AllegianceNode vassalNode, ulong amount, bool direct)
+        public static void PassXP(AllegianceNode vassalNode, ulong amount, bool direct, bool acxHunt = false)
         {
-            WorldManager.EnqueueAction(new ActionEventDelegate(() => DoPassXP(vassalNode, amount, direct)));
+            WorldManager.EnqueueAction(new ActionEventDelegate(() => DoPassXP(vassalNode, amount, direct, acxHunt)));
         }
 
-        private static void DoPassXP(AllegianceNode vassalNode, ulong amount, bool direct)
+        private static bool AcxHuntingTogether(AllegianceNode vassalNode)
+        {
+            if (vassalNode?.Patron == null)
+                return false;
+            var vassal = PlayerManager.GetOnlinePlayer(vassalNode.PlayerGuid);
+            var patron = PlayerManager.GetOnlinePlayer(vassalNode.Patron.PlayerGuid);
+            return vassal?.Fellowship != null && patron != null && vassal.Fellowship == patron.Fellowship
+                && vassal.Fellowship.GetDistanceScalar(vassal, patron, ACE.Entity.Enum.XpType.Kill) > 0;
+        }
+
+        private static void DoPassXP(AllegianceNode vassalNode, ulong amount, bool direct, bool acxHunt = false)
         {
             if (!PropertyManager.GetBool("allow_allegiance_passup").Item)   // Project ACX: pass-up toggle and multiplier
                 return;
-            amount = (ulong)(amount * PropertyManager.GetDouble("allegiance_passup_multiplier").Item);
+            // Project ACX (2026-12-10): kill experience passes up at acx_passup_together_multiplier while vassal and patron hunt
+            // together (same fellowship, in sharing range); turn-ins and everything further up the chain at the usual rate
+            var multiplier = PropertyManager.GetDouble("allegiance_passup_multiplier").Item;
+            if (direct && acxHunt && AcxHuntingTogether(vassalNode))
+                multiplier = Math.Max(multiplier, PropertyManager.GetDouble("acx_passup_together_multiplier").Item);
+            amount = (ulong)(amount * multiplier);
 
             // http://asheron.wikia.com/wiki/Allegiance_Experience
 

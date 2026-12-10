@@ -47,7 +47,7 @@ namespace ACE.Server.WorldObjects
 
             m_amount += AcxKillXpBonus(m_amount, xpType);   // Project ACX: outdoor kill bonus
 
-            GrantXP(m_amount, xpType, shareType);
+            GrantXP(m_amount, xpType, shareType, xpSource);
         }
 
         /// <summary>
@@ -56,8 +56,9 @@ namespace ACE.Server.WorldObjects
         /// <param name="amount">The amount of XP to grant to the player</param>
         /// <param name="xpType">The source of the XP being granted</param>
         /// <param name="shareable">If TRUE, this XP can be shared with fellowship members</param>
-        public void GrantXP(long amount, XpType xpType, ShareType shareType = ShareType.All)
+        public void GrantXP(long amount, XpType xpType, ShareType shareType = ShareType.All, Creature acxSource = null, bool acxHunt = false)   // Project ACX: the monster killed; acxHunt = a fellow's kill
         {
+            if (IsAcxMule) return;   // Project ACX: nor through a fellowship
             if (xpType == XpType.Fellowship && IsAcxGhost) return;   // Project ACX: no fellowship experience while a ghost
             if (IsOlthoiPlayer)
             {
@@ -71,17 +72,18 @@ namespace ACE.Server.WorldObjects
             {
                 // this will divy up the XP, and re-call this function
                 // with ShareType.Fellowship removed
-                Fellowship.SplitXp((ulong)amount, xpType, shareType, this);
+                Fellowship.SplitXp((ulong)amount, xpType, shareType, this, acxSource);
                 return;
             }
 
             // Make sure UpdateXpAndLevel is done on this players thread
-            EnqueueAction(new ActionEventDelegate(() => UpdateXpAndLevel(amount, xpType)));
+            var landed = AcxCatchUp.Apply(this, amount, xpType);   // Project ACX: the catch-up bonus; pass-up below goes by the amount before it
+            EnqueueAction(new ActionEventDelegate(() => UpdateXpAndLevel(landed, xpType)));
 
             // for passing XP up the allegiance chain,
             // this function is only called at the very beginning, to start the process.
             if (shareType.HasFlag(ShareType.Allegiance))
-                UpdateXpAllegiance(amount);
+                UpdateXpAllegiance(amount, acxHunt || xpType == XpType.Kill);
 
             // only certain types of XP are granted to items
             if (xpType == XpType.Kill || xpType == XpType.Quest)
@@ -132,11 +134,11 @@ namespace ACE.Server.WorldObjects
         /// <summary>
         /// Optionally passes XP up the Allegiance tree
         /// </summary>
-        private void UpdateXpAllegiance(long amount)
+        private void UpdateXpAllegiance(long amount, bool acxHunt = false)
         {
             if (!HasAllegiance) return;
 
-            AllegianceManager.PassXP(AllegianceNode, (ulong)amount, true);
+            AllegianceManager.PassXP(AllegianceNode, (ulong)amount, true, acxHunt);
         }
 
         /// <summary>

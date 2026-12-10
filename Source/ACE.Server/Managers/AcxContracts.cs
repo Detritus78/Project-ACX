@@ -30,6 +30,9 @@ namespace ACE.Server.Managers
     /// finishing pays on the spot (experience, pyreals and a full bag of salvage, scaled to the dungeon).
     /// A contract and its gem run out 24 hours after they're handed out.
     /// /contract lists yours; /contract drop gives one up; /sc [number] shares one with your fellowship, the top one by default (see Share).
+    /// Escorts (2026-12-10): a fellow above the sharer's level range can't take a copy, so /sc offers them an escort instead:
+    /// the gem to get there, no slot used and no reward of their own, and acx_escort_marks ACX Marks when the sharer finishes
+    /// while they're in the dungeon together (acx_escort_daily of those in 20 hours). An escort ends with its 24 hours.
     /// The dungeons come from Content/exploration/markers.json.
     /// </summary>
     public static class AcxContracts
@@ -74,6 +77,8 @@ namespace ACE.Server.Managers
             public int Progress { get; set; }
             public double Received { get; set; }
             public bool Started { get; set; }   // used its gem or walked into its dungeon
+            public uint EscortOf { get; set; }   // an escort: the character whose contract this is
+            public string EscortFor { get; set; }   // and their name
 
             public bool IsKill => TargetWcid != 0;
             // a shared contract may replace one with no kills yet, even if its gem was used or its dungeon entered (JJ
@@ -86,6 +91,8 @@ namespace ACE.Server.Managers
         {
             public List<Contract> Active { get; set; } = new();
             public List<double> Cooldowns { get; set; } = new();   // when each resting slot takes a contract again
+            public List<Contract> Escorts { get; set; } = new();   // other characters' contracts this one is escorting (no slot)
+            public List<double> EscortPaid { get; set; } = new();   // when escort Marks were paid, for acx_escort_daily
         }
 
         private const int Slots = 3;
@@ -156,6 +163,12 @@ namespace ACE.Server.Managers
                 RemoveGem(player, c);
                 player.Session.Network.EnqueueSend(new GameMessageSystemChat($"Your contract has run out: {c.Task}.", ChatMessageType.Broadcast));
             }
+            var escortsOver = state.Escorts.Where(c => now - c.Received >= Lifetime).ToList();
+            foreach (var c in escortsOver)
+            {
+                state.Escorts.Remove(c);
+                RemoveGem(player, c);
+            }
 
             // a kill contract for a monster its dungeon no longer lists (2026-11-18: event-only spawns such as Carrion
             // Shrethlets, which never appear while their event is off) asks for one the dungeon does spawn, or becomes an
@@ -176,7 +189,7 @@ namespace ACE.Server.Managers
                 player.Session.Network.EnqueueSend(new GameMessageSystemChat($"Your contract changed: {was} is now {c.Task}.", ChatMessageType.Broadcast));
             }
 
-            if (state.Cooldowns.RemoveAll(t => t <= now) > 0 || expired.Count > 0 || retargeted)
+            if (state.Cooldowns.RemoveAll(t => t <= now) > 0 || expired.Count > 0 || retargeted || escortsOver.Count > 0)
                 Save(player, state);
             return state;
         }
@@ -248,6 +261,8 @@ namespace ACE.Server.Managers
                 for (var i = 0; i < state.Active.Count; i++)
                     lines.Add($"  {i + 1}. {Describe(state.Active[i])}{(state.Active[i].IsKill ? $": {state.Active[i].Progress}/{state.Active[i].Needed}" : "")}");
             }
+            foreach (var e in state.Escorts)
+                lines.Add($"  Escorting {e.EscortFor}: {Describe(e)}");
             foreach (var ready in state.Cooldowns.OrderBy(t => t))
                 lines.Add($"  Resting slot: takes a new contract in {Until(ready)}.");
             var free = FreeSlots(state);
@@ -393,11 +408,95 @@ namespace ACE.Server.Managers
                         offered = true;
                         break;
 
-                    // a fellow outside the fellowship level rules, or who already holds it, never sees it
+                    case Refusal.Level:
+                        if (OfferEscort(player, fellow, contract))
+                            offered = true;
+                        break;
+
+                    // a lower fellow outside the fellowship level rules, or one who already holds it, never sees it
                 }
             }
 
             player.SendMessage(offered ? "Contract offered." : "Nobody in your fellowship can take that contract.");
+        }
+
+        /// <summary>
+        /// A fellow above the sharer's level range is asked to escort the contract instead of taking a copy
+        /// </summary>
+        private static bool OfferEscort(Player owner, Player fellow, Contract contract)
+        {
+            var marks = PropertyManager.GetLong("acx_escort_marks").Item;
+            if (marks <= 0 || fellow.IsAcxMule || (fellow.Level ?? 1) <= (owner.Level ?? 1))
+                return false;
+            var ownerGuid = owner.Guid.Full;
+            if (Load(fellow).Escorts.Any(e => e.EscortOf == ownerGuid && SameTask(e, contract)))
+                return false;
+
+            var prompt = $"{owner.Name} asks you to escort a contract:\n\n{Describe(contract)}\n\nYou get a gem to its entrance, and {(marks == 1 ? "an ACX Mark" : $"{marks} ACX Marks")} "
+                + $"when {owner.Name} finishes it with you there.\n\nEscort?";
+            return fellow.ConfirmationManager.EnqueueSend(new Confirmation_AcxChoice(fellow.Guid, () => AcceptEscort(fellow, contract, ownerGuid), () => Answer(ownerGuid, false)), prompt);
+        }
+
+        private static void AcceptEscort(Player fellow, Contract shared, uint ownerGuid)
+        {
+            var owner = PlayerManager.GetOnlinePlayer(ownerGuid);
+            var state = Load(fellow);
+            if (owner == null || state.Escorts.Any(e => e.EscortOf == ownerGuid && SameTask(e, shared)))
+                return;
+
+            var copy = new Contract
+            {
+                Id = Guid.NewGuid().ToString("N")[..8], Landblock = shared.Landblock, Name = shared.Name, Level = shared.Level, Distance = shared.Distance,
+                TargetWcid = shared.TargetWcid, TargetName = shared.TargetName, Needed = shared.Needed, Received = Time.GetUnixTime(),
+                EscortOf = ownerGuid, EscortFor = owner.Name
+            };
+
+            var error = GiveGem(fellow, copy);
+            if (error != null)
+            {
+                fellow.SendMessage(error);
+                Answer(ownerGuid, false);
+                return;
+            }
+
+            state.Escorts.Add(copy);
+            Save(fellow, state);
+            Answer(ownerGuid, true);
+        }
+
+        /// <summary>
+        /// The owner finished: each fellow escorting this contract is done with it, and paid if they're in the dungeon too
+        /// </summary>
+        private static void PayEscorts(Player owner, Contract done)
+        {
+            if (owner.Fellowship == null)
+                return;
+
+            var ownerGuid = owner.Guid.Full;
+            foreach (var fellow in owner.Fellowship.GetFellowshipMembers().Values.Where(f => f != owner && f.GetProperty(PropertyString.AcxContracts) != null))
+            {
+                var state = Load(fellow);
+                var escort = state.Escorts.FirstOrDefault(e => e.EscortOf == ownerGuid && SameTask(e, done));
+                if (escort == null)
+                    continue;
+
+                state.Escorts.Remove(escort);
+                RemoveGem(fellow, escort);
+
+                var now = Time.GetUnixTime();
+                state.EscortPaid.RemoveAll(t => now - t >= SlotCooldown);
+                var marks = (int)Math.Max(0, PropertyManager.GetLong("acx_escort_marks").Item);
+                if (fellow.CurrentLandblock != owner.CurrentLandblock)
+                    fellow.SendMessage($"{owner.Name} finished the contract without you there: no Mark.");
+                else if (state.EscortPaid.Count >= PropertyManager.GetLong("acx_escort_daily").Item)
+                    fellow.SendMessage("Escort done. No Mark this time: you've had your escort Marks for now.");
+                else if (marks > 0)
+                {
+                    state.EscortPaid.Add(now);
+                    AcxMarks.Give(fellow, "escort", $"escorting {owner.Name}", marks);
+                }
+                Save(fellow, state);
+            }
         }
 
         private static void Answer(uint sharer, bool accepted) => PlayerManager.GetOnlinePlayer(sharer)?.SendMessage(accepted ? "Contract accepted." : "Contract rejected.");
@@ -517,7 +616,8 @@ namespace ACE.Server.Managers
         public static void UseGem(Gem gem, Player player)
         {
             var id = gem.GetProperty(PropertyString.AcxContractId);
-            var contract = Load(player).Active.FirstOrDefault(c => c.Id == id);
+            var gemState = Load(player);
+            var contract = gemState.Active.FirstOrDefault(c => c.Id == id) ?? gemState.Escorts.FirstOrDefault(c => c.Id == id);   // Project ACX: or one it's escorting
             var dungeon = contract != null ? Dungeons.FirstOrDefault(d => d.Landblock == contract.Landblock) : null;
 
             if (dungeon == null)
@@ -642,6 +742,7 @@ namespace ACE.Server.Managers
             if (marks > 0)
                 AcxMarks.Give(player, "contract", null, marks);
             var markText = marks == 1 ? "an ACX Mark" : $"{marks} ACX Marks";
+            PayEscorts(player, contract);
             player.Session.Network.EnqueueSend(new GameMessageSystemChat($"Contract complete: {contract.Task}! You're paid {pyreals:N0} pyreals, a full bag of salvage, {markText} and some experience.", ChatMessageType.Broadcast));
         }
     }
