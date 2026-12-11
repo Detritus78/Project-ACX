@@ -290,10 +290,10 @@ namespace ACE.Server.Network.Structure
             {
                 var longDesc = "";
 
-                if (wo.HouseOwner.HasValue && wo.HouseOwner.Value > 0)
+                if (AcxVaults.IsVault(wo))
+                    longDesc = AcxVaults.Describe(wo);   // Project ACX: Haven vault lease (a leased vault has a HouseOwner, no ParentLink)
+                else if (wo.HouseOwner.HasValue && wo.HouseOwner.Value > 0)
                     longDesc = $"Owned by {wo.ParentLink.HouseOwnerName}\n";
-                else if (AcxVaults.IsVault(wo))
-                    longDesc = AcxVaults.Describe(wo);   // Project ACX: Haven vault lease
 
                 var discardString = PropertiesString.Where(x => x.Key != PropertyString.Use).Select(x => x.Key).ToList();
                 foreach (var key in discardString)

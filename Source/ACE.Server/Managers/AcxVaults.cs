@@ -86,13 +86,44 @@ namespace ACE.Server.Managers
                     continue;
                 // Project ACX: a leased vault shows its leaseholder (JJ 2026-11-24: "when you click on a vault you see a name of
                 // the owner? i.e. vault 3-B Brokk"); messages still say just "Vault 3-B" (VaultName)
-                var owner = Leaseholder(vault) != null ? vault.GetProperty(PropertyString.AcxVaultOwnerName) : null;
-                var name = string.IsNullOrEmpty(owner) ? label : $"{label} {owner}";
+                SyncHouseOwner(vault);
+                var name = ShownName(vault, label);
                 if (vault.Name == name)
                     continue;
                 vault.Name = name;
                 vault.EnqueueBroadcast(new GameMessagePublicUpdatePropertyString(vault, PropertyString.Name, name));
             }
+        }
+
+        /// <summary>
+        /// The name on the vault itself: "Vault 3-B Brokk" (JJ 2026-12-11: no "Storage" in it; the HouseOwner property keeps
+        /// looting plugins out, see SyncHouseOwner)
+        /// </summary>
+        private static string ShownName(WorldObject vault, string label)
+        {
+            var owner = Leaseholder(vault) != null ? vault.GetProperty(PropertyString.AcxVaultOwnerName) : null;
+            return string.IsNullOrEmpty(owner) ? label : $"{label} {owner}";
+        }
+
+        /// <summary>
+        /// A leased vault carries its leaseholder as HouseOwner, as retail house storage does (House.SetLinkProperties),
+        /// so clients and plugins that leave house storage alone leave vaults alone too (JJ 2026-12-11, the retail-like
+        /// fix for RynthAi looting a vault: it skips containers with a house owner). Hooks get none: Hooker.cs reads a
+        /// hook's HouseOwner as "belongs to a house" and checks the house's permissions, and vault hooks have no house.
+        /// The appraisal checks IsVault before HouseOwner (AppraiseInfo), so the vault's own description stays.
+        /// </summary>
+        private static void SyncHouseOwner(WorldObject vault)
+        {
+            uint? owner = null;
+            if (Leaseholder(vault) != null)
+            {
+                var name = vault.GetProperty(PropertyString.AcxVaultOwnerName);
+                owner = (string.IsNullOrEmpty(name) ? null : PlayerManager.FindByName(name)?.Guid.Full) ?? vault.Guid.Full;
+            }
+            if (vault.HouseOwner == owner)
+                return;
+            vault.HouseOwner = owner;
+            vault.EnqueueBroadcast(new GameMessagePublicUpdateInstanceID(vault, PropertyInstanceId.HouseOwner, new ObjectGuid(owner ?? 0)));
         }
 
         private static long Now => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -120,14 +151,11 @@ namespace ACE.Server.Managers
         /// </summary>
         public static void OnVaultCreated(Storage vault)
         {
-            // the leaseholder in the name from the start (the saved name is "Vault 3-B", or "Vault 3-B Owner" once saved since)
-            var words = (vault.Name ?? "").Split(' ');
+            // the leaseholder in the name from the start (the saved name is "Vault 3-B" or "Vault 3-B Owner"; a "Storage"
+            // in front, saved on Preview 12-10/11, is dropped)
+            var words = (vault.Name ?? "").Split(' ').SkipWhile(w => w == "Storage").ToArray();
             if (words.Length >= 2 && words[0] == "Vault")
-            {
-                var owner = Leaseholder(vault) != null ? vault.GetProperty(PropertyString.AcxVaultOwnerName) : null;
-                var label = $"{words[0]} {words[1]}";
-                vault.Name = string.IsNullOrEmpty(owner) ? label : $"{label} {owner}";
-            }
+                vault.Name = ShownName(vault, $"{words[0]} {words[1]}");
 
             // named once its landblock has loaded the other vaults
             var chain = new ActionChain();
