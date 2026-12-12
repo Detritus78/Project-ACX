@@ -21,6 +21,13 @@ namespace ACE.Server.Command.Handlers
             "[start [town] [warning minutes] | stop | kill | next <minutes> | list | reload | horde [town] [minutes] | horde stop | horde kill | hordes]")]
         public static void HandleAcxInvasion(Session session, params string[] parameters)
         {
+            // Project ACX: run on the world thread, which spawning needs (from the console, horde monsters were added to
+            // their landblocks off it and never woke up to fight; JJ 2026-12-12: "they are just standing there")
+            WorldManager.EnqueueAction(new ACE.Server.Entity.Actions.ActionEventDelegate(() => RunAcxInvasion(session, parameters)));
+        }
+
+        private static void RunAcxInvasion(Session session, string[] parameters)
+        {
             string result;
             if (parameters.Length == 0)
                 result = AcxInvasions.Status(true);
