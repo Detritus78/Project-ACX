@@ -44,11 +44,13 @@ namespace ACE.Server.WorldObjects
 
             //QuestManager.OnDeath(lastDamager?.TryGetAttacker());
 
-            if (KillQuest != null)
+            // Project ACX: horde monsters are no quest source (JJ 2026-12-12): no kill-task counts, no death emotes (their
+            // quest keys, items and lines like "There appears to be a key on the body")
+            if (KillQuest != null && !AcxHordeMember)
                 OnDeath_HandleKillTask(KillQuest);
-            if (KillQuest2 != null)
+            if (KillQuest2 != null && !AcxHordeMember)
                 OnDeath_HandleKillTask(KillQuest2);
-            if (KillQuest3 != null)
+            if (KillQuest3 != null && !AcxHordeMember)
                 OnDeath_HandleKillTask(KillQuest3);
 
             AcxContracts.OnCreatureDeath(this, lastDamager);   // Project ACX: kill contracts
@@ -127,7 +129,8 @@ namespace ACE.Server.WorldObjects
             var motionDeath = new Motion(MotionStance.NonCombat, MotionCommand.Dead);
             var deathAnimLength = ExecuteMotion(motionDeath);
 
-            EmoteManager.OnDeath(lastDamager);
+            if (!AcxHordeMember)   // Project ACX: see above
+                EmoteManager.OnDeath(lastDamager);
 
             var dieChain = new ActionChain();
 
