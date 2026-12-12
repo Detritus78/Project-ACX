@@ -28,9 +28,9 @@
        "level": 30
       },
       {
-       "wcid": 1619,
-       "name": "Mosswart Shaman",
-       "level": 20
+       "wcid": 210,
+       "name": "Mosswart Chief",
+       "level": 30
       }
      ],
      "warlord": {
@@ -158,9 +158,9 @@
        "level": 30
       },
       {
-       "wcid": 1619,
-       "name": "Mosswart Shaman",
-       "level": 20
+       "wcid": 210,
+       "name": "Mosswart Chief",
+       "level": 30
       }
      ],
      "warlord": {
@@ -171,24 +171,34 @@
      }
     },
     {
-     "name": "Wisps",
+     "name": "Tuskers",
      "monsters": [
       {
-       "wcid": 1987,
-       "name": "Ghost Wisp",
-       "level": 15
+       "wcid": 235,
+       "name": "Goldenback Tusker",
+       "level": 30
       },
       {
-       "wcid": 1988,
-       "name": "Dark Wisp",
+       "wcid": 11,
+       "name": "Male Tusker",
        "level": 20
+      },
+      {
+       "wcid": 1627,
+       "name": "Tusker Crimsonback",
+       "level": 30
+      },
+      {
+       "wcid": 236,
+       "name": "Female Tusker",
+       "level": 15
       }
      ],
      "warlord": {
-      "wcid": 1988,
-      "name": "Wisp Mother",
-      "body": "Dark Wisp",
-      "level": 20
+      "wcid": 235,
+      "name": "Tusker Matriarch",
+      "body": "Goldenback Tusker",
+      "level": 30
      }
     }
    ]
@@ -384,11 +394,6 @@
        "level": 30
       },
       {
-       "wcid": 231,
-       "name": "Tumerok Priest",
-       "level": 60
-      },
-      {
        "wcid": 11896,
        "name": "Tumerok Lieutenant",
        "level": 50
@@ -397,6 +402,11 @@
        "wcid": 11900,
        "name": "Tumerok Major",
        "level": 50
+      },
+      {
+       "wcid": 11875,
+       "name": "Tumerok Standard Bearer",
+       "level": 30
       }
      ],
      "warlord": {
@@ -473,11 +483,6 @@
        "level": 30
       },
       {
-       "wcid": 231,
-       "name": "Tumerok Priest",
-       "level": 60
-      },
-      {
        "wcid": 11896,
        "name": "Tumerok Lieutenant",
        "level": 50
@@ -486,6 +491,11 @@
        "wcid": 11900,
        "name": "Tumerok Major",
        "level": 50
+      },
+      {
+       "wcid": 11875,
+       "name": "Tumerok Standard Bearer",
+       "level": 30
       }
      ],
      "warlord": {
@@ -535,18 +545,18 @@
        "level": 60
       },
       {
-       "wcid": 28556,
-       "name": "Devious Shadow",
-       "level": 30
-      },
-      {
        "wcid": 1758,
        "name": "Shadow",
        "level": 30
       },
       {
-       "wcid": 1989,
-       "name": "Shadow Wisp",
+       "wcid": 8105,
+       "name": "Shadow Cyst",
+       "level": 50
+      },
+      {
+       "wcid": 8121,
+       "name": "Fenmalain Shadow Leader",
        "level": 50
       }
      ],
@@ -572,18 +582,18 @@
        "level": 60
       },
       {
-       "wcid": 28556,
-       "name": "Devious Shadow",
-       "level": 30
-      },
-      {
        "wcid": 1758,
        "name": "Shadow",
        "level": 30
       },
       {
-       "wcid": 1989,
-       "name": "Shadow Wisp",
+       "wcid": 8105,
+       "name": "Shadow Cyst",
+       "level": 50
+      },
+      {
+       "wcid": 8121,
+       "name": "Fenmalain Shadow Leader",
        "level": 50
       }
      ],
@@ -687,11 +697,6 @@
        "level": 30
       },
       {
-       "wcid": 231,
-       "name": "Tumerok Priest",
-       "level": 60
-      },
-      {
        "wcid": 11896,
        "name": "Tumerok Lieutenant",
        "level": 50
@@ -700,6 +705,11 @@
        "wcid": 11900,
        "name": "Tumerok Major",
        "level": 50
+      },
+      {
+       "wcid": 11875,
+       "name": "Tumerok Standard Bearer",
+       "level": 30
       }
      ],
      "warlord": {
@@ -908,11 +918,6 @@
      "name": "Banderlings",
      "monsters": [
       {
-       "wcid": 7345,
-       "name": "Banderling Striker",
-       "level": 50
-      },
-      {
        "wcid": 22809,
        "name": "Banderling Bandit",
        "level": 50
@@ -937,11 +942,6 @@
        "wcid": 26018,
        "name": "Burun Ruuk Scamp",
        "level": 40
-      },
-      {
-       "wcid": 26012,
-       "name": "Burun Ruuk Adept",
-       "level": 50
       }
      ],
      "warlord": {
@@ -1057,16 +1057,6 @@
        "wcid": 15299,
        "name": "Martinate Simulacrum",
        "level": 50
-      },
-      {
-       "wcid": 15300,
-       "name": "Martinate Simulacrum Magician",
-       "level": 50
-      },
-      {
-       "wcid": 12134,
-       "name": "Subtle Simulacrum",
-       "level": 60
       }
      ],
      "warlord": {
@@ -1211,14 +1201,14 @@
        "level": 60
       },
       {
-       "wcid": 7346,
-       "name": "Banderling Enforcer",
-       "level": 100
-      },
-      {
        "wcid": 7085,
        "name": "Banderling Berserker",
        "level": 80
+      },
+      {
+       "wcid": 7088,
+       "name": "Banderling Mauler",
+       "level": 100
       }
      ],
      "warlord": {
@@ -1229,33 +1219,33 @@
      }
     },
     {
-     "name": "Virindi",
+     "name": "Drudges",
      "monsters": [
       {
-       "wcid": 7340,
-       "name": "Virindi Observer",
+       "wcid": 1610,
+       "name": "Drudge Ravener",
+       "level": 80
+      },
+      {
+       "wcid": 7090,
+       "name": "Augmented Drudge",
+       "level": 80
+      },
+      {
+       "wcid": 24279,
+       "name": "Gloom Drudge",
        "level": 100
       },
       {
-       "wcid": 10815,
-       "name": "Virindi Inquisitor",
-       "level": 100
-      },
-      {
-       "wcid": 22914,
-       "name": "Virindi Profane",
-       "level": 100
-      },
-      {
-       "wcid": 9264,
-       "name": "Virindi Executor",
-       "level": 100
+       "wcid": 7089,
+       "name": "Altered Drudge",
+       "level": 80
       }
      ],
      "warlord": {
-      "wcid": 23569,
-      "name": "Virindi Inquisitor",
-      "body": "Virindi Adjudicator",
+      "wcid": 10776,
+      "name": "Drudge Warchief",
+      "body": "Unconquered Drudge",
       "level": 115
      }
     }
@@ -1274,11 +1264,6 @@
        "level": 100
       },
       {
-       "wcid": 228,
-       "name": "Tumerok High Priest",
-       "level": 100
-      },
-      {
        "wcid": 227,
        "name": "Tumerok Gladiator",
        "level": 80
@@ -1286,6 +1271,11 @@
       {
        "wcid": 10806,
        "name": "Ascendant Tumerok",
+       "level": 100
+      },
+      {
+       "wcid": 10807,
+       "name": "Augmented Tumerok",
        "level": 100
       }
      ],
@@ -1495,34 +1485,34 @@
      }
     },
     {
-     "name": "Phyntos Wasps",
+     "name": "Banderlings",
      "monsters": [
       {
-       "wcid": 7105,
-       "name": "White Phyntos Wasp",
-       "level": 80
-      },
-      {
-       "wcid": 28253,
-       "name": "Giant Phyntos Wasp",
+       "wcid": 30754,
+       "name": "Banderling Chanter",
        "level": 100
       },
       {
-       "wcid": 28248,
-       "name": "Black Phyntos Wasp",
+       "wcid": 22810,
+       "name": "Banderling Rogue",
+       "level": 60
+      },
+      {
+       "wcid": 7085,
+       "name": "Banderling Berserker",
        "level": 80
       },
       {
-       "wcid": 30904,
-       "name": "Banished Phyntos Wasp",
-       "level": 80
+       "wcid": 7088,
+       "name": "Banderling Mauler",
+       "level": 100
       }
      ],
      "warlord": {
-      "wcid": 28253,
-      "name": "Wasp Queen",
-      "body": "Giant Phyntos Wasp",
-      "level": 100
+      "wcid": 23479,
+      "name": "Banderling Chieftain",
+      "body": "Banderling Scalper",
+      "level": 115
      }
     },
     {
@@ -1597,24 +1587,9 @@
      "name": "Revenants",
      "monsters": [
       {
-       "wcid": 619,
-       "name": "Revenant",
-       "level": 60
-      },
-      {
        "wcid": 24320,
        "name": "Great Revenant",
        "level": 100
-      },
-      {
-       "wcid": 4217,
-       "name": "Dark Revenant",
-       "level": 80
-      },
-      {
-       "wcid": 7397,
-       "name": "Revenant Antiquary",
-       "level": 80
       }
      ],
      "warlord": {
@@ -1693,33 +1668,33 @@
      }
     },
     {
-     "name": "Virindi",
+     "name": "Tumeroks",
      "monsters": [
       {
-       "wcid": 7340,
-       "name": "Virindi Observer",
+       "wcid": 23617,
+       "name": "Tumerok Champion",
        "level": 100
       },
       {
-       "wcid": 10815,
-       "name": "Virindi Inquisitor",
+       "wcid": 227,
+       "name": "Tumerok Gladiator",
+       "level": 80
+      },
+      {
+       "wcid": 10806,
+       "name": "Ascendant Tumerok",
        "level": 100
       },
       {
-       "wcid": 22914,
-       "name": "Virindi Profane",
-       "level": 100
-      },
-      {
-       "wcid": 9264,
-       "name": "Virindi Executor",
+       "wcid": 10807,
+       "name": "Augmented Tumerok",
        "level": 100
       }
      ],
      "warlord": {
-      "wcid": 23569,
-      "name": "Virindi Inquisitor",
-      "body": "Virindi Adjudicator",
+      "wcid": 23567,
+      "name": "Tumerok War Shaman",
+      "body": "Tumerok War Monger",
       "level": 115
      }
     },
@@ -1727,24 +1702,9 @@
      "name": "Revenants",
      "monsters": [
       {
-       "wcid": 619,
-       "name": "Revenant",
-       "level": 60
-      },
-      {
        "wcid": 24320,
        "name": "Great Revenant",
        "level": 100
-      },
-      {
-       "wcid": 4217,
-       "name": "Dark Revenant",
-       "level": 80
-      },
-      {
-       "wcid": 7397,
-       "name": "Revenant Antiquary",
-       "level": 80
       }
      ],
      "warlord": {
@@ -1873,14 +1833,14 @@
        "level": 60
       },
       {
-       "wcid": 7346,
-       "name": "Banderling Enforcer",
-       "level": 100
-      },
-      {
        "wcid": 7085,
        "name": "Banderling Berserker",
        "level": 80
+      },
+      {
+       "wcid": 7088,
+       "name": "Banderling Mauler",
+       "level": 100
       }
      ],
      "warlord": {
@@ -1899,11 +1859,6 @@
        "level": 100
       },
       {
-       "wcid": 228,
-       "name": "Tumerok High Priest",
-       "level": 100
-      },
-      {
        "wcid": 227,
        "name": "Tumerok Gladiator",
        "level": 80
@@ -1911,6 +1866,11 @@
       {
        "wcid": 10806,
        "name": "Ascendant Tumerok",
+       "level": 100
+      },
+      {
+       "wcid": 10807,
+       "name": "Augmented Tumerok",
        "level": 100
       }
      ],
@@ -1928,16 +1888,6 @@
        "wcid": 26015,
        "name": "Burun Ruuk Lout",
        "level": 100
-      },
-      {
-       "wcid": 26019,
-       "name": "Burun Ruuk Seer",
-       "level": 100
-      },
-      {
-       "wcid": 26013,
-       "name": "Burun Ruuk Adherent",
-       "level": 80
       },
       {
        "wcid": 26016,
@@ -2150,11 +2100,6 @@
        "level": 100
       },
       {
-       "wcid": 228,
-       "name": "Tumerok High Priest",
-       "level": 100
-      },
-      {
        "wcid": 227,
        "name": "Tumerok Gladiator",
        "level": 80
@@ -2162,6 +2107,11 @@
       {
        "wcid": 10806,
        "name": "Ascendant Tumerok",
+       "level": 100
+      },
+      {
+       "wcid": 10807,
+       "name": "Augmented Tumerok",
        "level": 100
       }
      ],
@@ -2241,33 +2191,33 @@
    "tier": 3,
    "hordes": [
     {
-     "name": "Virindi",
+     "name": "Mu-miyahs",
      "monsters": [
       {
-       "wcid": 7340,
-       "name": "Virindi Observer",
+       "wcid": 9255,
+       "name": "Dread Mu-miyah",
+       "level": 60
+      },
+      {
+       "wcid": 8431,
+       "name": "Nomad Mu-miyah",
        "level": 100
       },
       {
-       "wcid": 10815,
-       "name": "Virindi Inquisitor",
-       "level": 100
+       "wcid": 7116,
+       "name": "High Mu-miyah",
+       "level": 80
       },
       {
-       "wcid": 22914,
-       "name": "Virindi Profane",
-       "level": 100
-      },
-      {
-       "wcid": 9264,
-       "name": "Virindi Executor",
+       "wcid": 7119,
+       "name": "Imperial Mu-miyah",
        "level": 100
       }
      ],
      "warlord": {
-      "wcid": 23569,
-      "name": "Virindi Inquisitor",
-      "body": "Virindi Adjudicator",
+      "wcid": 7118,
+      "name": "Tomb Priest",
+      "body": "Royal Mu-miyah",
       "level": 115
      }
     },
@@ -2371,19 +2321,34 @@
      }
     },
     {
-     "name": "Simulacra",
+     "name": "Tuskers",
      "monsters": [
       {
-       "wcid": 12134,
-       "name": "Subtle Simulacrum",
+       "wcid": 1629,
+       "name": "Tusker Guard",
+       "level": 80
+      },
+      {
+       "wcid": 1628,
+       "name": "Tusker Slave",
+       "level": 80
+      },
+      {
+       "wcid": 22519,
+       "name": "Tusker Liberator",
        "level": 60
+      },
+      {
+       "wcid": 11541,
+       "name": "Plated Tusker",
+       "level": 100
       }
      ],
      "warlord": {
-      "wcid": 12134,
-      "name": "Simulacrum Prime",
-      "body": "Subtle Simulacrum",
-      "level": 60
+      "wcid": 27310,
+      "name": "Tusker Matriarch",
+      "body": "Enraged Female Tusker",
+      "level": 115
      }
     },
     {
@@ -2588,24 +2553,24 @@
      "name": "Mosswarts",
      "monsters": [
       {
-       "wcid": 7102,
-       "name": "Mosswart Mire-Witch",
-       "level": 80
-      },
-      {
        "wcid": 27864,
        "name": "Mosswart Muck Stalker",
        "level": 80
       },
       {
-       "wcid": 7103,
-       "name": "Mosswart Clinger",
-       "level": 67
-      },
-      {
        "wcid": 35389,
        "name": "Mosswart Townsfolk",
        "level": 80
+      },
+      {
+       "wcid": 27863,
+       "name": "Mosswart Cringer",
+       "level": 80
+      },
+      {
+       "wcid": 7104,
+       "name": "Mosswart Swamp Lord",
+       "level": 95
       }
      ],
      "warlord": {
@@ -2697,11 +2662,6 @@
        "level": 100
       },
       {
-       "wcid": 28647,
-       "name": "Raving Fiun",
-       "level": 80
-      },
-      {
        "wcid": 28650,
        "name": "Demented Fiun",
        "level": 80
@@ -2765,7 +2725,7 @@
        "level": 100
       },
       {
-       "wcid": 22514,
+       "wcid": 22513,
        "name": "Tusker Sycophant",
        "level": 100
       },
@@ -2833,14 +2793,14 @@
        "level": 100
       },
       {
-       "wcid": 31013,
-       "name": "Wicked Skeleton",
-       "level": 160
+       "wcid": 25804,
+       "name": "Armored Skeleton Lord",
+       "level": 115
       },
       {
-       "wcid": 31014,
-       "name": "Naughty Skeleton",
-       "level": 160
+       "wcid": 24317,
+       "name": "Primeval Skeleton",
+       "level": 115
       }
      ],
      "warlord": {
@@ -2919,34 +2879,34 @@
    "tier": 4,
    "hordes": [
     {
-     "name": "Virindi",
+     "name": "Drudges",
      "monsters": [
       {
-       "wcid": 23489,
-       "name": "Virindi Consul",
-       "level": 135
-      },
-      {
-       "wcid": 30447,
-       "name": "Virindi Desecrator",
-       "level": 135
-      },
-      {
-       "wcid": 7340,
-       "name": "Virindi Observer",
-       "level": 100
-      },
-      {
-       "wcid": 23569,
-       "name": "Virindi Adjudicator",
+       "wcid": 10776,
+       "name": "Unconquered Drudge",
        "level": 115
+      },
+      {
+       "wcid": 23480,
+       "name": "Drudge Bloodletter",
+       "level": 135
+      },
+      {
+       "wcid": 7091,
+       "name": "Ascendant Drudge",
+       "level": 115
+      },
+      {
+       "wcid": 24282,
+       "name": "Peerless Drudge",
+       "level": 135
       }
      ],
      "warlord": {
-      "wcid": 43222,
-      "name": "Virindi Inquisitor",
-      "body": "Apostate Virindi Executor",
-      "level": 160
+      "wcid": 30891,
+      "name": "Drudge Warchief",
+      "body": "Fallen Drudge",
+      "level": 161
      }
     },
     {
@@ -3078,11 +3038,6 @@
        "level": 100
       },
       {
-       "wcid": 7118,
-       "name": "Royal Mu-miyah",
-       "level": 115
-      },
-      {
        "wcid": 27424,
        "name": "Desiccated Mu-miyah",
        "level": 115
@@ -3136,11 +3091,6 @@
      "name": "Shadows",
      "monsters": [
       {
-       "wcid": 23091,
-       "name": "Shadow Wraith",
-       "level": 135
-      },
-      {
        "wcid": 31280,
        "name": "Twisted Shadow",
        "level": 160
@@ -3153,6 +3103,11 @@
       {
        "wcid": 23564,
        "name": "Tenebrous Shadow",
+       "level": 100
+      },
+      {
+       "wcid": 23563,
+       "name": "Sinister Shadow",
        "level": 100
       }
      ],
@@ -3167,24 +3122,24 @@
      "name": "Banderlings",
      "monsters": [
       {
-       "wcid": 30683,
-       "name": "Withered Banderling Hierophant",
-       "level": 160
-      },
-      {
        "wcid": 30754,
        "name": "Banderling Chanter",
-       "level": 100
-      },
-      {
-       "wcid": 7346,
-       "name": "Banderling Enforcer",
        "level": 100
       },
       {
        "wcid": 35830,
        "name": "Withered Banderling Paragon",
        "level": 160
+      },
+      {
+       "wcid": 7088,
+       "name": "Banderling Mauler",
+       "level": 100
+      },
+      {
+       "wcid": 7086,
+       "name": "Banderling Thrasher",
+       "level": 100
       }
      ],
      "warlord": {
@@ -3235,24 +3190,24 @@
      "name": "Banderlings",
      "monsters": [
       {
-       "wcid": 30683,
-       "name": "Withered Banderling Hierophant",
-       "level": 160
-      },
-      {
        "wcid": 30754,
        "name": "Banderling Chanter",
-       "level": 100
-      },
-      {
-       "wcid": 7346,
-       "name": "Banderling Enforcer",
        "level": 100
       },
       {
        "wcid": 35830,
        "name": "Withered Banderling Paragon",
        "level": 160
+      },
+      {
+       "wcid": 7088,
+       "name": "Banderling Mauler",
+       "level": 100
+      },
+      {
+       "wcid": 7086,
+       "name": "Banderling Thrasher",
+       "level": 100
       }
      ],
      "warlord": {
@@ -3271,19 +3226,19 @@
        "level": 100
       },
       {
-       "wcid": 26019,
-       "name": "Burun Ruuk Seer",
-       "level": 100
-      },
-      {
-       "wcid": 26021,
-       "name": "Burun Ruuk Soothsayer",
-       "level": 135
-      },
-      {
        "wcid": 26014,
        "name": "Burun Ruuk Fiend",
        "level": 115
+      },
+      {
+       "wcid": 26017,
+       "name": "Burun Ruuk Savage",
+       "level": 135
+      },
+      {
+       "wcid": 87224,
+       "name": "Burun Messenger",
+       "level": 135
       }
      ],
      "warlord": {
@@ -3311,11 +3266,6 @@
        "wcid": 28838,
        "name": "Great Cave Penguin",
        "level": 135
-      },
-      {
-       "wcid": 28660,
-       "name": "Uber Penguin",
-       "level": 160
       }
      ],
      "warlord": {
@@ -3339,13 +3289,13 @@
        "level": 115
       },
       {
-       "wcid": 11536,
-       "name": "Entropy Wisp",
-       "level": 135
-      },
-      {
        "wcid": 40129,
        "name": "Voltaic Crystalline Wisp",
+       "level": 115
+      },
+      {
+       "wcid": 40131,
+       "name": "Incalescent Crystalline Wisp",
        "level": 115
       }
      ],
@@ -3357,34 +3307,34 @@
      }
     },
     {
-     "name": "Virindi",
+     "name": "Lugians",
      "monsters": [
       {
-       "wcid": 23489,
-       "name": "Virindi Consul",
-       "level": 135
-      },
-      {
-       "wcid": 30447,
-       "name": "Virindi Desecrator",
-       "level": 135
-      },
-      {
-       "wcid": 7340,
-       "name": "Virindi Observer",
+       "wcid": 29348,
+       "name": "Bokrok Lugian",
        "level": 100
       },
       {
-       "wcid": 23569,
-       "name": "Virindi Adjudicator",
+       "wcid": 36835,
+       "name": "Dire Champion Lugian",
+       "level": 135
+      },
+      {
+       "wcid": 35134,
+       "name": "Kroktok Lugian",
        "level": 115
+      },
+      {
+       "wcid": 12249,
+       "name": "Singular Lugian Warlord",
+       "level": 100
       }
      ],
      "warlord": {
-      "wcid": 43222,
-      "name": "Virindi Inquisitor",
-      "body": "Apostate Virindi Executor",
-      "level": 160
+      "wcid": 30890,
+      "name": "Lugian Chieftain",
+      "body": "Fallen Lugian",
+      "level": 161
      }
     }
    ]
@@ -3438,11 +3388,6 @@
        "level": 100
       },
       {
-       "wcid": 7118,
-       "name": "Royal Mu-miyah",
-       "level": 115
-      },
-      {
        "wcid": 27424,
        "name": "Desiccated Mu-miyah",
        "level": 115
@@ -3469,7 +3414,7 @@
        "level": 100
       },
       {
-       "wcid": 22514,
+       "wcid": 22513,
        "name": "Tusker Sycophant",
        "level": 100
       },
@@ -3506,7 +3451,7 @@
        "level": 100
       },
       {
-       "wcid": 22514,
+       "wcid": 22513,
        "name": "Tusker Sycophant",
        "level": 100
       },
@@ -3595,11 +3540,6 @@
      "name": "Shadows",
      "monsters": [
       {
-       "wcid": 23091,
-       "name": "Shadow Wraith",
-       "level": 135
-      },
-      {
        "wcid": 31280,
        "name": "Twisted Shadow",
        "level": 160
@@ -3612,6 +3552,11 @@
       {
        "wcid": 23564,
        "name": "Tenebrous Shadow",
+       "level": 100
+      },
+      {
+       "wcid": 23563,
+       "name": "Sinister Shadow",
        "level": 100
       }
      ],
@@ -3634,16 +3579,6 @@
        "wcid": 25662,
        "name": "Lesser Void Knight",
        "level": 100
-      },
-      {
-       "wcid": 31281,
-       "name": "Void Lord",
-       "level": 135
-      },
-      {
-       "wcid": 31282,
-       "name": "Greater Void Lord",
-       "level": 160
       }
      ],
      "warlord": {
@@ -3654,33 +3589,33 @@
      }
     },
     {
-     "name": "Virindi",
+     "name": "Skeletons",
      "monsters": [
       {
-       "wcid": 23489,
-       "name": "Virindi Consul",
-       "level": 135
-      },
-      {
-       "wcid": 30447,
-       "name": "Virindi Desecrator",
-       "level": 135
-      },
-      {
-       "wcid": 7340,
-       "name": "Virindi Observer",
+       "wcid": 7122,
+       "name": "Great Skeleton",
        "level": 100
       },
       {
-       "wcid": 23569,
-       "name": "Virindi Adjudicator",
+       "wcid": 24313,
+       "name": "Armored Skeleton",
+       "level": 100
+      },
+      {
+       "wcid": 25804,
+       "name": "Armored Skeleton Lord",
+       "level": 115
+      },
+      {
+       "wcid": 24317,
+       "name": "Primeval Skeleton",
        "level": 115
       }
      ],
      "warlord": {
-      "wcid": 43222,
-      "name": "Virindi Inquisitor",
-      "body": "Apostate Virindi Executor",
+      "wcid": 25663,
+      "name": "Necromancer of the Void",
+      "body": "Void Knight",
       "level": 160
      }
     }
@@ -3748,29 +3683,34 @@
      }
     },
     {
-     "name": "Phyntos Wasps",
+     "name": "Tuskers",
      "monsters": [
       {
-       "wcid": 28253,
-       "name": "Giant Phyntos Wasp",
+       "wcid": 11541,
+       "name": "Plated Tusker",
        "level": 100
       },
       {
-       "wcid": 30757,
-       "name": "Diseased Phyntos Wasp",
-       "level": 135
+       "wcid": 11540,
+       "name": "Armored Tusker",
+       "level": 100
       },
       {
-       "wcid": 31016,
-       "name": "Agitated Phyntos Wasp",
-       "level": 160
+       "wcid": 22513,
+       "name": "Tusker Sycophant",
+       "level": 100
+      },
+      {
+       "wcid": 27310,
+       "name": "Enraged Female Tusker",
+       "level": 115
       }
      ],
      "warlord": {
-      "wcid": 31016,
-      "name": "Wasp Queen",
-      "body": "Agitated Phyntos Wasp",
-      "level": 160
+      "wcid": 73196,
+      "name": "Tusker Matriarch",
+      "body": "Restrained Tusker",
+      "level": 135
      }
     }
    ]
@@ -3783,16 +3723,6 @@
      "name": "Skeletons",
      "monsters": [
       {
-       "wcid": 31013,
-       "name": "Wicked Skeleton",
-       "level": 160
-      },
-      {
-       "wcid": 31014,
-       "name": "Naughty Skeleton",
-       "level": 160
-      },
-      {
        "wcid": 72956,
        "name": "Skeleton Noble",
        "level": 185
@@ -3801,6 +3731,11 @@
        "wcid": 40926,
        "name": "Pyre Skeleton",
        "level": 220
+      },
+      {
+       "wcid": 48763,
+       "name": "Skeleton Ranger",
+       "level": 240
       }
      ],
      "warlord": {
@@ -3814,16 +3749,6 @@
      "name": "Mu-miyahs",
      "monsters": [
       {
-       "wcid": 44040,
-       "name": "Mu-miyah Lord",
-       "level": 300
-      },
-      {
-       "wcid": 46411,
-       "name": "Rotting Mu-miyah",
-       "level": 220
-      },
-      {
        "wcid": 44046,
        "name": "Mu-miyah Vizier",
        "level": 240
@@ -3832,6 +3757,16 @@
        "wcid": 44036,
        "name": "Mu-miyah Champion",
        "level": 220
+      },
+      {
+       "wcid": 44097,
+       "name": "Mu-miyah Grand Vizier",
+       "level": 240
+      },
+      {
+       "wcid": 44098,
+       "name": "Mu-miyah Slave Master",
+       "level": 300
       }
      ],
      "warlord": {
@@ -3855,14 +3790,14 @@
        "level": 185
       },
       {
-       "wcid": 43855,
-       "name": "Panumbris Shadow",
-       "level": 240
-      },
-      {
        "wcid": 35989,
        "name": "Shadow Knight Hand",
        "level": 185
+      },
+      {
+       "wcid": 72411,
+       "name": "Shadow Proctor",
+       "level": 160
       }
      ],
      "warlord": {
@@ -3895,11 +3830,6 @@
        "wcid": 36598,
        "name": "Paradox Simulacrum",
        "level": 185
-      },
-      {
-       "wcid": 51288,
-       "name": "Simulacrum Mimic",
-       "level": 220
       }
      ],
      "warlord": {
@@ -3992,16 +3922,6 @@
      "name": "Skeletons",
      "monsters": [
       {
-       "wcid": 31013,
-       "name": "Wicked Skeleton",
-       "level": 160
-      },
-      {
-       "wcid": 31014,
-       "name": "Naughty Skeleton",
-       "level": 160
-      },
-      {
        "wcid": 72956,
        "name": "Skeleton Noble",
        "level": 185
@@ -4010,6 +3930,11 @@
        "wcid": 40926,
        "name": "Pyre Skeleton",
        "level": 220
+      },
+      {
+       "wcid": 48763,
+       "name": "Skeleton Ranger",
+       "level": 240
       }
      ],
      "warlord": {
@@ -4081,24 +4006,24 @@
      "name": "Virindi",
      "monsters": [
       {
-       "wcid": 51287,
-       "name": "Virindi Clandestine",
-       "level": 240
-      },
-      {
        "wcid": 23570,
        "name": "Virindi Paradox",
        "level": 220
       },
       {
-       "wcid": 51555,
-       "name": "Virindi Confer",
-       "level": 240
+       "wcid": 43081,
+       "name": "Apostate Virindi Aggressor",
+       "level": 220
       },
       {
-       "wcid": 45859,
-       "name": "Virindi Guard",
-       "level": 200
+       "wcid": 36553,
+       "name": "Shadow-touched Virindi Paradox",
+       "level": 220
+      },
+      {
+       "wcid": 36554,
+       "name": "Shadow-touched Virindi Quidiox",
+       "level": 220
       }
      ],
      "warlord": {
@@ -4188,16 +4113,6 @@
        "wcid": 87251,
        "name": "Frozen Ice Golem",
        "level": 170
-      },
-      {
-       "wcid": 29357,
-       "name": "Fractured Glacial Golem",
-       "level": 185
-      },
-      {
-       "wcid": 46305,
-       "name": "Frigid Ice Golem",
-       "level": 200
       }
      ],
      "warlord": {
@@ -4374,11 +4289,6 @@
      "name": "Golems",
      "monsters": [
       {
-       "wcid": 197,
-       "name": "Iron Golem",
-       "level": 160
-      },
-      {
        "wcid": 33033,
        "name": "Masonry Golem",
        "level": 185
@@ -4392,6 +4302,11 @@
        "wcid": 34977,
        "name": "Infused Blood Golem",
        "level": 185
+      },
+      {
+       "wcid": 43414,
+       "name": "Hardened Obsidian Golem",
+       "level": 160
       }
      ],
      "warlord": {
@@ -4452,14 +4367,14 @@
        "level": 185
       },
       {
-       "wcid": 43855,
-       "name": "Panumbris Shadow",
-       "level": 240
-      },
-      {
        "wcid": 35989,
        "name": "Shadow Knight Hand",
        "level": 185
+      },
+      {
+       "wcid": 72411,
+       "name": "Shadow Proctor",
+       "level": 160
       }
      ],
      "warlord": {
@@ -4486,11 +4401,6 @@
        "wcid": 43160,
        "name": "Disgust Wisp",
        "level": 200
-      },
-      {
-       "wcid": 35089,
-       "name": "Despair Wisp",
-       "level": 265
       }
      ],
      "warlord": {
