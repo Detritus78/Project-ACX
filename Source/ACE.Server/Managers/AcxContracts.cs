@@ -34,6 +34,11 @@ namespace ACE.Server.Managers
     /// the gem to get there, no slot used and no reward of their own, and acx_escort_marks ACX Marks when the sharer finishes
     /// while they're in the dungeon together (acx_escort_daily of those in 20 hours). An escort ends with its 24 hours.
     /// The dungeons come from Content/exploration/markers.json.
+    /// Leads (JJ 2026-12-12, with a player's backing: "contracts only in dungeons you haven't been"): contracts go to
+    /// unexplored dungeons first (explored ones only when too few are left in range), and once a character's three slots are
+    /// taken or resting, a Town Crier gives one lead at a time: a gem to a dungeon they haven't explored, down to 40 levels
+    /// under them, to reach its marker. A lead pays nothing itself; the marker's own one-time reward is the pay, so leads can't
+    /// be farmed and can't level anyone fast. A lead uses no slot, has no rest, and dropping one is free.
     /// </summary>
     public static class AcxContracts
     {
@@ -93,6 +98,7 @@ namespace ACE.Server.Managers
             public List<double> Cooldowns { get; set; } = new();   // when each resting slot takes a contract again
             public List<Contract> Escorts { get; set; } = new();   // other characters' contracts this one is escorting (no slot)
             public List<double> EscortPaid { get; set; } = new();   // when escort Marks were paid, for acx_escort_daily
+            public Contract Lead { get; set; }   // a lead to an unexplored dungeon's marker: no slot, no pay of its own
         }
 
         private const int Slots = 3;
@@ -163,6 +169,12 @@ namespace ACE.Server.Managers
                 RemoveGem(player, c);
                 player.Session.Network.EnqueueSend(new GameMessageSystemChat($"Your contract has run out: {c.Task}.", ChatMessageType.Broadcast));
             }
+            var leadOver = state.Lead != null && now - state.Lead.Received >= Lifetime;
+            if (leadOver)
+            {
+                RemoveGem(player, state.Lead);
+                state.Lead = null;
+            }
             var escortsOver = state.Escorts.Where(c => now - c.Received >= Lifetime).ToList();
             foreach (var c in escortsOver)
             {
@@ -189,7 +201,7 @@ namespace ACE.Server.Managers
                 player.Session.Network.EnqueueSend(new GameMessageSystemChat($"Your contract changed: {was} is now {c.Task}.", ChatMessageType.Broadcast));
             }
 
-            if (state.Cooldowns.RemoveAll(t => t <= now) > 0 || expired.Count > 0 || retargeted || escortsOver.Count > 0)
+            if (state.Cooldowns.RemoveAll(t => t <= now) > 0 || expired.Count > 0 || retargeted || escortsOver.Count > 0 || leadOver)
                 Save(player, state);
             return state;
         }
@@ -209,12 +221,15 @@ namespace ACE.Server.Managers
         private static bool HasExplored(Player player, Dungeon d) => player.QuestManager.HasQuest($"AcxDungeonMarker_{d.Landblock}");
 
         /// <summary>
-        /// New contracts: dungeons matched to the player's level, unexplored ones three times as likely
+        /// New contracts: dungeons matched to the player's level, unexplored ones first (JJ 2026-12-12; until then unexplored
+        /// were only three times as likely); explored ones fill in when too few unexplored are in range
         /// </summary>
-        private static List<Contract> MakeContracts(Player player, List<Contract> active, int count)
+        private static List<Contract> MakeContracts(Player player, State state, int count)
         {
             var level = player.Level ?? 1;
-            var busy = active.Select(c => c.Landblock).ToHashSet();
+            var busy = state.Active.Select(c => c.Landblock).ToHashSet();
+            if (state.Lead != null)
+                busy.Add(state.Lead.Landblock);
             var pool = Dungeons.Where(d => !busy.Contains(d.Landblock)).ToList();
 
             // Project ACX: down to 20 levels under the player, so contracts keep sending people to dungeons they haven't
@@ -229,11 +244,10 @@ namespace ACE.Server.Managers
             var offers = new List<Contract>();
             while (offers.Count < count && matched.Count > 0)
             {
-                var weights = matched.Select(d => HasExplored(player, d) ? 1 : 3).ToList();
-                var roll = ThreadSafeRandom.Next(0, weights.Sum() - 1);
-                var i = 0;
-                while (roll >= weights[i]) { roll -= weights[i]; i++; }
-                var d = matched[i];
+                var unexplored = matched.Where(d => !HasExplored(player, d)).ToList();
+                var from = unexplored.Count > 0 ? unexplored : matched;
+                var d = from[ThreadSafeRandom.Next(0, from.Count - 1)];
+                var i = matched.IndexOf(d);
                 matched.RemoveAt(i);
 
                 var contract = new Contract { Id = Guid.NewGuid().ToString("N")[..8], Landblock = d.Landblock, Name = d.Name, Level = d.Level, Distance = d.Distance };
@@ -249,6 +263,21 @@ namespace ACE.Server.Managers
             return offers;
         }
 
+        /// <summary>
+        /// A lead: the reachable marker of a dungeon the player hasn't explored, from 40 levels under them to 5 over, nearest
+        /// their level first among a random few; null when they've explored every one in range
+        /// </summary>
+        private static Contract MakeLead(Player player, State state)
+        {
+            var level = player.Level ?? 1;
+            var busy = state.Active.Select(c => c.Landblock).ToHashSet();
+            var open = Dungeons.Where(d => !busy.Contains(d.Landblock) && d.Level >= level - 40 && d.Level <= level + 5 && !HasExplored(player, d)).ToList();
+            if (open.Count == 0)
+                return null;
+            var d = open[ThreadSafeRandom.Next(0, open.Count - 1)];
+            return new Contract { Id = Guid.NewGuid().ToString("N")[..8], Landblock = d.Landblock, Name = d.Name, Level = d.Level, Distance = d.Distance };
+        }
+
         public static string List(Player player)
         {
             var state = Load(player);
@@ -261,6 +290,8 @@ namespace ACE.Server.Managers
                 for (var i = 0; i < state.Active.Count; i++)
                     lines.Add($"  {i + 1}. {Describe(state.Active[i])}{(state.Active[i].IsKill ? $": {state.Active[i].Progress}/{state.Active[i].Needed}" : "")}");
             }
+            if (state.Lead != null)
+                lines.Add($"  {state.Active.Count + 1}. Lead: {Describe(state.Lead)}");
             foreach (var e in state.Escorts)
                 lines.Add($"  Escorting {e.EscortFor}: {Describe(e)}");
             foreach (var ready in state.Cooldowns.OrderBy(t => t))
@@ -298,22 +329,41 @@ namespace ACE.Server.Managers
         {
             var state = Load(player);
 
-            if (state.Active.Count >= Slots)
-            {
-                Tell(crier, player, $"You've still got {Slots} contracts. Finish one before you come begging for more.");
-                return;
-            }
-
             var free = FreeSlots(state);
             if (free == 0)
             {
-                Tell(crier, player, Insults[ThreadSafeRandom.Next(0, Insults.Length - 1)]);
-                player.SendMessage(NoFreeSlot(state));
+                // no slot to fill: a lead to a dungeon they haven't explored, one at a time
+                if (state.Lead != null)
+                {
+                    Tell(crier, player, state.Active.Count >= Slots ? $"You've still got {Slots} contracts and a lead. Finish something before you come begging for more." : Insults[ThreadSafeRandom.Next(0, Insults.Length - 1)]);
+                    if (state.Active.Count < Slots)
+                        player.SendMessage(NoFreeSlot(state));
+                    return;
+                }
+                var lead = MakeLead(player, state);
+                if (lead == null)
+                {
+                    Tell(crier, player, state.Active.Count >= Slots ? $"You've still got {Slots} contracts. Finish one before you come begging for more." : Insults[ThreadSafeRandom.Next(0, Insults.Length - 1)]);
+                    if (state.Active.Count < Slots)
+                        player.SendMessage(NoFreeSlot(state));
+                    return;
+                }
+                var leadError = GiveGem(player, lead);
+                if (leadError != null)
+                {
+                    player.Session.Network.EnqueueSend(new GameMessageSystemChat($"{leadError} Then talk to the Town Crier again.", ChatMessageType.Broadcast));
+                    return;
+                }
+                lead.Received = Time.GetUnixTime();
+                state.Lead = lead;
+                Save(player, state);
+                Tell(crier, player, "No paid work for you, but I hear there's a place you've never seen. Go and have a look.");
+                player.Session.Network.EnqueueSend(new GameMessageSystemChat($"Lead taken, for the next 24 hours: {Describe(lead)}. It pays nothing itself; the marker pays as usual.", ChatMessageType.Broadcast));
                 return;
             }
 
             var given = new List<Contract>();
-            foreach (var contract in MakeContracts(player, state.Active, free))
+            foreach (var contract in MakeContracts(player, state, free))
             {
                 var error = GiveGem(player, contract);
                 if (error != null)
@@ -592,8 +642,17 @@ namespace ACE.Server.Managers
         public static string Drop(Player player, int number)
         {
             var state = Load(player);
+            if (state.Lead != null && number == state.Active.Count + 1)
+            {
+                var dropped = state.Lead;
+                state.Lead = null;   // free: a lead pays nothing, so dropping it costs nothing
+                Save(player, state);
+                RemoveGem(player, dropped);
+                return $"Lead dropped: {dropped.Task}.";
+            }
+            var total = state.Active.Count + (state.Lead != null ? 1 : 0);
             if (number < 1 || number > state.Active.Count)
-                return state.Active.Count > 0 ? $"Your contracts are 1 to {state.Active.Count} (see /contract)." : "You don't hold any contracts.";
+                return total > 0 ? $"Your contracts are 1 to {total} (see /contract)." : "You don't hold any contracts.";
 
             var contract = state.Active[number - 1];
             state.Active.RemoveAt(number - 1);
@@ -617,7 +676,8 @@ namespace ACE.Server.Managers
         {
             var id = gem.GetProperty(PropertyString.AcxContractId);
             var gemState = Load(player);
-            var contract = gemState.Active.FirstOrDefault(c => c.Id == id) ?? gemState.Escorts.FirstOrDefault(c => c.Id == id);   // Project ACX: or one it's escorting
+            var contract = gemState.Active.FirstOrDefault(c => c.Id == id) ?? gemState.Escorts.FirstOrDefault(c => c.Id == id)
+                ?? (gemState.Lead?.Id == id ? gemState.Lead : null);   // Project ACX: or one it's escorting
             var dungeon = contract != null ? Dungeons.FirstOrDefault(d => d.Landblock == contract.Landblock) : null;
 
             if (dungeon == null)
@@ -674,6 +734,13 @@ namespace ACE.Server.Managers
             var state = Load(player);
             foreach (var contract in state.Active.Where(c => !c.IsKill && c.Landblock == lb).ToList())
                 Complete(player, state, contract);
+            if (state.Lead?.Landblock == lb)
+            {
+                var lead = state.Lead;
+                state.Lead = null;   // its pay is the marker's own (AcxExploration)
+                Save(player, state);
+                RemoveGem(player, lead);
+            }
         }
 
         /// <summary>
