@@ -193,7 +193,7 @@ namespace ACE.Entity.Enum.Properties
         AcxGhost                         = 30007,
         AcxVitaeCorpse                   = 30008,
         AcxHeadstoneCorpse               = 30009,
-        AcxSmartSalvage                  = 30010,
+        AcxSmartSalvage                  = 30010,   // Project ACX: unused since Smart Salvage was removed (2026-12-12); id kept
         AcxSalvageAvoidInscribed         = 30011,
         AcxSalvageWhitelist              = 30012,
         AcxPracticeTarget                = 30013,

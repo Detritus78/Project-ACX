@@ -104,7 +104,7 @@ namespace ACE.Entity.Enum.Properties
         AcxVendorTrade                 = 30005,
         AcxContracts                   = 30006,
         AcxContractId                  = 30007,
-        AcxSalvageFilter               = 30008,
+        AcxSalvageFilter               = 30008,   // Project ACX: unused since Smart Salvage was removed (2026-12-12); id kept
         AcxCraftGuarantees             = 30009,
         AcxDoTLog                      = 30010,
         AcxHoTLog                      = 30011,
