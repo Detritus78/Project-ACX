@@ -209,7 +209,7 @@ namespace ACE.Server.Managers
         private static void Attack()
         {
             var size = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_size").Item);
-            var spots = FindSpots(town, size + 1);
+            var spots = FindSpots(town, size + 1, out var clusterCentre);
             if (spots.Count < Math.Min(10, size + 1))
             {
                 log.Warn($"AcxHordes: {town.Name}: only {spots.Count} open spots");
@@ -219,7 +219,7 @@ namespace ACE.Server.Managers
             }
 
             // the warlord stands in the middle of the pack (JJ 2026-12-12: packed together in town, "almost on top of each other")
-            var centre = town.Centre.ToGlobal();
+            var centre = clusterCentre;
             var warlordSpot = spots.OrderBy(s => Vector2.Distance(new Vector2(s.ToGlobal().X, s.ToGlobal().Y), new Vector2(centre.X, centre.Y))).First();
             spots.Remove(warlordSpot);
 
@@ -250,18 +250,76 @@ namespace ACE.Server.Managers
         private static double RespawnSeconds => Math.Max(10, PropertyManager.GetLong("acx_horde_respawn_seconds").Item);
 
         /// <summary>
-        /// Open outdoor ground packed around the town's centre (acx_horde_spread metres): walkable, no building, not water
+        /// Portals and lifestones in and around the town: where players arrive, kept clear of the horde (JJ 2026-12-12:
+        /// "portal in areas need to be free")
         /// </summary>
-        private static List<Position> FindSpots(AcxInvasions.Town t, int count)
+        private static List<Vector2> ArrivalPoints(AcxInvasions.Town t)
+        {
+            var points = new List<Vector2>();
+            var centre = t.Centre;
+            var centreGlobal = centre.ToGlobal();
+            var seen = new HashSet<uint>();
+            for (var dx = -1; dx <= 1; dx++)
+                for (var dy = -1; dy <= 1; dy++)
+                {
+                    var pos = centre.FromGlobal(centreGlobal + new Vector3(dx * t.Radius, dy * t.Radius, 0));
+                    if (!seen.Add(pos.LandblockId.Landblock))
+                        continue;
+                    var landblock = LandblockManager.GetLandblock(new LandblockId((uint)pos.LandblockId.Landblock << 16 | 0xFFFF), false);
+                    foreach (var wo in landblock.GetAllWorldObjectsForDiagnostics())
+                        if ((wo.WeenieType == WeenieType.Portal || wo.WeenieType == WeenieType.LifeStone) && wo.Location != null)
+                        {
+                            var g = wo.Location.ToGlobal();
+                            points.Add(new Vector2(g.X, g.Y));
+                        }
+                }
+            return points;
+        }
+
+        private static float Clearance => Math.Max(0, PropertyManager.GetLong("acx_horde_portal_clearance").Item);
+
+        /// <summary>
+        /// Open outdoor ground packed around one point in town (acx_horde_spread metres): walkable, no building, not water, and
+        /// at least acx_horde_portal_clearance metres from every portal and lifestone. The point is the town's centre, or the
+        /// nearest place to it that clears the arrival points.
+        /// </summary>
+        private static List<Position> FindSpots(AcxInvasions.Town t, int count, out Vector3 clusterCentre)
         {
             var centre = t.Centre;
             var centreGlobal = centre.ToGlobal();
+            var arrivals = ArrivalPoints(t);
+            var spread = (float)Math.Max(5, PropertyManager.GetLong("acx_horde_spread").Item);
+            float Nearest(Vector3 g) => arrivals.Count == 0 ? float.MaxValue : arrivals.Min(a => Vector2.Distance(a, new Vector2(g.X, g.Y)));
+
+            // the pack's middle: the town centre if it's clear, else the closest clear point found by rings around it
+            clusterCentre = centreGlobal;
+            if (Nearest(centreGlobal) < Clearance + spread)
+            {
+                var found = false;
+                for (var ring = 10f; ring <= t.Radius && !found; ring += 10f)
+                    for (var a = 0; a < 12 && !found; a++)
+                    {
+                        var angle = a * MathF.PI / 6;
+                        var candidate = centreGlobal + new Vector3(MathF.Cos(angle) * ring, MathF.Sin(angle) * ring, 0);
+                        var cpos = centre.FromGlobal(candidate);
+                        if (cpos.Indoors || Nearest(candidate) < Clearance + spread)
+                            continue;
+                        clusterCentre = candidate;
+                        found = true;
+                    }
+                if (!found)
+                    log.Warn($"AcxHordes: {t.Name}: no point clear of portals; the horde packs at the centre, keeping spots clear where it can");
+            }
+
             var spots = new List<Position>();
-            for (var attempt = 0; attempt < count * 12 && spots.Count < count; attempt++)
+            for (var attempt = 0; attempt < count * 15 && spots.Count < count; attempt++)
             {
                 var angle = (float)ThreadSafeRandom.Next(0.0f, 2 * MathF.PI);
-                var distance = (float)ThreadSafeRandom.Next(0.0f, (float)Math.Max(5, PropertyManager.GetLong("acx_horde_spread").Item));
-                var pos = centre.FromGlobal(centreGlobal + new Vector3(MathF.Cos(angle) * distance, MathF.Sin(angle) * distance, 0));
+                var distance = (float)ThreadSafeRandom.Next(0.0f, spread);
+                var global = clusterCentre + new Vector3(MathF.Cos(angle) * distance, MathF.Sin(angle) * distance, 0);
+                if (Nearest(global) < Clearance)
+                    continue;
+                var pos = centre.FromGlobal(global);
                 if (pos.Indoors)
                     continue;
                 pos.PositionZ = pos.GetTerrainZ();
@@ -403,6 +461,7 @@ namespace ACE.Server.Managers
                         .Where(p => p != null).Distinct().Take(6).Select(p => p.Name).ToList();
                     var names = killers.Count == 0 ? "" : $" by {string.Join(", ", killers.Take(5))}{(killers.Count > 5 ? " and others" : "")}";
                     Broadcast($"{town.Name} is free: {horde.Warlord.Name} was slain{names}, and the horde breaks.");
+                    warlord = null;   // still dying here (IsDead isn't set yet): Clear() must leave him for his corpse
                     Clear();
                     End();
                     return;
