@@ -206,8 +206,9 @@ namespace ACE.Server.Managers
                         break;
 
                     case Phase.Active:
-                        if (warlord == null || warlord.IsDestroyed || warlord.CurrentLandblock == null)
+                        if (warlord == null || warlord.IsDestroyed)
                         {
+                            log.Warn($"AcxHordes: {town?.Name}: the warlord is gone ({(warlord == null ? "null" : "destroyed")}), so the horde ends");
                             Clear();   // lost with its landblock: nothing to announce
                             End();
                         }
@@ -309,19 +310,25 @@ namespace ACE.Server.Managers
         {
             var centreGlobal = t.Centre.ToGlobal();
             var arrivals = ArrivalPoints(t);
-            var candidates = new List<Vector3> { centreGlobal };
-            for (var ring = 15f; ring <= t.Radius; ring += 15f)
-                for (var a = 0; a < 12; a++)
-                {
-                    var angle = a * MathF.PI / 6;
-                    candidates.Add(centreGlobal + new Vector3(MathF.Cos(angle) * ring, MathF.Sin(angle) * ring, 0));
-                }
+            // in town (JJ 2026-12-12: Samsur's pack formed outside town): the inner 40% of the town first, giving up portal
+            // clearance before going further out, and never past 60% of its radius
+            List<Vector3> Candidates(float reach)
+            {
+                var list = new List<Vector3> { centreGlobal };
+                for (var ring = 10f; ring <= reach; ring += 10f)
+                    for (var a = 0; a < 12; a++)
+                    {
+                        var angle = a * MathF.PI / 6;
+                        list.Add(centreGlobal + new Vector3(MathF.Cos(angle) * ring, MathF.Sin(angle) * ring, 0));
+                    }
+                return list;
+            }
 
             var best = new List<Position>();
             clusterCentre = centreGlobal;
-            foreach (var share in new[] { 1f, 0.5f, 0f })
+            foreach (var (share, reach) in new[] { (1f, 0.4f), (0.5f, 0.4f), (0f, 0.4f), (0f, 0.6f) })
             {
-                foreach (var c in candidates)
+                foreach (var c in Candidates(t.Radius * reach))
                 {
                     var spots = FindSpots(t, c, arrivals, count, Clearance * share);
                     if (spots.Count > best.Count)
@@ -408,7 +415,7 @@ namespace ACE.Server.Managers
             creature.SetPosition(PositionType.Home, new Position(creature.Location));
             creature.AcxHordeMember = true;
             creature.Attackable = true;
-            creature.HomeRadius = 40;
+            creature.HomeRadius = town.Radius;   // the whole town: pulled monsters follow (JJ 2026-12-12: "increase the leash")
 
             Hold(creature.Location.LandblockId);
             if (creature.EnterWorld())
