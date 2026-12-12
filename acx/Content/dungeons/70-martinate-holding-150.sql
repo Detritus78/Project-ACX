@@ -1,11 +1,14 @@
--- Project ACX (JJ 2026-12-09): Martinate Holding (landblock 0x027E, the last stop for the Ultimate Singularity weapons) was
--- too easy ("I can clear it at level 80"). Its monsters become Holding-only copies 50 levels higher, measured against the
--- server's other level 150 monsters: skills x1.1 (380-390 -> about 420-430), health x2, damage x1.3, XP x5. Loot is
--- unchanged. Plated and Silver Tuskers also live in eight other dungeons, so those are untouched; the Executor Assistant
+-- Project ACX: Martinate Holding (landblock 0x027E, the last stop for the Ultimate Singularity weapons). The Virindi have
+-- been experimenting on the Holding's guards, themselves included (JJ 2026-12-12: "the virindi have been experimenting with
+-- their guards ... unusually dangerous for their levels"; "they don't want anyone else with a weapon that can kill them
+-- easier"). Holding-only copies at their ORIGINAL levels, but: health x2, skills x1.2, the Inquisitor's War Magic 300,
+-- damage x1.3, health regen x1.5, XP x1.5, and a line of lore on appraisal. Names unchanged. Loot is unchanged.
+-- History: 2026-12-09 they were +50 levels with XP x5 and skills x1.1 (JJ: "I can clear it at level 80"); that made a
+-- 50M XP/hr farm with little danger (JJ 2026-12-12), so levels and XP went back and the danger went up instead.
+-- Plated and Silver Tuskers also live in eight other dungeons, so those are untouched; the Executor Assistant
 -- (the Ultimate weapon hand-in) stays as it was.
---   901201 Plated Tusker (11541, level 100 -> 150)   901202 Martinate Virindi Inquisitor (28039, 100 -> 150)
---   901203 Silver Tusker (7184, 80 -> 130)
--- Re-runnable. Restart the server after applying.
+--   901201 Plated Tusker (11541, level 100)   901202 Martinate Virindi Inquisitor (28039, level 100)   901203 Silver Tusker (7184, level 80)
+-- File name kept from the first version. Re-runnable. Restart the server after applying.
 DROP TEMPORARY TABLE IF EXISTS acx_holding;
 CREATE TEMPORARY TABLE acx_holding (wcid INT UNSIGNED PRIMARY KEY, src INT UNSIGNED, class_name VARCHAR(100));
 INSERT INTO acx_holding VALUES
@@ -52,11 +55,19 @@ JOIN (SELECT id, object_Id, ROW_NUMBER() OVER (PARTITION BY object_Id ORDER BY i
 JOIN weenie_properties_emote_action a ON a.emote_Id = o.id
 ORDER BY n.id, a.id;
 
--- level +50 (Level int 25), XP x5 (XpOverride int 146)
-UPDATE weenie_properties_int p JOIN acx_holding h ON h.wcid = p.object_Id SET p.value = p.value + 50 WHERE p.type = 25;
-UPDATE weenie_properties_int p JOIN acx_holding h ON h.wcid = p.object_Id SET p.value = p.value * 5 WHERE p.type = 146;
--- skills x1.1
-UPDATE weenie_properties_skill p JOIN acx_holding h ON h.wcid = p.object_Id SET p.init_Level = ROUND(p.init_Level * 1.1);
+-- level unchanged; XP x1.5 (XpOverride int 146)
+UPDATE weenie_properties_int p JOIN acx_holding h ON h.wcid = p.object_Id SET p.value = ROUND(p.value * 1.5) WHERE p.type = 146;
+-- skills x1.2; the Inquisitor's War Magic (skill 34) to 300, so its spells land on high-level characters
+UPDATE weenie_properties_skill p JOIN acx_holding h ON h.wcid = p.object_Id SET p.init_Level = ROUND(p.init_Level * 1.2);
+UPDATE weenie_properties_skill SET init_Level = 300 WHERE object_Id = 901202 AND type = 34;
+-- health regen x1.5 (HealthRate float 3)
+UPDATE weenie_properties_float p JOIN acx_holding h ON h.wcid = p.object_Id SET p.value = p.value * 1.5 WHERE p.type = 3;
+-- lore on appraisal (LongDesc string 16)
+DELETE p FROM weenie_properties_string p JOIN acx_holding h ON h.wcid = p.object_Id WHERE p.type = 16;
+INSERT INTO weenie_properties_string (object_Id, type, value) VALUES
+    (901201, 16, 'A tusker reshaped by the Virindi in the Holding, its hide threaded with the same singularity they guard. It shrugs off wounds no tusker should survive.'),
+    (901203, 16, 'A tusker reshaped by the Virindi in the Holding, its hide threaded with the same singularity they guard. It shrugs off wounds no tusker should survive.'),
+    (901202, 16, 'A Virindi who turned the Holding''s experiments on itself, to stay stronger than anyone who comes for what it guards.');
 -- health x2: a creature's health is its MaxHealth init plus half its Endurance, so the init becomes 2 x init + Endurance / 2
 UPDATE weenie_properties_attribute_2nd p JOIN acx_holding h ON h.wcid = p.object_Id
 JOIN weenie_properties_attribute e ON e.object_Id = p.object_Id AND e.type = 2
