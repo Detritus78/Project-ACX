@@ -1328,34 +1328,34 @@
      }
     },
     {
-     "name": "K'nath",
+     "name": "Monougas",
      "monsters": [
       {
-       "wcid": 29315,
-       "name": "K'nath Di'vda",
+       "wcid": 24291,
+       "name": "Merciless Monouga",
+       "level": 100
+      },
+      {
+       "wcid": 24294,
+       "name": "Unruly Monouga",
        "level": 80
       },
       {
-       "wcid": 29312,
-       "name": "K'nath K'ram",
-       "level": 80
+       "wcid": 24292,
+       "name": "Pugnacious Monouga",
+       "level": 100
       },
       {
-       "wcid": 29316,
-       "name": "K'nath Ri'shc",
-       "level": 80
-      },
-      {
-       "wcid": 29314,
-       "name": "K'nath Ban'ry",
-       "level": 80
+       "wcid": 24287,
+       "name": "Bloodthirsty Monouga",
+       "level": 100
       }
      ],
      "warlord": {
-      "wcid": 29311,
-      "name": "K'nath Overmind",
-      "body": "K'nath Ra'dnas",
-      "level": 100
+      "wcid": 36841,
+      "name": "Monouga Elder",
+      "body": "Dire Champion Monouga",
+      "level": 115
      }
     }
    ]
@@ -2752,34 +2752,34 @@
      }
     },
     {
-     "name": "K'nath",
+     "name": "Tuskers",
      "monsters": [
       {
-       "wcid": 29311,
-       "name": "K'nath Ra'dnas",
+       "wcid": 11541,
+       "name": "Plated Tusker",
        "level": 100
       },
       {
-       "wcid": 29308,
-       "name": "K'nath Nod'narb",
+       "wcid": 11540,
+       "name": "Armored Tusker",
        "level": 100
       },
       {
-       "wcid": 29310,
-       "name": "K'nath D'dot",
+       "wcid": 22514,
+       "name": "Tusker Sycophant",
        "level": 100
       },
       {
-       "wcid": 29313,
-       "name": "K'nath Son'ja",
-       "level": 100
+       "wcid": 27310,
+       "name": "Enraged Female Tusker",
+       "level": 115
       }
      ],
      "warlord": {
-      "wcid": 23559,
-      "name": "K'nath Overmind",
-      "body": "K'nath N'aes",
-      "level": 160
+      "wcid": 73196,
+      "name": "Tusker Matriarch",
+      "body": "Restrained Tusker",
+      "level": 135
      }
     },
     {
@@ -4146,34 +4146,34 @@
    "tier": 5,
    "hordes": [
     {
-     "name": "K'nath",
+     "name": "Snow Tuskers",
      "monsters": [
       {
-       "wcid": 38010,
-       "name": "K'nath R'ajed",
-       "level": 220
+       "wcid": 43594,
+       "name": "Snow Tusker Leader",
+       "level": 240
       },
       {
-       "wcid": 38014,
-       "name": "K'nath B'orret",
-       "level": 220
+       "wcid": 35939,
+       "name": "Chained Tusker",
+       "level": 185
       },
       {
-       "wcid": 38015,
-       "name": "K'nath C'ire",
-       "level": 220
+       "wcid": 43592,
+       "name": "Snow Tusker",
+       "level": 240
       },
       {
-       "wcid": 38011,
-       "name": "K'nath Y'nda",
-       "level": 220
+       "wcid": 43593,
+       "name": "Snow Tusker Warrior",
+       "level": 240
       }
      ],
      "warlord": {
-      "wcid": 38010,
-      "name": "K'nath Overmind",
-      "body": "K'nath R'ajed",
-      "level": 220
+      "wcid": 43594,
+      "name": "Tusker Matriarch",
+      "body": "Snow Tusker Leader",
+      "level": 240
      }
     },
     {
