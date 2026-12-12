@@ -386,11 +386,21 @@
    "tier": 2,
    "hordes": [
     {
-     "name": "Sand Golems + Tumeroks",
+     "name": "Sand Golems and Tumeroks",
      "monsters": [
+      {
+       "wcid": 11531,
+       "name": "Sand Golem",
+       "level": 30
+      },
       {
        "wcid": 233,
        "name": "Tumerok Warrior",
+       "level": 30
+      },
+      {
+       "wcid": 11531,
+       "name": "Sand Golem",
        "level": 30
       },
       {
@@ -399,9 +409,19 @@
        "level": 50
       },
       {
+       "wcid": 11531,
+       "name": "Sand Golem",
+       "level": 30
+      },
+      {
        "wcid": 11900,
        "name": "Tumerok Major",
        "level": 50
+      },
+      {
+       "wcid": 11531,
+       "name": "Sand Golem",
+       "level": 30
       },
       {
        "wcid": 11875,
@@ -410,10 +430,10 @@
       }
      ],
      "warlord": {
-      "wcid": 6016,
+      "wcid": 11531,
       "name": "Sandstorm Golem",
-      "body": "Tumerok Priest",
-      "level": 70
+      "body": "Sand Golem",
+      "level": 30
      }
     },
     {
@@ -783,12 +803,22 @@
      }
     },
     {
-     "name": "Sand Golems + Rats",
+     "name": "Sand Golems and Rats",
      "monsters": [
+      {
+       "wcid": 11531,
+       "name": "Sand Golem",
+       "level": 30
+      },
       {
        "wcid": 7106,
        "name": "Sewer Rat",
        "level": 50
+      },
+      {
+       "wcid": 11531,
+       "name": "Sand Golem",
+       "level": 30
       },
       {
        "wcid": 1626,
@@ -804,13 +834,23 @@
        "wcid": 1243,
        "name": "Large Silver Rat",
        "level": 30
+      },
+      {
+       "wcid": 11531,
+       "name": "Sand Golem",
+       "level": 30
+      },
+      {
+       "wcid": 32727,
+       "name": "Rat King",
+       "level": 40
       }
      ],
      "warlord": {
-      "wcid": 7106,
+      "wcid": 11531,
       "name": "Sandstorm Golem",
-      "body": "Sewer Rat",
-      "level": 50
+      "body": "Sand Golem",
+      "level": 30
      }
     },
     {
@@ -2222,7 +2262,7 @@
      }
     },
     {
-     "name": "Liches + Skeletons",
+     "name": "Liches and Skeletons",
      "monsters": [
       {
        "wcid": 1630,
@@ -2235,14 +2275,34 @@
        "level": 100
       },
       {
+       "wcid": 1630,
+       "name": "Lich Lord",
+       "level": 60
+      },
+      {
        "wcid": 7334,
        "name": "Skeleton Bone Knight",
+       "level": 60
+      },
+      {
+       "wcid": 1630,
+       "name": "Lich Lord",
        "level": 60
       },
       {
        "wcid": 7121,
        "name": "Skeleton Bone Lord",
        "level": 60
+      },
+      {
+       "wcid": 1630,
+       "name": "Lich Lord",
+       "level": 60
+      },
+      {
+       "wcid": 24313,
+       "name": "Armored Skeleton",
+       "level": 100
       }
      ],
      "warlord": {
@@ -4113,6 +4173,56 @@
        "wcid": 87251,
        "name": "Frozen Ice Golem",
        "level": 170
+      },
+      {
+       "wcid": 14522,
+       "name": "Unstable Glacial Golem",
+       "level": 115
+      },
+      {
+       "wcid": 43163,
+       "name": "Frost Golem",
+       "level": 200
+      },
+      {
+       "wcid": 87251,
+       "name": "Frozen Ice Golem",
+       "level": 170
+      },
+      {
+       "wcid": 14522,
+       "name": "Unstable Glacial Golem",
+       "level": 115
+      },
+      {
+       "wcid": 43163,
+       "name": "Frost Golem",
+       "level": 200
+      },
+      {
+       "wcid": 87251,
+       "name": "Frozen Ice Golem",
+       "level": 170
+      },
+      {
+       "wcid": 14522,
+       "name": "Unstable Glacial Golem",
+       "level": 115
+      },
+      {
+       "wcid": 43163,
+       "name": "Frost Golem",
+       "level": 200
+      },
+      {
+       "wcid": 87251,
+       "name": "Frozen Ice Golem",
+       "level": 170
+      },
+      {
+       "wcid": 14522,
+       "name": "Unstable Glacial Golem",
+       "level": 115
       }
      ],
      "warlord": {
