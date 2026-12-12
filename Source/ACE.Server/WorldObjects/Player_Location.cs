@@ -659,6 +659,9 @@ namespace ACE.Server.WorldObjects
         /// </summary>
         public void Teleport(Position _newPosition, bool fromPortal = false)
         {
+            if (!AcxWorldCapAllowsTeleport(_newPosition))   // Project ACX: leaving Concordia counts toward the per-address cap
+                return;
+
             AcxGhostOnTeleport();   // Project ACX: a recall (or anything else) moving a ghost ends the wait
 
             var newPosition = new Position(_newPosition);

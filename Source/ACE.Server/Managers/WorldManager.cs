@@ -223,6 +223,8 @@ namespace ACE.Server.Managers
             if (olthoiPlayerReturnedToLifestone)
                 session.Player.Location = new Position(session.Player.Sanctuary);
 
+            session.Player.AcxWorldCapOnLogin();   // Project ACX: over the per-address cap, the character arrives in Concordia
+
             session.Player.PlayerEnterWorld();
 
             var success = LandblockManager.AddObject(session.Player, true);
