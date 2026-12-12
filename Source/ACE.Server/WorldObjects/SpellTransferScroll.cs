@@ -207,9 +207,8 @@ namespace ACE.Server.WorldObjects
 
                 int spellCount = 0;
                 var allSpells = target.Biota.GetKnownSpellsIds(target.BiotaDatabaseLock).Select(i => (SpellId)i).ToList();
-                if (target.ProcSpell != null && target.ProcSpell != 0)
-                    allSpells.Add((SpellId)target.ProcSpell);
-                else if (target.ItemType == ItemType.Gem)
+                // Project ACX: a cast on strike is never extracted (JJ 2026-12-12: "no extraction and no changes on cast on strike")
+                if (target.ItemType == ItemType.Gem)
                     allSpells.Add((SpellId)target.SpellDID);
 
                 RemoveTinkerSpellsFromList(target.TinkerLog, allSpells);
@@ -466,6 +465,11 @@ namespace ACE.Server.WorldObjects
             if (LootGenerationFactory.TransferableProcSpells.Contains(spellToAddlevel1Id))
             {
                 data.IsProc = true;
+
+                // Project ACX: casts on strike can't be added or changed by transfer (JJ 2026-12-12: "no extraction and no
+                // changes on cast on strike"); the ones items come with stay
+                data.Result = InjectSpellResult.TargetCannotContainSpell;
+                return data;
 
                 if (data.Target.ItemType != ItemType.MeleeWeapon && data.Target.ItemType != ItemType.MissileWeapon)
                 {

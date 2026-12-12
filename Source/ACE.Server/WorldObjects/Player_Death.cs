@@ -1036,7 +1036,16 @@ namespace ACE.Server.WorldObjects
         {
             var allPossessions = GetAllPossessions();
 
-            return allPossessions.Where(i => i.Bonded == BondedStatus.Slippery).ToList();
+            // Project ACX: rare weapons and armor drop on every death too, like the retail rares that always did (JJ 2026-12-12:
+            // "the rare weapons and armor should drop. So one should have a back up plan or risk it"); rare jewelry doesn't
+            return allPossessions.Where(i => i.Bonded == BondedStatus.Slippery || AcxIsDroppingRare(i)).ToList();
+        }
+
+        private static bool AcxIsDroppingRare(WorldObject item)
+        {
+            if (item.GetProperty(PropertyInt.RareId) == null)
+                return false;
+            return (item.ItemType & (ItemType.MeleeWeapon | ItemType.MissileWeapon | ItemType.Caster | ItemType.Armor | ItemType.Clothing)) != 0;
         }
 
         public List<WorldObject> HandleDestroyBonded()
