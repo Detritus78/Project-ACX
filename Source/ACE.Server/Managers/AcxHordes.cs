@@ -296,6 +296,8 @@ namespace ACE.Server.Managers
             return points;
         }
 
+        private const float MinGap = 3f;   // metres between horde monsters at spawn
+
         private static float Clearance => Math.Max(0, PropertyManager.GetLong("acx_horde_portal_clearance").Item);
 
         /// <summary>
@@ -345,12 +347,16 @@ namespace ACE.Server.Managers
             float Nearest(Vector3 g) => arrivals.Count == 0 ? float.MaxValue : arrivals.Min(a => Vector2.Distance(a, new Vector2(g.X, g.Y)));
 
             var spots = new List<Position>();
-            for (var attempt = 0; attempt < count * 6 && spots.Count < count; attempt++)
+            var spotsGlobal = new List<Vector2>();
+            for (var attempt = 0; attempt < count * 10 && spots.Count < count; attempt++)
             {
                 var angle = (float)ThreadSafeRandom.Next(0.0f, 2 * MathF.PI);
                 var distance = (float)ThreadSafeRandom.Next(0.0f, spread);
                 var global = clusterCentre + new Vector3(MathF.Cos(angle) * distance, MathF.Sin(angle) * distance, 0);
                 if (Nearest(global) < clearance)
+                    continue;
+                // a gap between bodies: monsters spawned overlapping each other can't move and stand frozen (JJ 2026-12-12)
+                if (spotsGlobal.Any(o => Vector2.DistanceSquared(o, new Vector2(global.X, global.Y)) < MinGap * MinGap))
                     continue;
                 var pos = centre.FromGlobal(global);
                 if (pos.Indoors)
@@ -362,6 +368,7 @@ namespace ACE.Server.Managers
                     continue;
                 pos.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitZ, (float)ThreadSafeRandom.Next(0.0f, 2 * MathF.PI));
                 spots.Add(pos);
+                spotsGlobal.Add(new Vector2(global.X, global.Y));
             }
             return spots;
         }
