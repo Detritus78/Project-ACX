@@ -24,7 +24,7 @@ using Position = ACE.Entity.Position;
 namespace ACE.Server.Managers
 {
     /// <summary>
-    /// Project ACX: horde invasions (JJ 2026-12-12, after Eversong's town raids). A town is overrun by acx_horde_size monsters
+    /// Project ACX: horde invasions (JJ 2026-12-12, after Eversong's town raids). A town is overrun by acx_horde_centre_size monsters (plus two flanking packs of acx_horde_flank_size, 0 by default)
     /// of one kind spread through it, led by a named elite warlord somewhere among them. While he lives, each fallen horde
     /// monster comes back at its own spot acx_horde_respawn_seconds later. Kill the warlord and the whole horde falls with him;
     /// his corpse carries acx_horde_marks_multiplier times an elite invasion's ACX Marks, one per player. Nobody kills him in
@@ -160,6 +160,7 @@ namespace ACE.Server.Managers
 
         private static List<Position> plannedSpots;
         private static Vector3 plannedCentre;
+        private static int plannedGuards;
 
         /// <summary>
         /// Picks the horde and its ground before anything is announced (JJ 2026-12-12: Tufa announced a horde that then
@@ -171,15 +172,15 @@ namespace ACE.Server.Managers
             if (options == null || options.Count == 0)
                 return false;
 
-            var size = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_size").Item);
-            var spots = PlanSpots(t, size + 1, out var clusterCentre);
-            if (spots.Count < Math.Min(10, size + 1))
+            var spots = PlanSpots(t, out var clusterCentre, out var guards);
+            if (spots.Count < 10)
             {
                 log.Warn($"AcxHordes: {t.Name}: only {spots.Count} open spots, so no horde there");
                 return false;
             }
             plannedSpots = spots;
             plannedCentre = clusterCentre;
+            plannedGuards = guards;
 
             horde = (hordeName != null ? options.FirstOrDefault(h => h.Name.StartsWith(hordeName, StringComparison.OrdinalIgnoreCase)) : null)
                 ?? options[ThreadSafeRandom.Next(0, options.Count - 1)];
@@ -227,11 +228,11 @@ namespace ACE.Server.Managers
 
         private static void Attack()
         {
-            var size = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_size").Item);
-            var spots = plannedSpots ?? PlanSpots(town, size + 1, out plannedCentre);
+            var spots = plannedSpots ?? PlanSpots(town, out plannedCentre, out plannedGuards);
+            var guardCount = plannedGuards;
             var clusterCentre = plannedCentre;
             plannedSpots = null;
-            if (spots.Count < Math.Min(10, size + 1))
+            if (spots.Count < 10)
             {
                 log.Warn($"AcxHordes: {town.Name}: only {spots.Count} open spots");
                 Broadcast($"The horde of {horde.Name} turned back before reaching {town.Name}.");
@@ -241,7 +242,7 @@ namespace ACE.Server.Managers
 
             // the warlord stands in the middle of the pack (JJ 2026-12-12: packed together in town, "almost on top of each other")
             var centre = clusterCentre;
-            var warlordSpot = spots.OrderBy(s => Vector2.Distance(new Vector2(s.ToGlobal().X, s.ToGlobal().Y), new Vector2(centre.X, centre.Y))).First();
+            var warlordSpot = spots.Take(Math.Max(1, guardCount)).OrderBy(s => Vector2.Distance(new Vector2(s.ToGlobal().X, s.ToGlobal().Y), new Vector2(centre.X, centre.Y))).First();
             spots.Remove(warlordSpot);
 
             warlord = SpawnWarlord(warlordSpot);
@@ -253,10 +254,14 @@ namespace ACE.Server.Managers
                 return;
             }
 
+            // the honour guard around the warlord: the horde's strongest kinds; the wings: every kind in turn
+            var guardKinds = horde.Monsters.OrderByDescending(m => m.Level).Take(Math.Max(1, (horde.Monsters.Count + 1) / 2)).ToList();
+            var guardsLeft = Math.Max(0, guardCount - 1);
             slots.Clear();
             for (var i = 0; i < spots.Count; i++)
             {
-                var slot = new Slot { Wcid = horde.Monsters[i % horde.Monsters.Count].Wcid, Spot = spots[i] };
+                var kinds = i < guardsLeft ? guardKinds : horde.Monsters;
+                var slot = new Slot { Wcid = kinds[i % kinds.Count].Wcid, Spot = spots[i] };
                 slot.Creature = SpawnMember(slot);
                 if (slot.Creature == null)
                     slot.RespawnAt = DateTime.UtcNow.AddSeconds(RespawnSeconds);
@@ -302,16 +307,24 @@ namespace ACE.Server.Managers
         private static float Clearance => Math.Max(0, PropertyManager.GetLong("acx_horde_portal_clearance").Item);
 
         /// <summary>
-        /// The best ground for the horde: packed around the town's centre if there's room there, else around the nearest
-        /// open place in town (rings of 15 m out to the town's edge). Each try wants the full portal clearance first, then
-        /// less. JJ 2026-12-12 (Tufa: every ground square at its centre has a building on it, so the first version found none).
+        /// The horde's ground, a battle line (JJ 2026-12-12: "<horde 30> <horde 19 + boss> <horde 30>", "think like a military
+        /// strike on a town"): a command post of the warlord and his honour guard of acx_horde_centre_size packed within
+        /// acx_horde_guard_spread metres, and two wings of acx_horde_flank_size acx_horde_flank_distance metres out on either
+        /// side, the line facing the nearest portal or lifestone (other angles if there's no room). The centre is the town's, or the nearest open place in town (the inner 40% of its radius,
+        /// then 60%), wanting the full portal clearance first, then less (Tufa: buildings on every ground square at its centre;
+        /// Samsur: a pack formed outside town). Returns every spot; the warlord takes the one nearest clusterCentre.
         /// </summary>
-        private static List<Position> PlanSpots(AcxInvasions.Town t, int count, out Vector3 clusterCentre)
+        private static List<Position> PlanSpots(AcxInvasions.Town t, out Vector3 clusterCentre, out int guardCount)
         {
             var centreGlobal = t.Centre.ToGlobal();
             var arrivals = ArrivalPoints(t);
-            // in town (JJ 2026-12-12: Samsur's pack formed outside town): the inner 40% of the town first, giving up portal
-            // clearance before going further out, and never past 60% of its radius
+            var centreCount = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_centre_size").Item) + 1;   // + the warlord
+            var flankCount = (int)Math.Max(0, PropertyManager.GetLong("acx_horde_flank_size").Item);
+            var flankDistance = (float)Math.Max(10, PropertyManager.GetLong("acx_horde_flank_distance").Item);
+            var spread = (float)Math.Max(5, PropertyManager.GetLong("acx_horde_spread").Item);
+            var centreSpread = flankCount > 0 ? (float)Math.Max(5, PropertyManager.GetLong("acx_horde_guard_spread").Item) : spread;
+            guardCount = 0;
+
             List<Vector3> Candidates(float reach)
             {
                 var list = new List<Vector3> { centreGlobal };
@@ -328,16 +341,47 @@ namespace ACE.Server.Managers
             clusterCentre = centreGlobal;
             foreach (var (share, reach) in new[] { (1f, 0.4f), (0.5f, 0.4f), (0f, 0.4f), (0f, 0.6f) })
             {
+                var clearance = Clearance * share;
                 foreach (var c in Candidates(t.Radius * reach))
                 {
-                    var spots = FindSpots(t, c, arrivals, count, Clearance * share);
-                    if (spots.Count > best.Count)
+                    var centrePack = FindSpots(t, c, arrivals, centreCount, clearance, centreSpread);
+                    if (centrePack.Count < centreCount * 3 / 4)
+                        continue;
+                    if (centrePack.Count > best.Count)
                     {
-                        best = spots;
+                        best = centrePack;
                         clusterCentre = c;
+                        guardCount = centrePack.Count;
                     }
-                    if (best.Count >= count * 3 / 4)
-                        return best;
+                    if (flankCount == 0)
+                        return centrePack;
+
+                    // the line of battle faces the nearest arrival point: wings at right angles to it first, then other angles
+                    var facing = 0f;
+                    if (arrivals.Count > 0)
+                    {
+                        var near = arrivals.OrderBy(a => Vector2.DistanceSquared(a, new Vector2(c.X, c.Y))).First();
+                        facing = MathF.Atan2(near.Y - c.Y, near.X - c.X) + MathF.PI / 2;
+                    }
+                    for (var a = 0; a < 6; a++)
+                    {
+                        var angle = facing + a * MathF.PI / 6;
+                        var axis = new Vector3(MathF.Cos(angle), MathF.Sin(angle), 0) * flankDistance;
+                        var left = FindSpots(t, c - axis, arrivals, flankCount, clearance, spread);
+                        var right = FindSpots(t, c + axis, arrivals, flankCount, clearance, spread);
+                        var all = centrePack.Concat(left).Concat(right).ToList();
+                        if (all.Count > best.Count)
+                        {
+                            best = all;
+                            clusterCentre = c;
+                            guardCount = centrePack.Count;
+                        }
+                        if (left.Count >= flankCount * 3 / 4 && right.Count >= flankCount * 3 / 4)
+                        {
+                            guardCount = centrePack.Count;
+                            return all;
+                        }
+                    }
                 }
             }
             return best;
@@ -347,10 +391,9 @@ namespace ACE.Server.Managers
         /// Open outdoor ground within acx_horde_spread metres of one point: walkable, no building on the ground square, not
         /// water, and at least clearance metres from every portal and lifestone
         /// </summary>
-        private static List<Position> FindSpots(AcxInvasions.Town t, Vector3 clusterCentre, List<Vector2> arrivals, int count, float clearance)
+        private static List<Position> FindSpots(AcxInvasions.Town t, Vector3 clusterCentre, List<Vector2> arrivals, int count, float clearance, float spread)
         {
             var centre = t.Centre;
-            var spread = (float)Math.Max(5, PropertyManager.GetLong("acx_horde_spread").Item);
             float Nearest(Vector3 g) => arrivals.Count == 0 ? float.MaxValue : arrivals.Min(a => Vector2.Distance(a, new Vector2(g.X, g.Y)));
 
             var spots = new List<Position>();
