@@ -61,6 +61,8 @@ namespace ACE.Server.Command.Handlers
                     result = AcxHordes.AdminStop();
                 else if (words.Length > 0 && words[0] == "kill")
                     result = AcxHordes.AdminKill();
+                else if (words.Length > 0 && words[0] == "debug")
+                    result = AcxHordes.AdminDebug();
                 else
                 {
                     long? warning = null;

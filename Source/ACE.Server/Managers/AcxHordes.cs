@@ -604,6 +604,28 @@ namespace ACE.Server.Managers
             }
         }
 
+        /// <summary>
+        /// /acxinvasion horde debug: each standing horde monster's state, for finding why they don't fight
+        /// </summary>
+        public static string AdminDebug()
+        {
+            if (phase != Phase.Active)
+                return "No horde is under way.";
+            var sb = new StringBuilder();
+            var list = new List<Creature> { warlord };
+            list.AddRange(slots.Where(s => s.Creature != null && !s.Creature.IsDead).Select(s => s.Creature));
+            foreach (var c in list.Where(c => c != null).Take(12))
+            {
+                var players = c.PhysicsObj?.ObjMaint.GetKnownPlayersValuesAsPlayer().ToList() ?? new List<Player>();
+                var nearest = players.Where(p => p.Location != null).OrderBy(p => c.Location.DistanceTo(p.Location)).FirstOrDefault();
+                var visibleTargets = c.PhysicsObj?.ObjMaint.GetVisibleTargetsValuesOfTypeCreature().Count ?? -1;
+                sb.Append($"{c.Name}: state {c.MonsterState}, awake {c.IsAwake}, target {c.AttackTarget?.Name ?? "-"}, attackable {c.Attackable}, tolerance {c.Tolerance}, "
+                    + $"physics {(c.PhysicsObj != null)}, landblock {c.CurrentLandblock?.Id.Landblock:X4}, known players {players.Count}, visible targets {visibleTargets}, "
+                    + $"nearest {(nearest != null ? $"{nearest.Name} {c.Location.DistanceTo(nearest.Location):0} m" : "-")}, awareness {c.VisualAwarenessRange:0}\n");
+            }
+            return sb.ToString().TrimEnd();
+        }
+
         public static string AdminKill()
         {
             if (phase != Phase.Active || warlord == null)
