@@ -47,6 +47,8 @@ namespace ACE.Server.WorldObjects
 
             if (IsAcxElite)
                 AcxEliteHeartbeat();   // Project ACX: elite mods
+            else if (AcxHordeMember && !IsDead)
+                ACE.Server.Managers.AcxHordes.OnMemberHeartbeat(this);   // Project ACX: horde monsters wake for anyone nearby
 
             base.Heartbeat(currentUnixTime);
         }

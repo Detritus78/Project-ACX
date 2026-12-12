@@ -515,6 +515,24 @@ namespace ACE.Server.Managers
 
         public static bool IsWarlord(Creature creature) => phase == Phase.Active && creature == warlord;
 
+        /// <summary>
+        /// From the creature heartbeat: an idle horde monster wakes for any player within acx_invasion_awareness metres, even
+        /// one standing still, like an elite invader (monsters otherwise notice players only as those move; JJ 2026-12-12:
+        /// "they aren't attacking they are just standing there")
+        /// </summary>
+        public static void OnMemberHeartbeat(Creature creature)
+        {
+            if (creature.IsAwake || creature.PhysicsObj == null || creature.Location == null)
+                return;
+
+            var range = PropertyManager.GetDouble("acx_invasion_awareness").Item;
+            var target = creature.PhysicsObj.ObjMaint.GetKnownPlayersValuesAsPlayer()
+                .Where(p => p.Attackable && !p.Teleporting && !p.IsDead && !p.IsAcxGhost && p.Location != null && creature.Location.DistanceTo(p.Location) <= range)
+                .OrderBy(p => creature.Location.DistanceTo(p.Location))
+                .FirstOrDefault();
+            target?.AlertMonster(creature);
+        }
+
         public static string Status(bool admin)
         {
             switch (phase)
