@@ -23,7 +23,7 @@ namespace ACE.Server.Managers
 {
     /// <summary>
     /// Project ACX: leaderboards (JJ 2026-11-12). Wealth (names and rank only), job board completions, deaths, the deadliest
-    /// monsters, and areas explored. Read on a town's records board or with /top; taking the number 1 spot is announced to
+    /// monsters, and exploration markers reached. Read on a town's records board or with /top; taking the number 1 spot is announced to
     /// everyone online, at most once per board per hour. Admins aren't ranked.
     /// </summary>
     public static class AcxLeaderboards
@@ -38,7 +38,7 @@ namespace ACE.Server.Managers
             { Board.Jobs, "Most jobs done" },
             { Board.Deaths, "Most deaths" },
             { Board.Monsters, "Deadliest monsters" },
-            { Board.Explored, "Most explored" },
+            { Board.Explored, "Most exploration markers" },
         };
 
         private const int TopCount = 10;
@@ -75,8 +75,8 @@ namespace ACE.Server.Managers
                     return TopBy(p => p.GetProperty(PropertyInt.NumDeaths) ?? 0, v => $"{v:N0} deaths");
 
                 case Board.Explored:
-                    return TopBy(p => (p.GetProperty(PropertyInt.AcxAreasExplored) ?? 0) + (p.GetProperty(PropertyInt.AcxDungeonsExplored) ?? 0),
-                        v => $"{v:N0} areas");
+                    // Project ACX: dungeon exploration markers reached, only (JJ 2026-12-12; outdoor areas stay on /explored)
+                    return TopBy(p => p.GetProperty(PropertyInt.AcxDungeonsExplored) ?? 0, v => $"{v:N0} markers");
 
                 case Board.Monsters:
                     lock (monsterKills)
@@ -126,7 +126,7 @@ namespace ACE.Server.Managers
                 case "jobs": board = Board.Jobs; return true;
                 case "deaths": board = Board.Deaths; return true;
                 case "monsters": case "npc": board = Board.Monsters; return true;
-                case "explored": case "explore": board = Board.Explored; return true;
+                case "explored": case "explore": case "markers": case "marker": board = Board.Explored; return true;
             }
             board = default;
             return false;
@@ -169,7 +169,7 @@ namespace ACE.Server.Managers
                 Board.Jobs => $"{name} has now done more town jobs than anyone in Dereth!",
                 Board.Deaths => null,   // not announced: AC:Unreal read "<name> has now died..." as that player dying and stopped their plugins (JJ 2026-11-29)
                 Board.Monsters => $"{name} are now the deadliest monsters in Dereth!",
-                Board.Explored => $"{name} has now explored more of Dereth than anyone!",
+                Board.Explored => $"{name} has now reached more exploration markers than anyone!",
                 _ => null,
             };
             if (message != null)
@@ -198,7 +198,7 @@ namespace ACE.Server.Managers
         /// </summary>
         public static void ShowRecords(Book book, Player player)
         {
-            var pages = new List<string> { "Records of Dereth\n\nThe best (and worst) of Dereth, one list per page.\n\nAlso with /top wealth, jobs, deaths, monsters or explored. /explored shows your own exploring." };
+            var pages = new List<string> { "Records of Dereth\n\nThe best (and worst) of Dereth, one list per page.\n\nAlso with /top wealth, jobs, deaths, monsters or markers. /explored shows your own exploring." };
             pages.AddRange(Enum.GetValues<Board>().Select(FormatBoard));
 
             var pageData = pages.Select(text => new PropertiesBookPageData { AuthorId = 0xFFFFFFFF, AuthorName = "", AuthorAccount = "", IgnoreAuthor = true, PageText = text }).ToList();
@@ -302,8 +302,7 @@ namespace ACE.Server.Managers
                 player.SetProperty(PropertyInt.AcxAreasExplored, (player.GetProperty(PropertyInt.AcxAreasExplored) ?? 0) + 1);
                 player.SetProperty(PropertyString.AcxExploredLandblocks, string.Concat(set.OrderBy(x => x).Select(x => x.ToString("X4"))));
             }
-
-            CheckLeader(Board.Explored);
+            // the Explored board counts exploration markers only (AcxExploration checks the leader when one is reached)
         }
 
         private static int walkableLand;
