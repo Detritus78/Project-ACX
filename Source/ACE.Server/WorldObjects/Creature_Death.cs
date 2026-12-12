@@ -603,7 +603,7 @@ namespace ACE.Server.WorldObjects
                 else
                     GenerateTreasure_Olthoi(killer, corpse);
 
-                if (IsAcxElite)
+                if (IsAcxElite || AcxHordeWarlord)
                     corpse.AcxMakeEliteCorpse(AcxEliteMarkMultiplier);   // Project ACX: open to all, lasts longer, carries ACX Marks
                 if (AcxFisherGuid != 0)
                     AcxFishing.AddCatchDrops(this, corpse);   // Project ACX: a fishing-hole creature's special drops

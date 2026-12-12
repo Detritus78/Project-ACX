@@ -70,6 +70,11 @@ namespace ACE.Server.WorldObjects
         public bool AcxHordeMember;
 
         /// <summary>
+        /// A horde's warlord: not an elite, but his corpse carries the Marks like an elite's (Corpse_AcxElite.cs)
+        /// </summary>
+        public bool AcxHordeWarlord;
+
+        /// <summary>
         /// How many times the usual invasion Marks this elite's corpse carries (a horde warlord: acx_horde_marks_multiplier)
         /// </summary>
         public int AcxEliteMarkMultiplier = 1;

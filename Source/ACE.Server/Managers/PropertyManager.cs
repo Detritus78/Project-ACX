@@ -656,6 +656,7 @@ namespace ACE.Server.Managers
                 ("acx_invasion_duration_minutes", new Property<long>(30, "Project ACX: an invader nobody kills leaves after this many minutes")),
                 ("acx_world_characters_per_ip", new Property<long>(3, "Project ACX: characters from one internet address that may be out in the world at once; any number may sit in Concordia (WorldObjects/Player_AcxWorldCap.cs; 0 = no cap)")),
                 ("acx_horde_size", new Property<long>(40, "Project ACX: horde invasions (Managers/AcxHordes.cs): monsters in a horde, besides its warlord")),
+                ("acx_horde_spread", new Property<long>(20, "Project ACX: horde monsters stand within this many metres of the town's centre, packed together (JJ 2026-12-12)")),
                 ("acx_horde_respawn_seconds", new Property<long>(180, "Project ACX: a fallen horde monster comes back at its spot after this many seconds while the warlord lives (JJ 2026-12-12)")),
                 ("acx_horde_duration_minutes", new Property<long>(60, "Project ACX: a horde whose warlord nobody kills withdraws after this many minutes (JJ: an hour)")),
                 ("acx_horde_marks_multiplier", new Property<long>(2, "Project ACX: a horde warlord's corpse carries this many times acx_invasion_corpse_marks (JJ: double)")),

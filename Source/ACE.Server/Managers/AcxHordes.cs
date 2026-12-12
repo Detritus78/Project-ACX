@@ -201,9 +201,9 @@ namespace ACE.Server.Managers
                 return;
             }
 
-            // the warlord stands deep in the horde: the spot furthest from the town's centre of the first few
+            // the warlord stands in the middle of the pack (JJ 2026-12-12: packed together in town, "almost on top of each other")
             var centre = town.Centre.ToGlobal();
-            var warlordSpot = spots.Take(Math.Min(8, spots.Count)).OrderByDescending(s => Vector2.Distance(new Vector2(s.ToGlobal().X, s.ToGlobal().Y), new Vector2(centre.X, centre.Y))).First();
+            var warlordSpot = spots.OrderBy(s => Vector2.Distance(new Vector2(s.ToGlobal().X, s.ToGlobal().Y), new Vector2(centre.X, centre.Y))).First();
             spots.Remove(warlordSpot);
 
             warlord = SpawnWarlord(warlordSpot);
@@ -233,7 +233,7 @@ namespace ACE.Server.Managers
         private static double RespawnSeconds => Math.Max(10, PropertyManager.GetLong("acx_horde_respawn_seconds").Item);
 
         /// <summary>
-        /// Open outdoor ground through the town: walkable, no building, not water
+        /// Open outdoor ground packed around the town's centre (acx_horde_spread metres): walkable, no building, not water
         /// </summary>
         private static List<Position> FindSpots(AcxInvasions.Town t, int count)
         {
@@ -243,7 +243,7 @@ namespace ACE.Server.Managers
             for (var attempt = 0; attempt < count * 12 && spots.Count < count; attempt++)
             {
                 var angle = (float)ThreadSafeRandom.Next(0.0f, 2 * MathF.PI);
-                var distance = (float)ThreadSafeRandom.Next(10.0f, Math.Max(20.0f, t.Radius * 0.85f));
+                var distance = (float)ThreadSafeRandom.Next(0.0f, (float)Math.Max(5, PropertyManager.GetLong("acx_horde_spread").Item));
                 var pos = centre.FromGlobal(centreGlobal + new Vector3(MathF.Cos(angle) * distance, MathF.Sin(angle) * distance, 0));
                 if (pos.Indoors)
                     continue;
@@ -268,12 +268,10 @@ namespace ACE.Server.Managers
 
             creature.Location = new Position(spot);
             creature.SetPosition(PositionType.Home, new Position(creature.Location));
-            creature.Name = horde.Warlord.Name;
+            creature.Name = horde.Warlord.Name;   // a plain monster, not an elite (JJ 2026-12-12); his corpse still carries the Marks
             creature.AcxHordeMember = true;
+            creature.AcxHordeWarlord = true;
             creature.AcxEliteMarkMultiplier = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_marks_multiplier").Item);
-            creature.AcxMakeElite();
-            AcxInvasions.ApplyTownStrength(creature, town);
-            creature.AcxEliteLootTier = town.Tier;
             creature.Attackable = true;
             creature.HomeRadius = town.Radius;
 
