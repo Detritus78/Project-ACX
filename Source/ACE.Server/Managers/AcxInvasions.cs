@@ -197,10 +197,10 @@ namespace ACE.Server.Managers
                         // ahead only 1 time in 10, so the two rarely overlap
                         if (AcxHordes.IsIdle && ThreadSafeRandom.Next(0.0f, 1.0f) < PropertyManager.GetDouble("acx_horde_chance").Item)
                         {
-                            var hordeTowns = AcxHordes.Candidates(null);
-                            if (hordeTowns.Count > 0)
+                            // a town without room for a horde is skipped silently; up to 5 tries
+                            var hordeTowns = AcxHordes.Candidates(null).OrderBy(_ => ThreadSafeRandom.Next(0, 1000)).Take(5).ToList();
+                            if (hordeTowns.Any(t => AcxHordes.Warn(t, PropertyManager.GetLong("acx_invasion_warning_minutes").Item)))
                             {
-                                AcxHordes.Warn(hordeTowns[ThreadSafeRandom.Next(0, hordeTowns.Count - 1)], PropertyManager.GetLong("acx_invasion_warning_minutes").Item);
                                 ScheduleNext();
                                 return;
                             }

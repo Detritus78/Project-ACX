@@ -158,11 +158,28 @@ namespace ACE.Server.Managers
 
         private static void Broadcast(string message) => PlayerManager.BroadcastToAll(new GameMessageSystemChat(message, ChatMessageType.WorldBroadcast));
 
-        public static void Warn(AcxInvasions.Town t, long minutes, string hordeName = null)
+        private static List<Position> plannedSpots;
+        private static Vector3 plannedCentre;
+
+        /// <summary>
+        /// Picks the horde and its ground before anything is announced (JJ 2026-12-12: Tufa announced a horde that then
+        /// "turned back" for want of open ground). Returns false, saying nothing, when the town has no room for it.
+        /// </summary>
+        public static bool Warn(AcxInvasions.Town t, long minutes, string hordeName = null)
         {
             var options = Towns.FirstOrDefault(x => x.Town.Equals(t.Name, StringComparison.OrdinalIgnoreCase))?.Hordes;
             if (options == null || options.Count == 0)
-                return;
+                return false;
+
+            var size = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_size").Item);
+            var spots = PlanSpots(t, size + 1, out var clusterCentre);
+            if (spots.Count < Math.Min(10, size + 1))
+            {
+                log.Warn($"AcxHordes: {t.Name}: only {spots.Count} open spots, so no horde there");
+                return false;
+            }
+            plannedSpots = spots;
+            plannedCentre = clusterCentre;
 
             horde = (hordeName != null ? options.FirstOrDefault(h => h.Name.StartsWith(hordeName, StringComparison.OrdinalIgnoreCase)) : null)
                 ?? options[ThreadSafeRandom.Next(0, options.Count - 1)];
@@ -171,6 +188,7 @@ namespace ACE.Server.Managers
             phaseEnds = DateTime.UtcNow.AddMinutes(minutes);
             var when = minutes <= 0 ? "It attacks now." : $"You have {minutes} minute{(minutes == 1 ? "" : "s")} to prepare.";
             Broadcast($"Scouts report a horde of {horde.Name} massing outside {t.Name}. {when}");
+            return true;
         }
 
         /// <summary>
@@ -209,7 +227,9 @@ namespace ACE.Server.Managers
         private static void Attack()
         {
             var size = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_size").Item);
-            var spots = FindSpots(town, size + 1, out var clusterCentre);
+            var spots = plannedSpots ?? PlanSpots(town, size + 1, out plannedCentre);
+            var clusterCentre = plannedCentre;
+            plannedSpots = null;
             if (spots.Count < Math.Min(10, size + 1))
             {
                 log.Warn($"AcxHordes: {town.Name}: only {spots.Count} open spots");
@@ -279,45 +299,58 @@ namespace ACE.Server.Managers
         private static float Clearance => Math.Max(0, PropertyManager.GetLong("acx_horde_portal_clearance").Item);
 
         /// <summary>
-        /// Open outdoor ground packed around one point in town (acx_horde_spread metres): walkable, no building, not water, and
-        /// at least acx_horde_portal_clearance metres from every portal and lifestone. The point is the town's centre, or the
-        /// nearest place to it that clears the arrival points.
+        /// The best ground for the horde: packed around the town's centre if there's room there, else around the nearest
+        /// open place in town (rings of 15 m out to the town's edge). Each try wants the full portal clearance first, then
+        /// less. JJ 2026-12-12 (Tufa: every ground square at its centre has a building on it, so the first version found none).
         /// </summary>
-        private static List<Position> FindSpots(AcxInvasions.Town t, int count, out Vector3 clusterCentre)
+        private static List<Position> PlanSpots(AcxInvasions.Town t, int count, out Vector3 clusterCentre)
+        {
+            var centreGlobal = t.Centre.ToGlobal();
+            var arrivals = ArrivalPoints(t);
+            var candidates = new List<Vector3> { centreGlobal };
+            for (var ring = 15f; ring <= t.Radius; ring += 15f)
+                for (var a = 0; a < 12; a++)
+                {
+                    var angle = a * MathF.PI / 6;
+                    candidates.Add(centreGlobal + new Vector3(MathF.Cos(angle) * ring, MathF.Sin(angle) * ring, 0));
+                }
+
+            var best = new List<Position>();
+            clusterCentre = centreGlobal;
+            foreach (var share in new[] { 1f, 0.5f, 0f })
+            {
+                foreach (var c in candidates)
+                {
+                    var spots = FindSpots(t, c, arrivals, count, Clearance * share);
+                    if (spots.Count > best.Count)
+                    {
+                        best = spots;
+                        clusterCentre = c;
+                    }
+                    if (best.Count >= count * 3 / 4)
+                        return best;
+                }
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// Open outdoor ground within acx_horde_spread metres of one point: walkable, no building on the ground square, not
+        /// water, and at least clearance metres from every portal and lifestone
+        /// </summary>
+        private static List<Position> FindSpots(AcxInvasions.Town t, Vector3 clusterCentre, List<Vector2> arrivals, int count, float clearance)
         {
             var centre = t.Centre;
-            var centreGlobal = centre.ToGlobal();
-            var arrivals = ArrivalPoints(t);
             var spread = (float)Math.Max(5, PropertyManager.GetLong("acx_horde_spread").Item);
             float Nearest(Vector3 g) => arrivals.Count == 0 ? float.MaxValue : arrivals.Min(a => Vector2.Distance(a, new Vector2(g.X, g.Y)));
 
-            // the pack's middle: the town centre if it's clear, else the closest clear point found by rings around it
-            clusterCentre = centreGlobal;
-            if (Nearest(centreGlobal) < Clearance + spread)
-            {
-                var found = false;
-                for (var ring = 10f; ring <= t.Radius && !found; ring += 10f)
-                    for (var a = 0; a < 12 && !found; a++)
-                    {
-                        var angle = a * MathF.PI / 6;
-                        var candidate = centreGlobal + new Vector3(MathF.Cos(angle) * ring, MathF.Sin(angle) * ring, 0);
-                        var cpos = centre.FromGlobal(candidate);
-                        if (cpos.Indoors || Nearest(candidate) < Clearance + spread)
-                            continue;
-                        clusterCentre = candidate;
-                        found = true;
-                    }
-                if (!found)
-                    log.Warn($"AcxHordes: {t.Name}: no point clear of portals; the horde packs at the centre, keeping spots clear where it can");
-            }
-
             var spots = new List<Position>();
-            for (var attempt = 0; attempt < count * 15 && spots.Count < count; attempt++)
+            for (var attempt = 0; attempt < count * 6 && spots.Count < count; attempt++)
             {
                 var angle = (float)ThreadSafeRandom.Next(0.0f, 2 * MathF.PI);
                 var distance = (float)ThreadSafeRandom.Next(0.0f, spread);
                 var global = clusterCentre + new Vector3(MathF.Cos(angle) * distance, MathF.Sin(angle) * distance, 0);
-                if (Nearest(global) < Clearance)
+                if (Nearest(global) < clearance)
                     continue;
                 var pos = centre.FromGlobal(global);
                 if (pos.Indoors)
@@ -530,7 +563,8 @@ namespace ACE.Server.Managers
                     return $"No horde town called {townName}. /acxinvasion hordes lists them.";
             }
 
-            Warn(t, warningMinutes ?? PropertyManager.GetLong("acx_invasion_warning_minutes").Item, hordeName);
+            if (!Warn(t, warningMinutes ?? PropertyManager.GetLong("acx_invasion_warning_minutes").Item, hordeName))
+                return $"{t.Name} has no open ground for a horde. Nothing was announced.";
             if (phase == Phase.Warning && phaseEnds <= DateTime.UtcNow)
                 Attack();
             return Status(true) ?? "The horde could not start.";
