@@ -101,6 +101,8 @@ namespace ACE.Server.Managers
 
         private static string TownFilePath => Path.Combine(PropertyManager.GetString("content_folder").Item, "invasions", "towns.json");
 
+        public static string ActiveTownName => phase == Phase.Idle ? null : town?.Name;
+
         public static List<Town> Towns
         {
             get
@@ -121,6 +123,8 @@ namespace ACE.Server.Managers
                     towns = file.Towns;
                     message = $"Invasion towns loaded: {towns.Count} ({towns.Count(t => t.Invasions)} can be invaded) from {TownFilePath}";
                     log.Info(message);
+                    AcxHordes.Reload(out var hordeMessage);   // Project ACX: horde invasions share the town list
+                    message += $"\n{hordeMessage}";
                     return true;
                 }
                 catch (Exception e)
@@ -177,6 +181,7 @@ namespace ACE.Server.Managers
             try
             {
                 var now = DateTime.UtcNow;
+                AcxHordes.Tick(now);   // Project ACX: horde invasions run beside the elite ones
                 switch (phase)
                 {
                     case Phase.Idle:
@@ -187,7 +192,25 @@ namespace ACE.Server.Managers
                             nextInvasion = now.AddMinutes(5);   // try again soon after someone logs in
                             return;
                         }
-                        var candidates = Towns.Where(t => t.Invasions && t.Invader != 0).ToList();
+                        // Project ACX: the same timer rolls hordes (JJ 2026-12-12: "the same random timer. With the very very rare
+                        // chance of an overlap"): acx_horde_chance of rolls start a horde; while one runs, an elite roll goes
+                        // ahead only 1 time in 10, so the two rarely overlap
+                        if (AcxHordes.IsIdle && ThreadSafeRandom.Next(0.0f, 1.0f) < PropertyManager.GetDouble("acx_horde_chance").Item)
+                        {
+                            var hordeTowns = AcxHordes.Candidates(null);
+                            if (hordeTowns.Count > 0)
+                            {
+                                AcxHordes.Warn(hordeTowns[ThreadSafeRandom.Next(0, hordeTowns.Count - 1)], PropertyManager.GetLong("acx_invasion_warning_minutes").Item);
+                                ScheduleNext();
+                                return;
+                            }
+                        }
+                        if (!AcxHordes.IsIdle && ThreadSafeRandom.Next(0.0f, 1.0f) >= 0.1f)
+                        {
+                            ScheduleNext();
+                            return;
+                        }
+                        var candidates = Towns.Where(t => t.Invasions && t.Invader != 0 && t.Name != AcxHordes.TownName).ToList();
                         if (candidates.Count == 0)
                         {
                             ScheduleNext();
@@ -363,7 +386,7 @@ namespace ACE.Server.Managers
         /// </summary>
         public static void OnInvaderHeartbeat(Creature creature)
         {
-            if (creature != invader || creature.IsAwake || creature.PhysicsObj == null)
+            if ((creature != invader && !AcxHordes.IsWarlord(creature)) || creature.IsAwake || creature.PhysicsObj == null)
                 return;
 
             var range = PropertyManager.GetDouble("acx_invasion_awareness").Item;
@@ -392,9 +415,13 @@ namespace ACE.Server.Managers
                         sb.Append($" Health {invader.Health.Current:N0}/{invader.Health.MaxValue:N0}, level {invader.Level}, {invader.XpOverride:N0} XP.");
                     break;
                 default:
-                    sb.Append("No town is under attack.");
+                    if (AcxHordes.IsIdle)
+                        sb.Append("No town is under attack.");
                     break;
             }
+            var hordeStatus = AcxHordes.Status(admin);   // Project ACX: a horde invasion, if one is under way
+            if (hordeStatus != null)
+                sb.Append(sb.Length > 0 ? " " : "").Append(hordeStatus);
             if (admin)
             {
                 sb.Append(PropertyManager.GetBool("acx_invasions_enabled").Item ? "" : " Invasions are off (acx_invasions_enabled).");

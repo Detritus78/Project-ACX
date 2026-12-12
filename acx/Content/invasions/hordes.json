@@ -1,0 +1,4506 @@
+{
+ "_comment": [
+  "Project ACX: horde invasions (Managers/AcxHordes.cs; JJ 2026-12-12). Each town's hordes; an invasion picks one at random.",
+  "Generated from notes/horde-town-list-2026-12-12.md by the creature data: monsters are attackable creatures with death treasure in the town tier's level band, most common first (up to 4 kinds); the warlord is made elite and renamed.",
+  "No Rynthid, no Viridian Rise monsters in a horde (A'nekshen, Thorn/Corrupted); tier 5 warlords may be the A'nekshen Storm Reaver. Reload with /acxinvasion reload."
+ ],
+ "towns": [
+  {
+   "town": "Cragstone",
+   "tier": 1,
+   "hordes": [
+    {
+     "name": "Mosswarts",
+     "monsters": [
+      {
+       "wcid": 947,
+       "name": "Barker Mosswart",
+       "level": 15
+      },
+      {
+       "wcid": 211,
+       "name": "Mudlurk Mosswart",
+       "level": 15
+      },
+      {
+       "wcid": 8427,
+       "name": "Mosswart Fanatic",
+       "level": 30
+      },
+      {
+       "wcid": 1619,
+       "name": "Mosswart Shaman",
+       "level": 20
+      }
+     ],
+     "warlord": {
+      "wcid": 8427,
+      "name": "Mosswart Bog Shaman",
+      "body": "Mosswart Fanatic",
+      "level": 30
+     }
+    },
+    {
+     "name": "Drudges",
+     "monsters": [
+      {
+       "wcid": 1632,
+       "name": "Drudge Slave",
+       "level": 15
+      },
+      {
+       "wcid": 1631,
+       "name": "Drudge Servant",
+       "level": 15
+      },
+      {
+       "wcid": 11989,
+       "name": "Drudge Vagabond",
+       "level": 15
+      },
+      {
+       "wcid": 1242,
+       "name": "Drudge Hoarder",
+       "level": 15
+      }
+     ],
+     "warlord": {
+      "wcid": 1632,
+      "name": "Drudge Warchief",
+      "body": "Drudge Slave",
+      "level": 15
+     }
+    },
+    {
+     "name": "Tuskers",
+     "monsters": [
+      {
+       "wcid": 235,
+       "name": "Goldenback Tusker",
+       "level": 30
+      },
+      {
+       "wcid": 11,
+       "name": "Male Tusker",
+       "level": 20
+      },
+      {
+       "wcid": 1627,
+       "name": "Tusker Crimsonback",
+       "level": 30
+      },
+      {
+       "wcid": 236,
+       "name": "Female Tusker",
+       "level": 15
+      }
+     ],
+     "warlord": {
+      "wcid": 235,
+      "name": "Tusker Matriarch",
+      "body": "Goldenback Tusker",
+      "level": 30
+     }
+    }
+   ]
+  },
+  {
+   "town": "Greenspire",
+   "tier": 1,
+   "hordes": [
+    {
+     "name": "Rats",
+     "monsters": [
+      {
+       "wcid": 1626,
+       "name": "Silver Rat",
+       "level": 30
+      },
+      {
+       "wcid": 1625,
+       "name": "Mountain Rat",
+       "level": 20
+      },
+      {
+       "wcid": 1623,
+       "name": "Desert Rat",
+       "level": 15
+      },
+      {
+       "wcid": 218,
+       "name": "Black Rat",
+       "level": 15
+      }
+     ],
+     "warlord": {
+      "wcid": 1626,
+      "name": "Rat King",
+      "body": "Silver Rat",
+      "level": 30
+     }
+    },
+    {
+     "name": "Mosswarts",
+     "monsters": [
+      {
+       "wcid": 947,
+       "name": "Barker Mosswart",
+       "level": 15
+      },
+      {
+       "wcid": 211,
+       "name": "Mudlurk Mosswart",
+       "level": 15
+      },
+      {
+       "wcid": 8427,
+       "name": "Mosswart Fanatic",
+       "level": 30
+      },
+      {
+       "wcid": 1619,
+       "name": "Mosswart Shaman",
+       "level": 20
+      }
+     ],
+     "warlord": {
+      "wcid": 8427,
+      "name": "Mosswart Bog Shaman",
+      "body": "Mosswart Fanatic",
+      "level": 30
+     }
+    },
+    {
+     "name": "Wisps",
+     "monsters": [
+      {
+       "wcid": 1987,
+       "name": "Ghost Wisp",
+       "level": 15
+      },
+      {
+       "wcid": 1988,
+       "name": "Dark Wisp",
+       "level": 20
+      }
+     ],
+     "warlord": {
+      "wcid": 1988,
+      "name": "Wisp Mother",
+      "body": "Dark Wisp",
+      "level": 20
+     }
+    }
+   ]
+  },
+  {
+   "town": "Lytelthorpe",
+   "tier": 1,
+   "hordes": [
+    {
+     "name": "Banderlings",
+     "monsters": [
+      {
+       "wcid": 937,
+       "name": "Banderling Guard",
+       "level": 15
+      },
+      {
+       "wcid": 938,
+       "name": "Banderling Raider",
+       "level": 15
+      },
+      {
+       "wcid": 183,
+       "name": "Banderling Raver",
+       "level": 15
+      },
+      {
+       "wcid": 1668,
+       "name": "Banderling Breeder",
+       "level": 15
+      }
+     ],
+     "warlord": {
+      "wcid": 7087,
+      "name": "Banderling Chieftain",
+      "body": "Banderling Ogre",
+      "level": 20
+     }
+    },
+    {
+     "name": "Drudges",
+     "monsters": [
+      {
+       "wcid": 1632,
+       "name": "Drudge Slave",
+       "level": 15
+      },
+      {
+       "wcid": 1631,
+       "name": "Drudge Servant",
+       "level": 15
+      },
+      {
+       "wcid": 11989,
+       "name": "Drudge Vagabond",
+       "level": 15
+      },
+      {
+       "wcid": 1242,
+       "name": "Drudge Hoarder",
+       "level": 15
+      }
+     ],
+     "warlord": {
+      "wcid": 1632,
+      "name": "Drudge Warchief",
+      "body": "Drudge Slave",
+      "level": 15
+     }
+    },
+    {
+     "name": "Ursuin",
+     "monsters": [
+      {
+       "wcid": 7991,
+       "name": "Tiofor Ursuin",
+       "level": 20
+      },
+      {
+       "wcid": 7993,
+       "name": "Linvak Ursuin",
+       "level": 30
+      },
+      {
+       "wcid": 19439,
+       "name": "Ursuin Slasher",
+       "level": 30
+      },
+      {
+       "wcid": 26693,
+       "name": "Tiofor Ursuin Cub",
+       "level": 16
+      }
+     ],
+     "warlord": {
+      "wcid": 7993,
+      "name": "Ursuin Elder",
+      "body": "Linvak Ursuin",
+      "level": 30
+     }
+    }
+   ]
+  },
+  {
+   "town": "Rithwic",
+   "tier": 1,
+   "hordes": [
+    {
+     "name": "Water Golems",
+     "monsters": [
+      {
+       "wcid": 941,
+       "name": "Water Golem",
+       "level": 8
+      }
+     ],
+     "warlord": {
+      "wcid": 941,
+      "name": "Tidecaller Golem",
+      "body": "Water Golem",
+      "level": 8
+     }
+    },
+    {
+     "name": "Reedsharks",
+     "monsters": [
+      {
+       "wcid": 221,
+       "name": "Adult Reedshark",
+       "level": 15
+      },
+      {
+       "wcid": 222,
+       "name": "Veteran Reedshark",
+       "level": 15
+      },
+      {
+       "wcid": 18,
+       "name": "Reedshark Elder",
+       "level": 15
+      }
+     ],
+     "warlord": {
+      "wcid": 221,
+      "name": "Reedshark Broodmother",
+      "body": "Adult Reedshark",
+      "level": 15
+     }
+    },
+    {
+     "name": "Skeletons",
+     "monsters": [
+      {
+       "wcid": 1761,
+       "name": "Skeleton Captain",
+       "level": 20
+      },
+      {
+       "wcid": 1760,
+       "name": "Skeleton Warrior",
+       "level": 20
+      },
+      {
+       "wcid": 5683,
+       "name": "Seared Skeleton",
+       "level": 20
+      },
+      {
+       "wcid": 5682,
+       "name": "Charred Skeleton",
+       "level": 15
+      }
+     ],
+     "warlord": {
+      "wcid": 8563,
+      "name": "Bone Caller",
+      "body": "Lich",
+      "level": 21
+     }
+    }
+   ]
+  },
+  {
+   "town": "Al-Arqas",
+   "tier": 2,
+   "hordes": [
+    {
+     "name": "Sand Golems + Tumeroks",
+     "monsters": [
+      {
+       "wcid": 233,
+       "name": "Tumerok Warrior",
+       "level": 30
+      },
+      {
+       "wcid": 231,
+       "name": "Tumerok Priest",
+       "level": 60
+      },
+      {
+       "wcid": 11896,
+       "name": "Tumerok Lieutenant",
+       "level": 50
+      },
+      {
+       "wcid": 11900,
+       "name": "Tumerok Major",
+       "level": 50
+      }
+     ],
+     "warlord": {
+      "wcid": 6016,
+      "name": "Sandstorm Golem",
+      "body": "Tumerok Priest",
+      "level": 70
+     }
+    },
+    {
+     "name": "Mu-miyahs",
+     "monsters": [
+      {
+       "wcid": 9255,
+       "name": "Dread Mu-miyah",
+       "level": 60
+      },
+      {
+       "wcid": 9254,
+       "name": "Ancient Mu-miyah",
+       "level": 50
+      },
+      {
+       "wcid": 1765,
+       "name": "Horrible Mu-miyah",
+       "level": 50
+      }
+     ],
+     "warlord": {
+      "wcid": 9255,
+      "name": "Tomb Priest",
+      "body": "Dread Mu-miyah",
+      "level": 60
+     }
+    },
+    {
+     "name": "Armoredillos",
+     "monsters": [
+      {
+       "wcid": 2565,
+       "name": "Shore Armoredillo",
+       "level": 30
+      },
+      {
+       "wcid": 2564,
+       "name": "Freshwater Armoredillo",
+       "level": 30
+      },
+      {
+       "wcid": 7082,
+       "name": "Island Armoredillo",
+       "level": 40
+      }
+     ],
+     "warlord": {
+      "wcid": 7082,
+      "name": "Armoredillo Brute",
+      "body": "Island Armoredillo",
+      "level": 40
+     }
+    }
+   ]
+  },
+  {
+   "town": "Hebian-to",
+   "tier": 2,
+   "hordes": [
+    {
+     "name": "Tumeroks",
+     "monsters": [
+      {
+       "wcid": 233,
+       "name": "Tumerok Warrior",
+       "level": 30
+      },
+      {
+       "wcid": 231,
+       "name": "Tumerok Priest",
+       "level": 60
+      },
+      {
+       "wcid": 11896,
+       "name": "Tumerok Lieutenant",
+       "level": 50
+      },
+      {
+       "wcid": 11900,
+       "name": "Tumerok Major",
+       "level": 50
+      }
+     ],
+     "warlord": {
+      "wcid": 6016,
+      "name": "Tumerok War Shaman",
+      "body": "Tumerok Priest",
+      "level": 70
+     }
+    },
+    {
+     "name": "Ursuin",
+     "monsters": [
+      {
+       "wcid": 7994,
+       "name": "Dire Ursuin",
+       "level": 60
+      },
+      {
+       "wcid": 7992,
+       "name": "Esper Ursuin",
+       "level": 40
+      },
+      {
+       "wcid": 7993,
+       "name": "Linvak Ursuin",
+       "level": 30
+      },
+      {
+       "wcid": 19439,
+       "name": "Ursuin Slasher",
+       "level": 30
+      }
+     ],
+     "warlord": {
+      "wcid": 7994,
+      "name": "Ursuin Elder",
+      "body": "Dire Ursuin",
+      "level": 60
+     }
+    },
+    {
+     "name": "Shadows",
+     "monsters": [
+      {
+       "wcid": 1757,
+       "name": "Shadow Lieutenant",
+       "level": 60
+      },
+      {
+       "wcid": 28556,
+       "name": "Devious Shadow",
+       "level": 30
+      },
+      {
+       "wcid": 1758,
+       "name": "Shadow",
+       "level": 30
+      },
+      {
+       "wcid": 1989,
+       "name": "Shadow Wisp",
+       "level": 50
+      }
+     ],
+     "warlord": {
+      "wcid": 6539,
+      "name": "Shadow Captain",
+      "body": "Shadow Spire Lieutenant",
+      "level": 65
+     }
+    }
+   ]
+  },
+  {
+   "town": "Kryst",
+   "tier": 2,
+   "hordes": [
+    {
+     "name": "Shadows",
+     "monsters": [
+      {
+       "wcid": 1757,
+       "name": "Shadow Lieutenant",
+       "level": 60
+      },
+      {
+       "wcid": 28556,
+       "name": "Devious Shadow",
+       "level": 30
+      },
+      {
+       "wcid": 1758,
+       "name": "Shadow",
+       "level": 30
+      },
+      {
+       "wcid": 1989,
+       "name": "Shadow Wisp",
+       "level": 50
+      }
+     ],
+     "warlord": {
+      "wcid": 6539,
+      "name": "Shadow Captain",
+      "body": "Shadow Spire Lieutenant",
+      "level": 65
+     }
+    },
+    {
+     "name": "Liches",
+     "monsters": [
+      {
+       "wcid": 1630,
+       "name": "Lich Lord",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 1630,
+      "name": "Lich Magister",
+      "body": "Lich Lord",
+      "level": 60
+     }
+    },
+    {
+     "name": "Monougas",
+     "monsters": [
+      {
+       "wcid": 2576,
+       "name": "Wild Monouga",
+       "level": 30
+      },
+      {
+       "wcid": 9251,
+       "name": "Brutish Monouga",
+       "level": 50
+      },
+      {
+       "wcid": 9253,
+       "name": "Wily Monouga",
+       "level": 60
+      },
+      {
+       "wcid": 9252,
+       "name": "Ferocious Monouga",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 9253,
+      "name": "Monouga Elder",
+      "body": "Wily Monouga",
+      "level": 60
+     }
+    }
+   ]
+  },
+  {
+   "town": "Nanto",
+   "tier": 2,
+   "hordes": [
+    {
+     "name": "Monougas",
+     "monsters": [
+      {
+       "wcid": 2576,
+       "name": "Wild Monouga",
+       "level": 30
+      },
+      {
+       "wcid": 9251,
+       "name": "Brutish Monouga",
+       "level": 50
+      },
+      {
+       "wcid": 9253,
+       "name": "Wily Monouga",
+       "level": 60
+      },
+      {
+       "wcid": 9252,
+       "name": "Ferocious Monouga",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 9253,
+      "name": "Monouga Elder",
+      "body": "Wily Monouga",
+      "level": 60
+     }
+    },
+    {
+     "name": "Tumeroks",
+     "monsters": [
+      {
+       "wcid": 233,
+       "name": "Tumerok Warrior",
+       "level": 30
+      },
+      {
+       "wcid": 231,
+       "name": "Tumerok Priest",
+       "level": 60
+      },
+      {
+       "wcid": 11896,
+       "name": "Tumerok Lieutenant",
+       "level": 50
+      },
+      {
+       "wcid": 11900,
+       "name": "Tumerok Major",
+       "level": 50
+      }
+     ],
+     "warlord": {
+      "wcid": 6016,
+      "name": "Tumerok War Shaman",
+      "body": "Tumerok Priest",
+      "level": 70
+     }
+    },
+    {
+     "name": "Skeletons",
+     "monsters": [
+      {
+       "wcid": 1762,
+       "name": "Skeleton Lord",
+       "level": 40
+      },
+      {
+       "wcid": 22208,
+       "name": "Skeleton Wraith",
+       "level": 50
+      },
+      {
+       "wcid": 7334,
+       "name": "Skeleton Bone Knight",
+       "level": 60
+      },
+      {
+       "wcid": 7121,
+       "name": "Skeleton Bone Lord",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 1630,
+      "name": "Bone Caller",
+      "body": "Lich Lord",
+      "level": 60
+     }
+    }
+   ]
+  },
+  {
+   "town": "Samsur",
+   "tier": 2,
+   "hordes": [
+    {
+     "name": "Mu-miyahs",
+     "monsters": [
+      {
+       "wcid": 9255,
+       "name": "Dread Mu-miyah",
+       "level": 60
+      },
+      {
+       "wcid": 9254,
+       "name": "Ancient Mu-miyah",
+       "level": 50
+      },
+      {
+       "wcid": 1765,
+       "name": "Horrible Mu-miyah",
+       "level": 50
+      }
+     ],
+     "warlord": {
+      "wcid": 9255,
+      "name": "Tomb Priest",
+      "body": "Dread Mu-miyah",
+      "level": 60
+     }
+    },
+    {
+     "name": "Sand Golems + Rats",
+     "monsters": [
+      {
+       "wcid": 7106,
+       "name": "Sewer Rat",
+       "level": 50
+      },
+      {
+       "wcid": 1626,
+       "name": "Silver Rat",
+       "level": 30
+      },
+      {
+       "wcid": 11531,
+       "name": "Sand Golem",
+       "level": 30
+      },
+      {
+       "wcid": 1243,
+       "name": "Large Silver Rat",
+       "level": 30
+      }
+     ],
+     "warlord": {
+      "wcid": 7106,
+      "name": "Sandstorm Golem",
+      "body": "Sewer Rat",
+      "level": 50
+     }
+    },
+    {
+     "name": "Sclavus",
+     "monsters": [
+      {
+       "wcid": 2585,
+       "name": "Essa Sclavus",
+       "level": 30
+      },
+      {
+       "wcid": 2586,
+       "name": "Sata Sclavus",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 2586,
+      "name": "Sclavus Overseer",
+      "body": "Sata Sclavus",
+      "level": 60
+     }
+    }
+   ]
+  },
+  {
+   "town": "Tufa",
+   "tier": 2,
+   "hordes": [
+    {
+     "name": "Mu-miyahs",
+     "monsters": [
+      {
+       "wcid": 9255,
+       "name": "Dread Mu-miyah",
+       "level": 60
+      },
+      {
+       "wcid": 9254,
+       "name": "Ancient Mu-miyah",
+       "level": 50
+      },
+      {
+       "wcid": 1765,
+       "name": "Horrible Mu-miyah",
+       "level": 50
+      }
+     ],
+     "warlord": {
+      "wcid": 9255,
+      "name": "Tomb Priest",
+      "body": "Dread Mu-miyah",
+      "level": 60
+     }
+    },
+    {
+     "name": "Sclavus",
+     "monsters": [
+      {
+       "wcid": 2585,
+       "name": "Essa Sclavus",
+       "level": 30
+      },
+      {
+       "wcid": 2586,
+       "name": "Sata Sclavus",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 2586,
+      "name": "Sclavus Overseer",
+      "body": "Sata Sclavus",
+      "level": 60
+     }
+    },
+    {
+     "name": "Siraluun",
+     "monsters": [
+      {
+       "wcid": 11489,
+       "name": "Strand Siraluun",
+       "level": 60
+      },
+      {
+       "wcid": 11487,
+       "name": "Littoral Siraluun",
+       "level": 40
+      }
+     ],
+     "warlord": {
+      "wcid": 11489,
+      "name": "Siraluun Matriarch",
+      "body": "Strand Siraluun",
+      "level": 60
+     }
+    }
+   ]
+  },
+  {
+   "town": "Yanshi",
+   "tier": 2,
+   "hordes": [
+    {
+     "name": "Banderlings",
+     "monsters": [
+      {
+       "wcid": 7345,
+       "name": "Banderling Striker",
+       "level": 50
+      },
+      {
+       "wcid": 22809,
+       "name": "Banderling Bandit",
+       "level": 50
+      },
+      {
+       "wcid": 22810,
+       "name": "Banderling Rogue",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 22810,
+      "name": "Banderling Chieftain",
+      "body": "Banderling Rogue",
+      "level": 60
+     }
+    },
+    {
+     "name": "Burun",
+     "monsters": [
+      {
+       "wcid": 26018,
+       "name": "Burun Ruuk Scamp",
+       "level": 40
+      },
+      {
+       "wcid": 26012,
+       "name": "Burun Ruuk Adept",
+       "level": 50
+      }
+     ],
+     "warlord": {
+      "wcid": 26012,
+      "name": "Burun Warlord",
+      "body": "Burun Ruuk Adept",
+      "level": 50
+     }
+    },
+    {
+     "name": "Lugians",
+     "monsters": [
+      {
+       "wcid": 206,
+       "name": "Lithos Lugian",
+       "level": 40
+      },
+      {
+       "wcid": 205,
+       "name": "Obeloth Lugian",
+       "level": 30
+      },
+      {
+       "wcid": 1618,
+       "name": "Gigas Lugian",
+       "level": 50
+      },
+      {
+       "wcid": 11996,
+       "name": "Lugian Warlord",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 24954,
+      "name": "Lugian Chieftain",
+      "body": "Montok Lugian",
+      "level": 70
+     }
+    }
+   ]
+  },
+  {
+   "town": "Bluespire",
+   "tier": 2,
+   "hordes": [
+    {
+     "name": "Olthoi",
+     "monsters": [
+      {
+       "wcid": 29956,
+       "name": "Olthoi Soldier",
+       "level": 60
+      },
+      {
+       "wcid": 11481,
+       "name": "Olthoi Legionary",
+       "level": 60
+      },
+      {
+       "wcid": 3,
+       "name": "Olthoi Worker",
+       "level": 50
+      },
+      {
+       "wcid": 22010,
+       "name": "Olthoi Servant",
+       "level": 50
+      }
+     ],
+     "warlord": {
+      "wcid": 11060,
+      "name": "Olthoi Hive Warlord",
+      "body": "Olthoi Worker",
+      "level": 70
+     }
+    },
+    {
+     "name": "Moarsmen",
+     "monsters": [
+      {
+       "wcid": 37421,
+       "name": "Blighted Rank Moarsman",
+       "level": 40
+      },
+      {
+       "wcid": 4246,
+       "name": "Rank Moarsman",
+       "level": 40
+      },
+      {
+       "wcid": 27858,
+       "name": "Muculent Moarsman",
+       "level": 60
+      },
+      {
+       "wcid": 27854,
+       "name": "Fetid Moarsman",
+       "level": 50
+      }
+     ],
+     "warlord": {
+      "wcid": 27858,
+      "name": "Moarsman Tidelord",
+      "body": "Muculent Moarsman",
+      "level": 60
+     }
+    },
+    {
+     "name": "Simulacra",
+     "monsters": [
+      {
+       "wcid": 15299,
+       "name": "Martinate Simulacrum",
+       "level": 50
+      },
+      {
+       "wcid": 15300,
+       "name": "Martinate Simulacrum Magician",
+       "level": 50
+      },
+      {
+       "wcid": 12134,
+       "name": "Subtle Simulacrum",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 12134,
+      "name": "Simulacrum Prime",
+      "body": "Subtle Simulacrum",
+      "level": 60
+     }
+    }
+   ]
+  },
+  {
+   "town": "Redspire",
+   "tier": 2,
+   "hordes": [
+    {
+     "name": "Lugians",
+     "monsters": [
+      {
+       "wcid": 206,
+       "name": "Lithos Lugian",
+       "level": 40
+      },
+      {
+       "wcid": 205,
+       "name": "Obeloth Lugian",
+       "level": 30
+      },
+      {
+       "wcid": 1618,
+       "name": "Gigas Lugian",
+       "level": 50
+      },
+      {
+       "wcid": 11996,
+       "name": "Lugian Warlord",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 24954,
+      "name": "Lugian Chieftain",
+      "body": "Montok Lugian",
+      "level": 70
+     }
+    },
+    {
+     "name": "Gromnies",
+     "monsters": [
+      {
+       "wcid": 11527,
+       "name": "Sable Gromnie",
+       "level": 60
+      },
+      {
+       "wcid": 1615,
+       "name": "Ash Gromnie",
+       "level": 30
+      }
+     ],
+     "warlord": {
+      "wcid": 6016,
+      "name": "Gromnie Witch Doctor",
+      "body": "Tumerok Priest",
+      "level": 70
+     }
+    },
+    {
+     "name": "Grievvers",
+     "monsters": [
+      {
+       "wcid": 28554,
+       "name": "Spiked Grievver",
+       "level": 60
+      },
+      {
+       "wcid": 7978,
+       "name": "Scrawed Grievver",
+       "level": 50
+      },
+      {
+       "wcid": 7979,
+       "name": "Virulent Grievver",
+       "level": 50
+      }
+     ],
+     "warlord": {
+      "wcid": 28554,
+      "name": "Grievver Queen",
+      "body": "Spiked Grievver",
+      "level": 60
+     }
+    }
+   ]
+  },
+  {
+   "town": "Arwic",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Olthoi",
+     "monsters": [
+      {
+       "wcid": 29956,
+       "name": "Olthoi Soldier",
+       "level": 60
+      },
+      {
+       "wcid": 11478,
+       "name": "Olthoi Eviscerator",
+       "level": 80
+      },
+      {
+       "wcid": 23989,
+       "name": "Olthoi Swarm Soldier",
+       "level": 100
+      },
+      {
+       "wcid": 11481,
+       "name": "Olthoi Legionary",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 23990,
+      "name": "Olthoi Hive Warlord",
+      "body": "Olthoi Swarm Eviscerator",
+      "level": 115
+     }
+    },
+    {
+     "name": "Banderlings",
+     "monsters": [
+      {
+       "wcid": 30754,
+       "name": "Banderling Chanter",
+       "level": 100
+      },
+      {
+       "wcid": 22810,
+       "name": "Banderling Rogue",
+       "level": 60
+      },
+      {
+       "wcid": 7346,
+       "name": "Banderling Enforcer",
+       "level": 100
+      },
+      {
+       "wcid": 7085,
+       "name": "Banderling Berserker",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 23479,
+      "name": "Banderling Chieftain",
+      "body": "Banderling Scalper",
+      "level": 115
+     }
+    },
+    {
+     "name": "Virindi",
+     "monsters": [
+      {
+       "wcid": 7340,
+       "name": "Virindi Observer",
+       "level": 100
+      },
+      {
+       "wcid": 10815,
+       "name": "Virindi Inquisitor",
+       "level": 100
+      },
+      {
+       "wcid": 22914,
+       "name": "Virindi Profane",
+       "level": 100
+      },
+      {
+       "wcid": 9264,
+       "name": "Virindi Executor",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 23569,
+      "name": "Virindi Inquisitor",
+      "body": "Virindi Adjudicator",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Baishi",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Tumeroks",
+     "monsters": [
+      {
+       "wcid": 23617,
+       "name": "Tumerok Champion",
+       "level": 100
+      },
+      {
+       "wcid": 228,
+       "name": "Tumerok High Priest",
+       "level": 100
+      },
+      {
+       "wcid": 227,
+       "name": "Tumerok Gladiator",
+       "level": 80
+      },
+      {
+       "wcid": 10806,
+       "name": "Ascendant Tumerok",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 23567,
+      "name": "Tumerok War Shaman",
+      "body": "Tumerok War Monger",
+      "level": 115
+     }
+    },
+    {
+     "name": "Shadows",
+     "monsters": [
+      {
+       "wcid": 1757,
+       "name": "Shadow Lieutenant",
+       "level": 60
+      },
+      {
+       "wcid": 4253,
+       "name": "Panumbris Shadow",
+       "level": 80
+      },
+      {
+       "wcid": 4254,
+       "name": "Umbris Shadow",
+       "level": 80
+      },
+      {
+       "wcid": 23564,
+       "name": "Tenebrous Shadow",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 23090,
+      "name": "Shadow Captain",
+      "body": "Shadow Spectre",
+      "level": 115
+     }
+    },
+    {
+     "name": "K'nath",
+     "monsters": [
+      {
+       "wcid": 29315,
+       "name": "K'nath Di'vda",
+       "level": 80
+      },
+      {
+       "wcid": 29312,
+       "name": "K'nath K'ram",
+       "level": 80
+      },
+      {
+       "wcid": 29316,
+       "name": "K'nath Ri'shc",
+       "level": 80
+      },
+      {
+       "wcid": 29314,
+       "name": "K'nath Ban'ry",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 29311,
+      "name": "K'nath Overmind",
+      "body": "K'nath Ra'dnas",
+      "level": 100
+     }
+    }
+   ]
+  },
+  {
+   "town": "Eastham",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Gromnies",
+     "monsters": [
+      {
+       "wcid": 25598,
+       "name": "Ruby Gromnie",
+       "level": 100
+      },
+      {
+       "wcid": 25596,
+       "name": "Amethyst Gromnie",
+       "level": 100
+      },
+      {
+       "wcid": 25597,
+       "name": "Emerald Gromnie",
+       "level": 100
+      },
+      {
+       "wcid": 25599,
+       "name": "Sapphire Gromnie",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 228,
+      "name": "Gromnie Witch Doctor",
+      "body": "Tumerok High Priest",
+      "level": 100
+     }
+    },
+    {
+     "name": "Ursuin",
+     "monsters": [
+      {
+       "wcid": 7994,
+       "name": "Dire Ursuin",
+       "level": 60
+      },
+      {
+       "wcid": 12038,
+       "name": "Dread Ursuin",
+       "level": 80
+      },
+      {
+       "wcid": 27715,
+       "name": "Ferocious Ursuin",
+       "level": 80
+      },
+      {
+       "wcid": 38181,
+       "name": "Blighted Dire Ursuin",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 27717,
+      "name": "Ursuin Elder",
+      "body": "Ursuin Slicer",
+      "level": 100
+     }
+    },
+    {
+     "name": "Drudges",
+     "monsters": [
+      {
+       "wcid": 1610,
+       "name": "Drudge Ravener",
+       "level": 80
+      },
+      {
+       "wcid": 7090,
+       "name": "Augmented Drudge",
+       "level": 80
+      },
+      {
+       "wcid": 24279,
+       "name": "Gloom Drudge",
+       "level": 100
+      },
+      {
+       "wcid": 7089,
+       "name": "Altered Drudge",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 10776,
+      "name": "Drudge Warchief",
+      "body": "Unconquered Drudge",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Glenden Wood",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Ursuin",
+     "monsters": [
+      {
+       "wcid": 7994,
+       "name": "Dire Ursuin",
+       "level": 60
+      },
+      {
+       "wcid": 12038,
+       "name": "Dread Ursuin",
+       "level": 80
+      },
+      {
+       "wcid": 27715,
+       "name": "Ferocious Ursuin",
+       "level": 80
+      },
+      {
+       "wcid": 38181,
+       "name": "Blighted Dire Ursuin",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 27717,
+      "name": "Ursuin Elder",
+      "body": "Ursuin Slicer",
+      "level": 100
+     }
+    },
+    {
+     "name": "Phyntos Wasps",
+     "monsters": [
+      {
+       "wcid": 7105,
+       "name": "White Phyntos Wasp",
+       "level": 80
+      },
+      {
+       "wcid": 28253,
+       "name": "Giant Phyntos Wasp",
+       "level": 100
+      },
+      {
+       "wcid": 28248,
+       "name": "Black Phyntos Wasp",
+       "level": 80
+      },
+      {
+       "wcid": 30904,
+       "name": "Banished Phyntos Wasp",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 28253,
+      "name": "Wasp Queen",
+      "body": "Giant Phyntos Wasp",
+      "level": 100
+     }
+    },
+    {
+     "name": "Gromnies",
+     "monsters": [
+      {
+       "wcid": 25598,
+       "name": "Ruby Gromnie",
+       "level": 100
+      },
+      {
+       "wcid": 25596,
+       "name": "Amethyst Gromnie",
+       "level": 100
+      },
+      {
+       "wcid": 25597,
+       "name": "Emerald Gromnie",
+       "level": 100
+      },
+      {
+       "wcid": 25599,
+       "name": "Sapphire Gromnie",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 228,
+      "name": "Gromnie Witch Doctor",
+      "body": "Tumerok High Priest",
+      "level": 100
+     }
+    }
+   ]
+  },
+  {
+   "town": "Khayyaban",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Skeletons",
+     "monsters": [
+      {
+       "wcid": 7122,
+       "name": "Great Skeleton",
+       "level": 100
+      },
+      {
+       "wcid": 7334,
+       "name": "Skeleton Bone Knight",
+       "level": 60
+      },
+      {
+       "wcid": 7121,
+       "name": "Skeleton Bone Lord",
+       "level": 60
+      },
+      {
+       "wcid": 24313,
+       "name": "Armored Skeleton",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 25662,
+      "name": "Necromancer of the Void",
+      "body": "Lesser Void Knight",
+      "level": 100
+     }
+    },
+    {
+     "name": "Revenants",
+     "monsters": [
+      {
+       "wcid": 619,
+       "name": "Revenant",
+       "level": 60
+      },
+      {
+       "wcid": 24320,
+       "name": "Great Revenant",
+       "level": 100
+      },
+      {
+       "wcid": 4217,
+       "name": "Dark Revenant",
+       "level": 80
+      },
+      {
+       "wcid": 7397,
+       "name": "Revenant Antiquary",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 25809,
+      "name": "Revenant Lord",
+      "body": "Elite Revenant",
+      "level": 115
+     }
+    },
+    {
+     "name": "Mu-miyahs",
+     "monsters": [
+      {
+       "wcid": 9255,
+       "name": "Dread Mu-miyah",
+       "level": 60
+      },
+      {
+       "wcid": 8431,
+       "name": "Nomad Mu-miyah",
+       "level": 100
+      },
+      {
+       "wcid": 7116,
+       "name": "High Mu-miyah",
+       "level": 80
+      },
+      {
+       "wcid": 7119,
+       "name": "Imperial Mu-miyah",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 7118,
+      "name": "Tomb Priest",
+      "body": "Royal Mu-miyah",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Lin",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Shadows",
+     "monsters": [
+      {
+       "wcid": 1757,
+       "name": "Shadow Lieutenant",
+       "level": 60
+      },
+      {
+       "wcid": 4253,
+       "name": "Panumbris Shadow",
+       "level": 80
+      },
+      {
+       "wcid": 4254,
+       "name": "Umbris Shadow",
+       "level": 80
+      },
+      {
+       "wcid": 23564,
+       "name": "Tenebrous Shadow",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 23090,
+      "name": "Shadow Captain",
+      "body": "Shadow Spectre",
+      "level": 115
+     }
+    },
+    {
+     "name": "Virindi",
+     "monsters": [
+      {
+       "wcid": 7340,
+       "name": "Virindi Observer",
+       "level": 100
+      },
+      {
+       "wcid": 10815,
+       "name": "Virindi Inquisitor",
+       "level": 100
+      },
+      {
+       "wcid": 22914,
+       "name": "Virindi Profane",
+       "level": 100
+      },
+      {
+       "wcid": 9264,
+       "name": "Virindi Executor",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 23569,
+      "name": "Virindi Inquisitor",
+      "body": "Virindi Adjudicator",
+      "level": 115
+     }
+    },
+    {
+     "name": "Revenants",
+     "monsters": [
+      {
+       "wcid": 619,
+       "name": "Revenant",
+       "level": 60
+      },
+      {
+       "wcid": 24320,
+       "name": "Great Revenant",
+       "level": 100
+      },
+      {
+       "wcid": 4217,
+       "name": "Dark Revenant",
+       "level": 80
+      },
+      {
+       "wcid": 7397,
+       "name": "Revenant Antiquary",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 25809,
+      "name": "Revenant Lord",
+      "body": "Elite Revenant",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Mayoi",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Mattekars",
+     "monsters": [
+      {
+       "wcid": 5890,
+       "name": "Hoary Mattekar",
+       "level": 80
+      },
+      {
+       "wcid": 12000,
+       "name": "Tundra Mattekar",
+       "level": 80
+      },
+      {
+       "wcid": 26469,
+       "name": "Ebon Mattekar",
+       "level": 80
+      },
+      {
+       "wcid": 11539,
+       "name": "Canescent Mattekar",
+       "level": 85
+      }
+     ],
+     "warlord": {
+      "wcid": 35135,
+      "name": "Mattekar Alpha",
+      "body": "War Mattekar",
+      "level": 115
+     }
+    },
+    {
+     "name": "Monougas",
+     "monsters": [
+      {
+       "wcid": 24291,
+       "name": "Merciless Monouga",
+       "level": 100
+      },
+      {
+       "wcid": 24294,
+       "name": "Unruly Monouga",
+       "level": 80
+      },
+      {
+       "wcid": 24292,
+       "name": "Pugnacious Monouga",
+       "level": 100
+      },
+      {
+       "wcid": 24287,
+       "name": "Bloodthirsty Monouga",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 36841,
+      "name": "Monouga Elder",
+      "body": "Dire Champion Monouga",
+      "level": 115
+     }
+    },
+    {
+     "name": "Tuskers",
+     "monsters": [
+      {
+       "wcid": 1629,
+       "name": "Tusker Guard",
+       "level": 80
+      },
+      {
+       "wcid": 1628,
+       "name": "Tusker Slave",
+       "level": 80
+      },
+      {
+       "wcid": 22519,
+       "name": "Tusker Liberator",
+       "level": 60
+      },
+      {
+       "wcid": 11541,
+       "name": "Plated Tusker",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 27310,
+      "name": "Tusker Matriarch",
+      "body": "Enraged Female Tusker",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Sawato",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Banderlings",
+     "monsters": [
+      {
+       "wcid": 30754,
+       "name": "Banderling Chanter",
+       "level": 100
+      },
+      {
+       "wcid": 22810,
+       "name": "Banderling Rogue",
+       "level": 60
+      },
+      {
+       "wcid": 7346,
+       "name": "Banderling Enforcer",
+       "level": 100
+      },
+      {
+       "wcid": 7085,
+       "name": "Banderling Berserker",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 23479,
+      "name": "Banderling Chieftain",
+      "body": "Banderling Scalper",
+      "level": 115
+     }
+    },
+    {
+     "name": "Tumeroks",
+     "monsters": [
+      {
+       "wcid": 23617,
+       "name": "Tumerok Champion",
+       "level": 100
+      },
+      {
+       "wcid": 228,
+       "name": "Tumerok High Priest",
+       "level": 100
+      },
+      {
+       "wcid": 227,
+       "name": "Tumerok Gladiator",
+       "level": 80
+      },
+      {
+       "wcid": 10806,
+       "name": "Ascendant Tumerok",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 23567,
+      "name": "Tumerok War Shaman",
+      "body": "Tumerok War Monger",
+      "level": 115
+     }
+    },
+    {
+     "name": "Burun",
+     "monsters": [
+      {
+       "wcid": 26015,
+       "name": "Burun Ruuk Lout",
+       "level": 100
+      },
+      {
+       "wcid": 26019,
+       "name": "Burun Ruuk Seer",
+       "level": 100
+      },
+      {
+       "wcid": 26013,
+       "name": "Burun Ruuk Adherent",
+       "level": 80
+      },
+      {
+       "wcid": 26016,
+       "name": "Burun Ruuk Ruffian",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 26014,
+      "name": "Burun Warlord",
+      "body": "Burun Ruuk Fiend",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Tou-Tou",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Niffis",
+     "monsters": [
+      {
+       "wcid": 7987,
+       "name": "Opor Niffis",
+       "level": 61
+      },
+      {
+       "wcid": 7988,
+       "name": "Sephal Niffis",
+       "level": 67
+      }
+     ],
+     "warlord": {
+      "wcid": 7988,
+      "name": "Niffis Matron",
+      "body": "Sephal Niffis",
+      "level": 67
+     }
+    },
+    {
+     "name": "Skeletons",
+     "monsters": [
+      {
+       "wcid": 7122,
+       "name": "Great Skeleton",
+       "level": 100
+      },
+      {
+       "wcid": 7334,
+       "name": "Skeleton Bone Knight",
+       "level": 60
+      },
+      {
+       "wcid": 7121,
+       "name": "Skeleton Bone Lord",
+       "level": 60
+      },
+      {
+       "wcid": 24313,
+       "name": "Armored Skeleton",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 25662,
+      "name": "Necromancer of the Void",
+      "body": "Lesser Void Knight",
+      "level": 100
+     }
+    },
+    {
+     "name": "Shadows",
+     "monsters": [
+      {
+       "wcid": 1757,
+       "name": "Shadow Lieutenant",
+       "level": 60
+      },
+      {
+       "wcid": 4253,
+       "name": "Panumbris Shadow",
+       "level": 80
+      },
+      {
+       "wcid": 4254,
+       "name": "Umbris Shadow",
+       "level": 80
+      },
+      {
+       "wcid": 23564,
+       "name": "Tenebrous Shadow",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 23090,
+      "name": "Shadow Captain",
+      "body": "Shadow Spectre",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Uziz",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Mu-miyahs",
+     "monsters": [
+      {
+       "wcid": 9255,
+       "name": "Dread Mu-miyah",
+       "level": 60
+      },
+      {
+       "wcid": 8431,
+       "name": "Nomad Mu-miyah",
+       "level": 100
+      },
+      {
+       "wcid": 7116,
+       "name": "High Mu-miyah",
+       "level": 80
+      },
+      {
+       "wcid": 7119,
+       "name": "Imperial Mu-miyah",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 7118,
+      "name": "Tomb Priest",
+      "body": "Royal Mu-miyah",
+      "level": 115
+     }
+    },
+    {
+     "name": "Sclavus",
+     "monsters": [
+      {
+       "wcid": 2586,
+       "name": "Sata Sclavus",
+       "level": 60
+      },
+      {
+       "wcid": 7111,
+       "name": "Faisi Sclavus",
+       "level": 80
+      },
+      {
+       "wcid": 7112,
+       "name": "Chomu Sclavus",
+       "level": 100
+      },
+      {
+       "wcid": 7110,
+       "name": "Ulu Sclavus",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 23484,
+      "name": "Sclavus Overseer",
+      "body": "Chomu Sclavus Lord",
+      "level": 115
+     }
+    },
+    {
+     "name": "Armoredillos",
+     "monsters": [
+      {
+       "wcid": 7081,
+       "name": "Plate Armoredillo",
+       "level": 100
+      },
+      {
+       "wcid": 7084,
+       "name": "Hoary Armoredillo",
+       "level": 80
+      },
+      {
+       "wcid": 38176,
+       "name": "Blighted Hoary Armoredillo",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 7081,
+      "name": "Armoredillo Brute",
+      "body": "Plate Armoredillo",
+      "level": 100
+     }
+    }
+   ]
+  },
+  {
+   "town": "Xarabydun",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Tumeroks",
+     "monsters": [
+      {
+       "wcid": 23617,
+       "name": "Tumerok Champion",
+       "level": 100
+      },
+      {
+       "wcid": 228,
+       "name": "Tumerok High Priest",
+       "level": 100
+      },
+      {
+       "wcid": 227,
+       "name": "Tumerok Gladiator",
+       "level": 80
+      },
+      {
+       "wcid": 10806,
+       "name": "Ascendant Tumerok",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 23567,
+      "name": "Tumerok War Shaman",
+      "body": "Tumerok War Monger",
+      "level": 115
+     }
+    },
+    {
+     "name": "Grievvers",
+     "monsters": [
+      {
+       "wcid": 28554,
+       "name": "Spiked Grievver",
+       "level": 60
+      },
+      {
+       "wcid": 7981,
+       "name": "Harrower Grievver",
+       "level": 100
+      },
+      {
+       "wcid": 7980,
+       "name": "Venomous Grievver",
+       "level": 80
+      },
+      {
+       "wcid": 28553,
+       "name": "Rufous Grievver",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 7983,
+      "name": "Grievver Queen",
+      "body": "Bane Grievver",
+      "level": 115
+     }
+    },
+    {
+     "name": "Sclavus",
+     "monsters": [
+      {
+       "wcid": 2586,
+       "name": "Sata Sclavus",
+       "level": 60
+      },
+      {
+       "wcid": 7111,
+       "name": "Faisi Sclavus",
+       "level": 80
+      },
+      {
+       "wcid": 7112,
+       "name": "Chomu Sclavus",
+       "level": 100
+      },
+      {
+       "wcid": 7110,
+       "name": "Ulu Sclavus",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 23484,
+      "name": "Sclavus Overseer",
+      "body": "Chomu Sclavus Lord",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Zaikhal",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Virindi",
+     "monsters": [
+      {
+       "wcid": 7340,
+       "name": "Virindi Observer",
+       "level": 100
+      },
+      {
+       "wcid": 10815,
+       "name": "Virindi Inquisitor",
+       "level": 100
+      },
+      {
+       "wcid": 22914,
+       "name": "Virindi Profane",
+       "level": 100
+      },
+      {
+       "wcid": 9264,
+       "name": "Virindi Executor",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 23569,
+      "name": "Virindi Inquisitor",
+      "body": "Virindi Adjudicator",
+      "level": 115
+     }
+    },
+    {
+     "name": "Liches + Skeletons",
+     "monsters": [
+      {
+       "wcid": 1630,
+       "name": "Lich Lord",
+       "level": 60
+      },
+      {
+       "wcid": 7122,
+       "name": "Great Skeleton",
+       "level": 100
+      },
+      {
+       "wcid": 7334,
+       "name": "Skeleton Bone Knight",
+       "level": 60
+      },
+      {
+       "wcid": 7121,
+       "name": "Skeleton Bone Lord",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 1630,
+      "name": "Lich Magister",
+      "body": "Lich Lord",
+      "level": 60
+     }
+    },
+    {
+     "name": "Golems",
+     "monsters": [
+      {
+       "wcid": 201,
+       "name": "Obsidian Golem",
+       "level": 60
+      },
+      {
+       "wcid": 195,
+       "name": "Granite Golem",
+       "level": 60
+      },
+      {
+       "wcid": 199,
+       "name": "Magma Golem",
+       "level": 100
+      },
+      {
+       "wcid": 4216,
+       "name": "Diamond Golem",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 7099,
+      "name": "Golem Shaper",
+      "body": "Vapor Golem",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Al-Jalima",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Lugians",
+     "monsters": [
+      {
+       "wcid": 30901,
+       "name": "Banished Lugian",
+       "level": 80
+      },
+      {
+       "wcid": 29348,
+       "name": "Bokrok Lugian",
+       "level": 100
+      },
+      {
+       "wcid": 7100,
+       "name": "Extas Lugian",
+       "level": 80
+      },
+      {
+       "wcid": 11996,
+       "name": "Lugian Warlord",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 35134,
+      "name": "Lugian Chieftain",
+      "body": "Kroktok Lugian",
+      "level": 115
+     }
+    },
+    {
+     "name": "Simulacra",
+     "monsters": [
+      {
+       "wcid": 12134,
+       "name": "Subtle Simulacrum",
+       "level": 60
+      }
+     ],
+     "warlord": {
+      "wcid": 12134,
+      "name": "Simulacrum Prime",
+      "body": "Subtle Simulacrum",
+      "level": 60
+     }
+    },
+    {
+     "name": "Gromnies",
+     "monsters": [
+      {
+       "wcid": 25598,
+       "name": "Ruby Gromnie",
+       "level": 100
+      },
+      {
+       "wcid": 25596,
+       "name": "Amethyst Gromnie",
+       "level": 100
+      },
+      {
+       "wcid": 25597,
+       "name": "Emerald Gromnie",
+       "level": 100
+      },
+      {
+       "wcid": 25599,
+       "name": "Sapphire Gromnie",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 228,
+      "name": "Gromnie Witch Doctor",
+      "body": "Tumerok High Priest",
+      "level": 100
+     }
+    }
+   ]
+  },
+  {
+   "town": "Westwatch",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Viamontians",
+     "monsters": [
+      {
+       "wcid": 32768,
+       "name": "Viamontian Footman",
+       "level": 60
+      },
+      {
+       "wcid": 28657,
+       "name": "Viamontian Man-at-Arms",
+       "level": 100
+      },
+      {
+       "wcid": 28651,
+       "name": "Viamontian Mercenary",
+       "level": 80
+      },
+      {
+       "wcid": 29304,
+       "name": "Viamontian Mage",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 28653,
+      "name": "Viamontian Marshal",
+      "body": "Viamontian Knight",
+      "level": 115
+     }
+    },
+    {
+     "name": "Skeletons",
+     "monsters": [
+      {
+       "wcid": 7122,
+       "name": "Great Skeleton",
+       "level": 100
+      },
+      {
+       "wcid": 7334,
+       "name": "Skeleton Bone Knight",
+       "level": 60
+      },
+      {
+       "wcid": 7121,
+       "name": "Skeleton Bone Lord",
+       "level": 60
+      },
+      {
+       "wcid": 24313,
+       "name": "Armored Skeleton",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 1630,
+      "name": "Bone Caller",
+      "body": "Lich Lord",
+      "level": 60
+     }
+    },
+    {
+     "name": "Drudges",
+     "monsters": [
+      {
+       "wcid": 1610,
+       "name": "Drudge Ravener",
+       "level": 80
+      },
+      {
+       "wcid": 7090,
+       "name": "Augmented Drudge",
+       "level": 80
+      },
+      {
+       "wcid": 24279,
+       "name": "Gloom Drudge",
+       "level": 100
+      },
+      {
+       "wcid": 7089,
+       "name": "Altered Drudge",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 10776,
+      "name": "Drudge Warchief",
+      "body": "Unconquered Drudge",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Freehold",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Reedsharks",
+     "monsters": [
+      {
+       "wcid": 24312,
+       "name": "Reedshark Stalker",
+       "level": 80
+      },
+      {
+       "wcid": 24311,
+       "name": "Reedshark Skinner",
+       "level": 80
+      },
+      {
+       "wcid": 22746,
+       "name": "Reedshark Ravager",
+       "level": 100
+      },
+      {
+       "wcid": 24134,
+       "name": "Reedshark Slasher",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 22746,
+      "name": "Reedshark Broodmother",
+      "body": "Reedshark Ravager",
+      "level": 100
+     }
+    },
+    {
+     "name": "Moarsmen",
+     "monsters": [
+      {
+       "wcid": 4248,
+       "name": "Putrid Moarsman",
+       "level": 100
+      },
+      {
+       "wcid": 37417,
+       "name": "Blighted Disgusting Moarsman",
+       "level": 80
+      },
+      {
+       "wcid": 27853,
+       "name": "Disgusting Moarsman",
+       "level": 80
+      },
+      {
+       "wcid": 37420,
+       "name": "Blighted Putrid Moarsman",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 27856,
+      "name": "Moarsman Tidelord",
+      "body": "Miry Moarsman",
+      "level": 115
+     }
+    },
+    {
+     "name": "Mosswarts",
+     "monsters": [
+      {
+       "wcid": 7102,
+       "name": "Mosswart Mire-Witch",
+       "level": 80
+      },
+      {
+       "wcid": 27864,
+       "name": "Mosswart Muck Stalker",
+       "level": 80
+      },
+      {
+       "wcid": 7103,
+       "name": "Mosswart Clinger",
+       "level": 67
+      },
+      {
+       "wcid": 35389,
+       "name": "Mosswart Townsfolk",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 28000,
+      "name": "Mosswart Bog Shaman",
+      "body": "Mosswart Scavenger",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Qalabar",
+   "tier": 3,
+   "hordes": [
+    {
+     "name": "Sclavus",
+     "monsters": [
+      {
+       "wcid": 2586,
+       "name": "Sata Sclavus",
+       "level": 60
+      },
+      {
+       "wcid": 7111,
+       "name": "Faisi Sclavus",
+       "level": 80
+      },
+      {
+       "wcid": 7112,
+       "name": "Chomu Sclavus",
+       "level": 100
+      },
+      {
+       "wcid": 7110,
+       "name": "Ulu Sclavus",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 23484,
+      "name": "Sclavus Overseer",
+      "body": "Chomu Sclavus Lord",
+      "level": 115
+     }
+    },
+    {
+     "name": "Skeletons",
+     "monsters": [
+      {
+       "wcid": 7122,
+       "name": "Great Skeleton",
+       "level": 100
+      },
+      {
+       "wcid": 7334,
+       "name": "Skeleton Bone Knight",
+       "level": 60
+      },
+      {
+       "wcid": 7121,
+       "name": "Skeleton Bone Lord",
+       "level": 60
+      },
+      {
+       "wcid": 24313,
+       "name": "Armored Skeleton",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 25662,
+      "name": "Necromancer of the Void",
+      "body": "Lesser Void Knight",
+      "level": 100
+     }
+    },
+    {
+     "name": "Fiun",
+     "monsters": [
+      {
+       "wcid": 28644,
+       "name": "Frenzied Fiun",
+       "level": 100
+      },
+      {
+       "wcid": 28643,
+       "name": "Deranged Fiun",
+       "level": 100
+      },
+      {
+       "wcid": 28647,
+       "name": "Raving Fiun",
+       "level": 80
+      },
+      {
+       "wcid": 28650,
+       "name": "Demented Fiun",
+       "level": 80
+      }
+     ],
+     "warlord": {
+      "wcid": 29345,
+      "name": "Fiun Elder",
+      "body": "Maniacal Fiun",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Ahurenga",
+   "tier": 4,
+   "hordes": [
+    {
+     "name": "Olthoi",
+     "monsters": [
+      {
+       "wcid": 23990,
+       "name": "Olthoi Swarm Eviscerator",
+       "level": 115
+      },
+      {
+       "wcid": 23482,
+       "name": "Olthoi Warrior",
+       "level": 115
+      },
+      {
+       "wcid": 23989,
+       "name": "Olthoi Swarm Soldier",
+       "level": 100
+      },
+      {
+       "wcid": 23481,
+       "name": "Olthoi Mutilator",
+       "level": 115
+      }
+     ],
+     "warlord": {
+      "wcid": 35882,
+      "name": "Olthoi Hive Warlord",
+      "body": "Paradox-touched Olthoi Eviscerator",
+      "level": 160
+     }
+    },
+    {
+     "name": "K'nath",
+     "monsters": [
+      {
+       "wcid": 29311,
+       "name": "K'nath Ra'dnas",
+       "level": 100
+      },
+      {
+       "wcid": 29308,
+       "name": "K'nath Nod'narb",
+       "level": 100
+      },
+      {
+       "wcid": 29310,
+       "name": "K'nath D'dot",
+       "level": 100
+      },
+      {
+       "wcid": 29313,
+       "name": "K'nath Son'ja",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 23559,
+      "name": "K'nath Overmind",
+      "body": "K'nath N'aes",
+      "level": 160
+     }
+    },
+    {
+     "name": "Grievvers",
+     "monsters": [
+      {
+       "wcid": 7983,
+       "name": "Bane Grievver",
+       "level": 115
+      },
+      {
+       "wcid": 7981,
+       "name": "Harrower Grievver",
+       "level": 100
+      },
+      {
+       "wcid": 7982,
+       "name": "Destroyer Grievver",
+       "level": 115
+      },
+      {
+       "wcid": 22900,
+       "name": "Bile Grievver",
+       "level": 160
+      }
+     ],
+     "warlord": {
+      "wcid": 22900,
+      "name": "Grievver Queen",
+      "body": "Bile Grievver",
+      "level": 160
+     }
+    }
+   ]
+  },
+  {
+   "town": "Bandit Castle",
+   "tier": 4,
+   "hordes": [
+    {
+     "name": "Skeletons",
+     "monsters": [
+      {
+       "wcid": 7122,
+       "name": "Great Skeleton",
+       "level": 100
+      },
+      {
+       "wcid": 24313,
+       "name": "Armored Skeleton",
+       "level": 100
+      },
+      {
+       "wcid": 31013,
+       "name": "Wicked Skeleton",
+       "level": 160
+      },
+      {
+       "wcid": 31014,
+       "name": "Naughty Skeleton",
+       "level": 160
+      }
+     ],
+     "warlord": {
+      "wcid": 25663,
+      "name": "Necromancer of the Void",
+      "body": "Void Knight",
+      "level": 160
+     }
+    },
+    {
+     "name": "Revenants",
+     "monsters": [
+      {
+       "wcid": 24320,
+       "name": "Great Revenant",
+       "level": 100
+      },
+      {
+       "wcid": 25809,
+       "name": "Elite Revenant",
+       "level": 115
+      },
+      {
+       "wcid": 37608,
+       "name": "Blight Revenant",
+       "level": 135
+      },
+      {
+       "wcid": 8540,
+       "name": "Dark Revenant",
+       "level": 153
+      }
+     ],
+     "warlord": {
+      "wcid": 8540,
+      "name": "Revenant Lord",
+      "body": "Dark Revenant",
+      "level": 153
+     }
+    },
+    {
+     "name": "Drudges",
+     "monsters": [
+      {
+       "wcid": 10776,
+       "name": "Unconquered Drudge",
+       "level": 115
+      },
+      {
+       "wcid": 23480,
+       "name": "Drudge Bloodletter",
+       "level": 135
+      },
+      {
+       "wcid": 7091,
+       "name": "Ascendant Drudge",
+       "level": 115
+      },
+      {
+       "wcid": 24282,
+       "name": "Peerless Drudge",
+       "level": 135
+      }
+     ],
+     "warlord": {
+      "wcid": 30891,
+      "name": "Drudge Warchief",
+      "body": "Fallen Drudge",
+      "level": 161
+     }
+    }
+   ]
+  },
+  {
+   "town": "Danby's Outpost",
+   "tier": 4,
+   "hordes": [
+    {
+     "name": "Virindi",
+     "monsters": [
+      {
+       "wcid": 23489,
+       "name": "Virindi Consul",
+       "level": 135
+      },
+      {
+       "wcid": 30447,
+       "name": "Virindi Desecrator",
+       "level": 135
+      },
+      {
+       "wcid": 7340,
+       "name": "Virindi Observer",
+       "level": 100
+      },
+      {
+       "wcid": 23569,
+       "name": "Virindi Adjudicator",
+       "level": 115
+      }
+     ],
+     "warlord": {
+      "wcid": 43222,
+      "name": "Virindi Inquisitor",
+      "body": "Apostate Virindi Executor",
+      "level": 160
+     }
+    },
+    {
+     "name": "Simulacra",
+     "monsters": [
+      {
+       "wcid": 46767,
+       "name": "Duplicitous Simulacrum",
+       "level": 135
+      }
+     ],
+     "warlord": {
+      "wcid": 46767,
+      "name": "Simulacrum Prime",
+      "body": "Duplicitous Simulacrum",
+      "level": 135
+     }
+    },
+    {
+     "name": "Dolls",
+     "monsters": [
+      {
+       "wcid": 25854,
+       "name": "Befouled Doll",
+       "level": 135
+      },
+      {
+       "wcid": 25857,
+       "name": "Desecrated Doll",
+       "level": 135
+      },
+      {
+       "wcid": 25856,
+       "name": "Defiled Doll",
+       "level": 160
+      },
+      {
+       "wcid": 36033,
+       "name": "Nightmarish Doll",
+       "level": 160
+      }
+     ],
+     "warlord": {
+      "wcid": 25856,
+      "name": "Doll Maker",
+      "body": "Defiled Doll",
+      "level": 160
+     }
+    }
+   ]
+  },
+  {
+   "town": "Dryreach",
+   "tier": 4,
+   "hordes": [
+    {
+     "name": "Diamond Golems",
+     "monsters": [
+      {
+       "wcid": 4216,
+       "name": "Diamond Golem",
+       "level": 100
+      },
+      {
+       "wcid": 15267,
+       "name": "Acidic Diamond Golem",
+       "level": 100
+      },
+      {
+       "wcid": 27798,
+       "name": "Ancient Diamond Golem",
+       "level": 115
+      },
+      {
+       "wcid": 22002,
+       "name": "Diamond Golem Suzerain",
+       "level": 145
+      }
+     ],
+     "warlord": {
+      "wcid": 22002,
+      "name": "Diamond Golem Lord",
+      "body": "Diamond Golem Suzerain",
+      "level": 145
+     }
+    },
+    {
+     "name": "Olthoi",
+     "monsters": [
+      {
+       "wcid": 23990,
+       "name": "Olthoi Swarm Eviscerator",
+       "level": 115
+      },
+      {
+       "wcid": 23482,
+       "name": "Olthoi Warrior",
+       "level": 115
+      },
+      {
+       "wcid": 23989,
+       "name": "Olthoi Swarm Soldier",
+       "level": 100
+      },
+      {
+       "wcid": 23481,
+       "name": "Olthoi Mutilator",
+       "level": 115
+      }
+     ],
+     "warlord": {
+      "wcid": 35882,
+      "name": "Olthoi Hive Warlord",
+      "body": "Paradox-touched Olthoi Eviscerator",
+      "level": 160
+     }
+    },
+    {
+     "name": "Mu-miyahs",
+     "monsters": [
+      {
+       "wcid": 8431,
+       "name": "Nomad Mu-miyah",
+       "level": 100
+      },
+      {
+       "wcid": 7119,
+       "name": "Imperial Mu-miyah",
+       "level": 100
+      },
+      {
+       "wcid": 7118,
+       "name": "Royal Mu-miyah",
+       "level": 115
+      },
+      {
+       "wcid": 27424,
+       "name": "Desiccated Mu-miyah",
+       "level": 115
+      }
+     ],
+     "warlord": {
+      "wcid": 7118,
+      "name": "Tomb Priest",
+      "body": "Royal Mu-miyah",
+      "level": 115
+     }
+    }
+   ]
+  },
+  {
+   "town": "Kara",
+   "tier": 4,
+   "hordes": [
+    {
+     "name": "Sclavus",
+     "monsters": [
+      {
+       "wcid": 23484,
+       "name": "Chomu Sclavus Lord",
+       "level": 115
+      },
+      {
+       "wcid": 34045,
+       "name": "Siessa Sclavus",
+       "level": 135
+      },
+      {
+       "wcid": 7112,
+       "name": "Chomu Sclavus",
+       "level": 100
+      },
+      {
+       "wcid": 23487,
+       "name": "Sata Sclavus Lord",
+       "level": 115
+      }
+     ],
+     "warlord": {
+      "wcid": 34043,
+      "name": "Sclavus Overseer",
+      "body": "Afesse Sclavus",
+      "level": 160
+     }
+    },
+    {
+     "name": "Shadows",
+     "monsters": [
+      {
+       "wcid": 23091,
+       "name": "Shadow Wraith",
+       "level": 135
+      },
+      {
+       "wcid": 31280,
+       "name": "Twisted Shadow",
+       "level": 160
+      },
+      {
+       "wcid": 23090,
+       "name": "Shadow Spectre",
+       "level": 115
+      },
+      {
+       "wcid": 23564,
+       "name": "Tenebrous Shadow",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 30887,
+      "name": "Shadow Captain",
+      "body": "Fallen Shadow",
+      "level": 161
+     }
+    },
+    {
+     "name": "Banderlings",
+     "monsters": [
+      {
+       "wcid": 30683,
+       "name": "Withered Banderling Hierophant",
+       "level": 160
+      },
+      {
+       "wcid": 30754,
+       "name": "Banderling Chanter",
+       "level": 100
+      },
+      {
+       "wcid": 7346,
+       "name": "Banderling Enforcer",
+       "level": 100
+      },
+      {
+       "wcid": 35830,
+       "name": "Withered Banderling Paragon",
+       "level": 160
+      }
+     ],
+     "warlord": {
+      "wcid": 30683,
+      "name": "Banderling Chieftain",
+      "body": "Withered Banderling Hierophant",
+      "level": 160
+     }
+    }
+   ]
+  },
+  {
+   "town": "Linvak Tukal",
+   "tier": 4,
+   "hordes": [
+    {
+     "name": "Lugians",
+     "monsters": [
+      {
+       "wcid": 29348,
+       "name": "Bokrok Lugian",
+       "level": 100
+      },
+      {
+       "wcid": 36835,
+       "name": "Dire Champion Lugian",
+       "level": 135
+      },
+      {
+       "wcid": 35134,
+       "name": "Kroktok Lugian",
+       "level": 115
+      },
+      {
+       "wcid": 12249,
+       "name": "Singular Lugian Warlord",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 30890,
+      "name": "Lugian Chieftain",
+      "body": "Fallen Lugian",
+      "level": 161
+     }
+    },
+    {
+     "name": "Banderlings",
+     "monsters": [
+      {
+       "wcid": 30683,
+       "name": "Withered Banderling Hierophant",
+       "level": 160
+      },
+      {
+       "wcid": 30754,
+       "name": "Banderling Chanter",
+       "level": 100
+      },
+      {
+       "wcid": 7346,
+       "name": "Banderling Enforcer",
+       "level": 100
+      },
+      {
+       "wcid": 35830,
+       "name": "Withered Banderling Paragon",
+       "level": 160
+      }
+     ],
+     "warlord": {
+      "wcid": 30683,
+      "name": "Banderling Chieftain",
+      "body": "Withered Banderling Hierophant",
+      "level": 160
+     }
+    },
+    {
+     "name": "Burun",
+     "monsters": [
+      {
+       "wcid": 26015,
+       "name": "Burun Ruuk Lout",
+       "level": 100
+      },
+      {
+       "wcid": 26019,
+       "name": "Burun Ruuk Seer",
+       "level": 100
+      },
+      {
+       "wcid": 26021,
+       "name": "Burun Ruuk Soothsayer",
+       "level": 135
+      },
+      {
+       "wcid": 26014,
+       "name": "Burun Ruuk Fiend",
+       "level": 115
+      }
+     ],
+     "warlord": {
+      "wcid": 28386,
+      "name": "Burun Warlord",
+      "body": "Burun Ruuk Shaman",
+      "level": 140
+     }
+    }
+   ]
+  },
+  {
+   "town": "Neydisa",
+   "tier": 4,
+   "hordes": [
+    {
+     "name": "Penguins",
+     "monsters": [
+      {
+       "wcid": 28837,
+       "name": "Cave Penguin",
+       "level": 115
+      },
+      {
+       "wcid": 28838,
+       "name": "Great Cave Penguin",
+       "level": 135
+      },
+      {
+       "wcid": 28660,
+       "name": "Uber Penguin",
+       "level": 160
+      }
+     ],
+     "warlord": {
+      "wcid": 28660,
+      "name": "Emperor Penguin",
+      "body": "Uber Penguin",
+      "level": 160
+     }
+    },
+    {
+     "name": "Wisps",
+     "monsters": [
+      {
+       "wcid": 40437,
+       "name": "Intense Incalescent Crystalline Wisp",
+       "level": 115
+      },
+      {
+       "wcid": 40428,
+       "name": "Intense Shivering Crystalline Wisp",
+       "level": 115
+      },
+      {
+       "wcid": 11536,
+       "name": "Entropy Wisp",
+       "level": 135
+      },
+      {
+       "wcid": 40129,
+       "name": "Voltaic Crystalline Wisp",
+       "level": 115
+      }
+     ],
+     "warlord": {
+      "wcid": 11536,
+      "name": "Wisp Mother",
+      "body": "Entropy Wisp",
+      "level": 135
+     }
+    },
+    {
+     "name": "Virindi",
+     "monsters": [
+      {
+       "wcid": 23489,
+       "name": "Virindi Consul",
+       "level": 135
+      },
+      {
+       "wcid": 30447,
+       "name": "Virindi Desecrator",
+       "level": 135
+      },
+      {
+       "wcid": 7340,
+       "name": "Virindi Observer",
+       "level": 100
+      },
+      {
+       "wcid": 23569,
+       "name": "Virindi Adjudicator",
+       "level": 115
+      }
+     ],
+     "warlord": {
+      "wcid": 43222,
+      "name": "Virindi Inquisitor",
+      "body": "Apostate Virindi Executor",
+      "level": 160
+     }
+    }
+   ]
+  },
+  {
+   "town": "Plateau",
+   "tier": 4,
+   "hordes": [
+    {
+     "name": "Gromnies",
+     "monsters": [
+      {
+       "wcid": 25598,
+       "name": "Ruby Gromnie",
+       "level": 100
+      },
+      {
+       "wcid": 25596,
+       "name": "Amethyst Gromnie",
+       "level": 100
+      },
+      {
+       "wcid": 25597,
+       "name": "Emerald Gromnie",
+       "level": 100
+      },
+      {
+       "wcid": 25599,
+       "name": "Sapphire Gromnie",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 27506,
+      "name": "Gromnie Witch Doctor",
+      "body": "Revered Tumerok Shaman",
+      "level": 161
+     }
+    },
+    {
+     "name": "Mu-miyahs",
+     "monsters": [
+      {
+       "wcid": 8431,
+       "name": "Nomad Mu-miyah",
+       "level": 100
+      },
+      {
+       "wcid": 7119,
+       "name": "Imperial Mu-miyah",
+       "level": 100
+      },
+      {
+       "wcid": 7118,
+       "name": "Royal Mu-miyah",
+       "level": 115
+      },
+      {
+       "wcid": 27424,
+       "name": "Desiccated Mu-miyah",
+       "level": 115
+      }
+     ],
+     "warlord": {
+      "wcid": 7118,
+      "name": "Tomb Priest",
+      "body": "Royal Mu-miyah",
+      "level": 115
+     }
+    },
+    {
+     "name": "Tuskers",
+     "monsters": [
+      {
+       "wcid": 11541,
+       "name": "Plated Tusker",
+       "level": 100
+      },
+      {
+       "wcid": 11540,
+       "name": "Armored Tusker",
+       "level": 100
+      },
+      {
+       "wcid": 22514,
+       "name": "Tusker Sycophant",
+       "level": 100
+      },
+      {
+       "wcid": 27310,
+       "name": "Enraged Female Tusker",
+       "level": 115
+      }
+     ],
+     "warlord": {
+      "wcid": 73196,
+      "name": "Tusker Matriarch",
+      "body": "Restrained Tusker",
+      "level": 135
+     }
+    }
+   ]
+  },
+  {
+   "town": "Refuge",
+   "tier": 4,
+   "hordes": [
+    {
+     "name": "Tuskers",
+     "monsters": [
+      {
+       "wcid": 11541,
+       "name": "Plated Tusker",
+       "level": 100
+      },
+      {
+       "wcid": 11540,
+       "name": "Armored Tusker",
+       "level": 100
+      },
+      {
+       "wcid": 22514,
+       "name": "Tusker Sycophant",
+       "level": 100
+      },
+      {
+       "wcid": 27310,
+       "name": "Enraged Female Tusker",
+       "level": 115
+      }
+     ],
+     "warlord": {
+      "wcid": 73196,
+      "name": "Tusker Matriarch",
+      "body": "Restrained Tusker",
+      "level": 135
+     }
+    },
+    {
+     "name": "Moarsmen",
+     "monsters": [
+      {
+       "wcid": 4248,
+       "name": "Putrid Moarsman",
+       "level": 100
+      },
+      {
+       "wcid": 27856,
+       "name": "Miry Moarsman",
+       "level": 115
+      },
+      {
+       "wcid": 38150,
+       "name": "Blighted Verdant Moarsman",
+       "level": 160
+      },
+      {
+       "wcid": 37420,
+       "name": "Blighted Putrid Moarsman",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 38150,
+      "name": "Moarsman Tidelord",
+      "body": "Blighted Verdant Moarsman",
+      "level": 160
+     }
+    },
+    {
+     "name": "Drudges",
+     "monsters": [
+      {
+       "wcid": 10776,
+       "name": "Unconquered Drudge",
+       "level": 115
+      },
+      {
+       "wcid": 23480,
+       "name": "Drudge Bloodletter",
+       "level": 135
+      },
+      {
+       "wcid": 7091,
+       "name": "Ascendant Drudge",
+       "level": 115
+      },
+      {
+       "wcid": 24282,
+       "name": "Peerless Drudge",
+       "level": 135
+      }
+     ],
+     "warlord": {
+      "wcid": 30891,
+      "name": "Drudge Warchief",
+      "body": "Fallen Drudge",
+      "level": 161
+     }
+    }
+   ]
+  },
+  {
+   "town": "Silyun",
+   "tier": 4,
+   "hordes": [
+    {
+     "name": "Shadows",
+     "monsters": [
+      {
+       "wcid": 23091,
+       "name": "Shadow Wraith",
+       "level": 135
+      },
+      {
+       "wcid": 31280,
+       "name": "Twisted Shadow",
+       "level": 160
+      },
+      {
+       "wcid": 23090,
+       "name": "Shadow Spectre",
+       "level": 115
+      },
+      {
+       "wcid": 23564,
+       "name": "Tenebrous Shadow",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 30887,
+      "name": "Shadow Captain",
+      "body": "Fallen Shadow",
+      "level": 161
+     }
+    },
+    {
+     "name": "Void",
+     "monsters": [
+      {
+       "wcid": 25663,
+       "name": "Void Knight",
+       "level": 160
+      },
+      {
+       "wcid": 25662,
+       "name": "Lesser Void Knight",
+       "level": 100
+      },
+      {
+       "wcid": 31281,
+       "name": "Void Lord",
+       "level": 135
+      },
+      {
+       "wcid": 31282,
+       "name": "Greater Void Lord",
+       "level": 160
+      }
+     ],
+     "warlord": {
+      "wcid": 31281,
+      "name": "Void Lord",
+      "body": "Void Lord",
+      "level": 135
+     }
+    },
+    {
+     "name": "Virindi",
+     "monsters": [
+      {
+       "wcid": 23489,
+       "name": "Virindi Consul",
+       "level": 135
+      },
+      {
+       "wcid": 30447,
+       "name": "Virindi Desecrator",
+       "level": 135
+      },
+      {
+       "wcid": 7340,
+       "name": "Virindi Observer",
+       "level": 100
+      },
+      {
+       "wcid": 23569,
+       "name": "Virindi Adjudicator",
+       "level": 115
+      }
+     ],
+     "warlord": {
+      "wcid": 43222,
+      "name": "Virindi Inquisitor",
+      "body": "Apostate Virindi Executor",
+      "level": 160
+     }
+    }
+   ]
+  },
+  {
+   "town": "Timaru",
+   "tier": 4,
+   "hordes": [
+    {
+     "name": "Mosswarts",
+     "monsters": [
+      {
+       "wcid": 28000,
+       "name": "Mosswart Scavenger",
+       "level": 115
+      },
+      {
+       "wcid": 28001,
+       "name": "Mosswart Scrounger",
+       "level": 115
+      },
+      {
+       "wcid": 35141,
+       "name": "Mosswart Swamp Lord",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 31921,
+      "name": "Mosswart Bog Shaman",
+      "body": "Mosswart Agitator",
+      "level": 175
+     }
+    },
+    {
+     "name": "Moarsmen",
+     "monsters": [
+      {
+       "wcid": 4248,
+       "name": "Putrid Moarsman",
+       "level": 100
+      },
+      {
+       "wcid": 27856,
+       "name": "Miry Moarsman",
+       "level": 115
+      },
+      {
+       "wcid": 38150,
+       "name": "Blighted Verdant Moarsman",
+       "level": 160
+      },
+      {
+       "wcid": 37420,
+       "name": "Blighted Putrid Moarsman",
+       "level": 100
+      }
+     ],
+     "warlord": {
+      "wcid": 38150,
+      "name": "Moarsman Tidelord",
+      "body": "Blighted Verdant Moarsman",
+      "level": 160
+     }
+    },
+    {
+     "name": "Phyntos Wasps",
+     "monsters": [
+      {
+       "wcid": 28253,
+       "name": "Giant Phyntos Wasp",
+       "level": 100
+      },
+      {
+       "wcid": 30757,
+       "name": "Diseased Phyntos Wasp",
+       "level": 135
+      },
+      {
+       "wcid": 31016,
+       "name": "Agitated Phyntos Wasp",
+       "level": 160
+      }
+     ],
+     "warlord": {
+      "wcid": 31016,
+      "name": "Wasp Queen",
+      "body": "Agitated Phyntos Wasp",
+      "level": 160
+     }
+    }
+   ]
+  },
+  {
+   "town": "Ayan Baqur",
+   "tier": 5,
+   "hordes": [
+    {
+     "name": "Skeletons",
+     "monsters": [
+      {
+       "wcid": 31013,
+       "name": "Wicked Skeleton",
+       "level": 160
+      },
+      {
+       "wcid": 31014,
+       "name": "Naughty Skeleton",
+       "level": 160
+      },
+      {
+       "wcid": 72956,
+       "name": "Skeleton Noble",
+       "level": 185
+      },
+      {
+       "wcid": 40926,
+       "name": "Pyre Skeleton",
+       "level": 220
+      }
+     ],
+     "warlord": {
+      "wcid": 43899,
+      "name": "Necromancer of the Void",
+      "body": "Void Lord",
+      "level": 240
+     }
+    },
+    {
+     "name": "Mu-miyahs",
+     "monsters": [
+      {
+       "wcid": 44040,
+       "name": "Mu-miyah Lord",
+       "level": 300
+      },
+      {
+       "wcid": 46411,
+       "name": "Rotting Mu-miyah",
+       "level": 220
+      },
+      {
+       "wcid": 44046,
+       "name": "Mu-miyah Vizier",
+       "level": 240
+      },
+      {
+       "wcid": 44036,
+       "name": "Mu-miyah Champion",
+       "level": 220
+      }
+     ],
+     "warlord": {
+      "wcid": 52585,
+      "name": "A'nekshen Storm Reaver",
+      "body": "A'nekshen Storm Reaver",
+      "level": 300
+     }
+    },
+    {
+     "name": "Shadows",
+     "monsters": [
+      {
+       "wcid": 31280,
+       "name": "Twisted Shadow",
+       "level": 160
+      },
+      {
+       "wcid": 33632,
+       "name": "Degenerate Shadow",
+       "level": 185
+      },
+      {
+       "wcid": 43855,
+       "name": "Panumbris Shadow",
+       "level": 240
+      },
+      {
+       "wcid": 35989,
+       "name": "Shadow Knight Hand",
+       "level": 185
+      }
+     ],
+     "warlord": {
+      "wcid": 43855,
+      "name": "Shadow Lord",
+      "body": "Panumbris Shadow",
+      "level": 240
+     }
+    }
+   ]
+  },
+  {
+   "town": "Beach Fort",
+   "tier": 5,
+   "hordes": [
+    {
+     "name": "Simulacra",
+     "monsters": [
+      {
+       "wcid": 51399,
+       "name": "Simulacrum Doppelganger",
+       "level": 220
+      },
+      {
+       "wcid": 41231,
+       "name": "Reaver Simulacrum",
+       "level": 185
+      },
+      {
+       "wcid": 36598,
+       "name": "Paradox Simulacrum",
+       "level": 185
+      },
+      {
+       "wcid": 51288,
+       "name": "Simulacrum Mimic",
+       "level": 220
+      }
+     ],
+     "warlord": {
+      "wcid": 51285,
+      "name": "Simulacrum Prime",
+      "body": "Simulacrum Shifter",
+      "level": 265
+     }
+    },
+    {
+     "name": "Moarsmen",
+     "monsters": [
+      {
+       "wcid": 38150,
+       "name": "Blighted Verdant Moarsman",
+       "level": 160
+      },
+      {
+       "wcid": 38432,
+       "name": "Blighted Ardent Moarsman",
+       "level": 220
+      },
+      {
+       "wcid": 38590,
+       "name": "Ardent Moarsman",
+       "level": 220
+      },
+      {
+       "wcid": 41850,
+       "name": "Moarsman Attacker",
+       "level": 200
+      }
+     ],
+     "warlord": {
+      "wcid": 88070,
+      "name": "Moarsman Tidelord",
+      "body": "Moarsman Blight-caller",
+      "level": 225
+     }
+    },
+    {
+     "name": "Reedsharks",
+     "monsters": [
+      {
+       "wcid": 44047,
+       "name": "Reedshark Hunter",
+       "level": 200
+      },
+      {
+       "wcid": 44049,
+       "name": "Reedshark Seeker",
+       "level": 220
+      }
+     ],
+     "warlord": {
+      "wcid": 44049,
+      "name": "Reedshark Broodmother",
+      "body": "Reedshark Seeker",
+      "level": 220
+     }
+    }
+   ]
+  },
+  {
+   "town": "Candeth Keep",
+   "tier": 5,
+   "hordes": [
+    {
+     "name": "Viamontians",
+     "monsters": [
+      {
+       "wcid": 28656,
+       "name": "Viamontian Lord",
+       "level": 160
+      },
+      {
+       "wcid": 28655,
+       "name": "Viamontian Hand",
+       "level": 200
+      }
+     ],
+     "warlord": {
+      "wcid": 28655,
+      "name": "Viamontian Marshal",
+      "body": "Viamontian Hand",
+      "level": 200
+     }
+    },
+    {
+     "name": "Skeletons",
+     "monsters": [
+      {
+       "wcid": 31013,
+       "name": "Wicked Skeleton",
+       "level": 160
+      },
+      {
+       "wcid": 31014,
+       "name": "Naughty Skeleton",
+       "level": 160
+      },
+      {
+       "wcid": 72956,
+       "name": "Skeleton Noble",
+       "level": 185
+      },
+      {
+       "wcid": 40926,
+       "name": "Pyre Skeleton",
+       "level": 220
+      }
+     ],
+     "warlord": {
+      "wcid": 43899,
+      "name": "Necromancer of the Void",
+      "body": "Void Lord",
+      "level": 240
+     }
+    },
+    {
+     "name": "Drudges",
+     "monsters": [
+      {
+       "wcid": 22899,
+       "name": "Drudge Seraph",
+       "level": 160
+      },
+      {
+       "wcid": 30680,
+       "name": "Withered Drudge Seraph",
+       "level": 160
+      },
+      {
+       "wcid": 25563,
+       "name": "Drudge Seraph Mystic",
+       "level": 160
+      },
+      {
+       "wcid": 30682,
+       "name": "Withered Drudge Seraph Mystic",
+       "level": 160
+      }
+     ],
+     "warlord": {
+      "wcid": 30891,
+      "name": "Drudge Warchief",
+      "body": "Fallen Drudge",
+      "level": 161
+     }
+    }
+   ]
+  },
+  {
+   "town": "Eastwatch",
+   "tier": 5,
+   "hordes": [
+    {
+     "name": "Viamontians",
+     "monsters": [
+      {
+       "wcid": 28656,
+       "name": "Viamontian Lord",
+       "level": 160
+      },
+      {
+       "wcid": 28655,
+       "name": "Viamontian Hand",
+       "level": 200
+      }
+     ],
+     "warlord": {
+      "wcid": 28655,
+      "name": "Viamontian Marshal",
+      "body": "Viamontian Hand",
+      "level": 200
+     }
+    },
+    {
+     "name": "Virindi",
+     "monsters": [
+      {
+       "wcid": 51287,
+       "name": "Virindi Clandestine",
+       "level": 240
+      },
+      {
+       "wcid": 23570,
+       "name": "Virindi Paradox",
+       "level": 220
+      },
+      {
+       "wcid": 51555,
+       "name": "Virindi Confer",
+       "level": 240
+      },
+      {
+       "wcid": 45859,
+       "name": "Virindi Guard",
+       "level": 200
+      }
+     ],
+     "warlord": {
+      "wcid": 51300,
+      "name": "Virindi Inquisitor",
+      "body": "Virindi Keeper",
+      "level": 265
+     }
+    },
+    {
+     "name": "Tumeroks",
+     "monsters": [
+      {
+       "wcid": 30687,
+       "name": "Withered Revered Tumerok Shaman",
+       "level": 160
+      },
+      {
+       "wcid": 30686,
+       "name": "Withered Transcendent Tumerok",
+       "level": 160
+      },
+      {
+       "wcid": 27506,
+       "name": "Revered Tumerok Shaman",
+       "level": 161
+      },
+      {
+       "wcid": 27507,
+       "name": "Transcendant Tumerok",
+       "level": 161
+      }
+     ],
+     "warlord": {
+      "wcid": 24661,
+      "name": "Tumerok War Shaman",
+      "body": "Tumerok Renegade ",
+      "level": 185
+     }
+    }
+   ]
+  },
+  {
+   "town": "Fiun",
+   "tier": 5,
+   "hordes": [
+    {
+     "name": "K'nath",
+     "monsters": [
+      {
+       "wcid": 38010,
+       "name": "K'nath R'ajed",
+       "level": 220
+      },
+      {
+       "wcid": 38014,
+       "name": "K'nath B'orret",
+       "level": 220
+      },
+      {
+       "wcid": 38015,
+       "name": "K'nath C'ire",
+       "level": 220
+      },
+      {
+       "wcid": 38011,
+       "name": "K'nath Y'nda",
+       "level": 220
+      }
+     ],
+     "warlord": {
+      "wcid": 38010,
+      "name": "K'nath Overmind",
+      "body": "K'nath R'ajed",
+      "level": 220
+     }
+    },
+    {
+     "name": "Frost Golems",
+     "monsters": [
+      {
+       "wcid": 43163,
+       "name": "Frost Golem",
+       "level": 200
+      },
+      {
+       "wcid": 87251,
+       "name": "Frozen Ice Golem",
+       "level": 170
+      },
+      {
+       "wcid": 29357,
+       "name": "Fractured Glacial Golem",
+       "level": 185
+      },
+      {
+       "wcid": 46305,
+       "name": "Frigid Ice Golem",
+       "level": 200
+      }
+     ],
+     "warlord": {
+      "wcid": 43163,
+      "name": "Glacial Golem Lord",
+      "body": "Frost Golem",
+      "level": 200
+     }
+    },
+    {
+     "name": "Penguins",
+     "monsters": [
+      {
+       "wcid": 28659,
+       "name": "Uber Penguin",
+       "level": 240
+      },
+      {
+       "wcid": 31029,
+       "name": "Insolent Penguin",
+       "level": 185
+      }
+     ],
+     "warlord": {
+      "wcid": 28659,
+      "name": "Emperor Penguin",
+      "body": "Uber Penguin",
+      "level": 240
+     }
+    }
+   ]
+  },
+  {
+   "town": "Fort Tethana",
+   "tier": 5,
+   "hordes": [
+    {
+     "name": "Diamond Golems",
+     "monsters": [
+      {
+       "wcid": 19543,
+       "name": "Diamond Golem Suzerain",
+       "level": 185
+      }
+     ],
+     "warlord": {
+      "wcid": 19543,
+      "name": "Diamond Golem Lord",
+      "body": "Diamond Golem Suzerain",
+      "level": 185
+     }
+    },
+    {
+     "name": "Lugians",
+     "monsters": [
+      {
+       "wcid": 51902,
+       "name": "Lugian Lackey",
+       "level": 240
+      },
+      {
+       "wcid": 51904,
+       "name": "Lugian Minion",
+       "level": 240
+      },
+      {
+       "wcid": 30890,
+       "name": "Fallen Lugian",
+       "level": 161
+      }
+     ],
+     "warlord": {
+      "wcid": 52585,
+      "name": "A'nekshen Storm Reaver",
+      "body": "A'nekshen Storm Reaver",
+      "level": 300
+     }
+    },
+    {
+     "name": "Gromnies",
+     "monsters": [
+      {
+       "wcid": 72786,
+       "name": "Adolescent Ash Gromnie",
+       "level": 200
+      },
+      {
+       "wcid": 23552,
+       "name": "Adolescent Azure Gromnie",
+       "level": 160
+      },
+      {
+       "wcid": 23553,
+       "name": "Adolescent Ivory Gromnie",
+       "level": 160
+      },
+      {
+       "wcid": 23554,
+       "name": "Adolescent Rust Gromnie",
+       "level": 160
+      }
+     ],
+     "warlord": {
+      "wcid": 27506,
+      "name": "Gromnie Witch Doctor",
+      "body": "Revered Tumerok Shaman",
+      "level": 161
+     }
+    }
+   ]
+  },
+  {
+   "town": "Stonehold",
+   "tier": 5,
+   "hordes": [
+    {
+     "name": "Sclavus",
+     "monsters": [
+      {
+       "wcid": 34044,
+       "name": "Illu Sclavus",
+       "level": 185
+      },
+      {
+       "wcid": 38412,
+       "name": "Sclavus Acolyte of T'thuun",
+       "level": 220
+      },
+      {
+       "wcid": 38439,
+       "name": "Afessa Sclavus Soldier",
+       "level": 240
+      },
+      {
+       "wcid": 34043,
+       "name": "Afesse Sclavus",
+       "level": 160
+      }
+     ],
+     "warlord": {
+      "wcid": 38439,
+      "name": "Sclavus Overseer",
+      "body": "Afessa Sclavus Soldier",
+      "level": 240
+     }
+    },
+    {
+     "name": "Lugians",
+     "monsters": [
+      {
+       "wcid": 51902,
+       "name": "Lugian Lackey",
+       "level": 240
+      },
+      {
+       "wcid": 51904,
+       "name": "Lugian Minion",
+       "level": 240
+      },
+      {
+       "wcid": 30890,
+       "name": "Fallen Lugian",
+       "level": 161
+      }
+     ],
+     "warlord": {
+      "wcid": 51902,
+      "name": "Lugian Chieftain",
+      "body": "Lugian Lackey",
+      "level": 240
+     }
+    },
+    {
+     "name": "Golems",
+     "monsters": [
+      {
+       "wcid": 197,
+       "name": "Iron Golem",
+       "level": 160
+      },
+      {
+       "wcid": 33033,
+       "name": "Masonry Golem",
+       "level": 185
+      },
+      {
+       "wcid": 43163,
+       "name": "Frost Golem",
+       "level": 200
+      },
+      {
+       "wcid": 34977,
+       "name": "Infused Blood Golem",
+       "level": 185
+      }
+     ],
+     "warlord": {
+      "wcid": 52585,
+      "name": "A'nekshen Storm Reaver",
+      "body": "A'nekshen Storm Reaver",
+      "level": 300
+     }
+    }
+   ]
+  },
+  {
+   "town": "Wai Jhou",
+   "tier": 5,
+   "hordes": [
+    {
+     "name": "Tuskers",
+     "monsters": [
+      {
+       "wcid": 43594,
+       "name": "Snow Tusker Leader",
+       "level": 240
+      },
+      {
+       "wcid": 35939,
+       "name": "Chained Tusker",
+       "level": 185
+      },
+      {
+       "wcid": 43592,
+       "name": "Snow Tusker",
+       "level": 240
+      },
+      {
+       "wcid": 43593,
+       "name": "Snow Tusker Warrior",
+       "level": 240
+      }
+     ],
+     "warlord": {
+      "wcid": 43594,
+      "name": "Tusker Matriarch",
+      "body": "Snow Tusker Leader",
+      "level": 240
+     }
+    },
+    {
+     "name": "Shadows",
+     "monsters": [
+      {
+       "wcid": 31280,
+       "name": "Twisted Shadow",
+       "level": 160
+      },
+      {
+       "wcid": 33632,
+       "name": "Degenerate Shadow",
+       "level": 185
+      },
+      {
+       "wcid": 43855,
+       "name": "Panumbris Shadow",
+       "level": 240
+      },
+      {
+       "wcid": 35989,
+       "name": "Shadow Knight Hand",
+       "level": 185
+      }
+     ],
+     "warlord": {
+      "wcid": 52585,
+      "name": "A'nekshen Storm Reaver",
+      "body": "A'nekshen Storm Reaver",
+      "level": 300
+     }
+    },
+    {
+     "name": "Wisps",
+     "monsters": [
+      {
+       "wcid": 46951,
+       "name": "Rage Wisp",
+       "level": 255
+      },
+      {
+       "wcid": 43161,
+       "name": "Spirit Wisp",
+       "level": 200
+      },
+      {
+       "wcid": 43160,
+       "name": "Disgust Wisp",
+       "level": 200
+      },
+      {
+       "wcid": 35089,
+       "name": "Despair Wisp",
+       "level": 265
+      }
+     ],
+     "warlord": {
+      "wcid": 35059,
+      "name": "Wisp Mother",
+      "body": "Hatred Wisp",
+      "level": 285
+     }
+    }
+   ]
+  }
+ ]
+}

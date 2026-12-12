@@ -17,8 +17,8 @@ namespace ACE.Server.Command.Handlers
         }
 
         [CommandHandler("acxinvasion", AccessLevel.Admin, CommandHandlerFlag.None, 0,
-            "Elite town invasions: status, start one (a town or random; warning minutes, 0 = attack now), stop the current one, kill its invader (to test the corpse), set when the next is rolled, list the towns, or reload towns.json.",
-            "[start [town] [warning minutes] | stop | kill | next <minutes> | list | reload]")]
+            "Elite town invasions: status, start one (a town or random; warning minutes, 0 = attack now), stop the current one, kill its invader (to test the corpse), set when the next is rolled, list the towns, or reload towns.json; horde [town] [warning minutes] / horde stop / horde kill / hordes for horde invasions.",
+            "[start [town] [warning minutes] | stop | kill | next <minutes> | list | reload | horde [town] [minutes] | horde stop | horde kill | hordes]")]
         public static void HandleAcxInvasion(Session session, params string[] parameters)
         {
             string result;
@@ -44,10 +44,31 @@ namespace ACE.Server.Command.Handlers
                 result = AcxInvasions.AdminNext(next);
             else if (parameters[0] == "list")
                 result = AcxInvasions.List();
+            else if (parameters[0] == "hordes")
+                result = AcxHordes.List();
+            else if (parameters[0] == "horde")
+            {
+                // horde [town] [warning minutes] | horde stop | horde kill
+                var words = parameters[1..];
+                if (words.Length > 0 && words[0] == "stop")
+                    result = AcxHordes.AdminStop();
+                else if (words.Length > 0 && words[0] == "kill")
+                    result = AcxHordes.AdminKill();
+                else
+                {
+                    long? warning = null;
+                    if (words.Length > 0 && long.TryParse(words[^1], out var minutes))
+                    {
+                        warning = minutes;
+                        words = words[..^1];
+                    }
+                    result = AcxHordes.AdminStart(string.Join(' ', words), null, warning);
+                }
+            }
             else if (parameters[0] == "reload")
                 AcxInvasions.Reload(out result);
             else
-                result = "Usage: /acxinvasion [start [town] [warning minutes] | stop | kill | next <minutes> | list | reload]";
+                result = "Usage: /acxinvasion [start [town] [warning minutes] | stop | kill | next <minutes> | list | reload | horde [town] [minutes] | horde stop | horde kill | hordes]";
             CommandHandlerHelper.WriteOutputInfo(session, result);
         }
     }

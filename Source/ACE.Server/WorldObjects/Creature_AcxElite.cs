@@ -63,6 +63,17 @@ namespace ACE.Server.WorldObjects
         /// </summary>
         public int AcxEliteLootTier = 1;
 
+        /// <summary>
+        /// Project ACX: a horde monster (Managers/AcxHordes.cs) drops its random loot but nothing from its create list
+        /// (quest items, shards, fragments, motes; JJ 2026-12-12)
+        /// </summary>
+        public bool AcxHordeMember;
+
+        /// <summary>
+        /// How many times the usual invasion Marks this elite's corpse carries (a horde warlord: acx_horde_marks_multiplier)
+        /// </summary>
+        public int AcxEliteMarkMultiplier = 1;
+
         private const AcxEliteMod AcxEliteAttackMods = AcxEliteMod.Disco | AcxEliteMod.Meteor | AcxEliteMod.Nova | AcxEliteMod.Support;
         private const AcxEliteMod AcxEliteDefenceMods = AcxEliteMod.Beefy | AcxEliteMod.Warded | AcxEliteMod.Tele;
 

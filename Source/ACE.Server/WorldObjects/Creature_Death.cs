@@ -53,6 +53,7 @@ namespace ACE.Server.WorldObjects
 
             AcxContracts.OnCreatureDeath(this, lastDamager);   // Project ACX: kill contracts
             AcxInvasions.OnCreatureDeath(this);   // Project ACX: town invader slain
+            AcxHordes.OnCreatureDeath(this);   // Project ACX: horde monster or warlord slain
 
             if (!IsOnNoDeathXPLandblock)
                 OnDeath_GrantXP();
@@ -603,7 +604,7 @@ namespace ACE.Server.WorldObjects
                     GenerateTreasure_Olthoi(killer, corpse);
 
                 if (IsAcxElite)
-                    corpse.AcxMakeEliteCorpse();   // Project ACX: open to all, lasts longer, carries ACX Marks
+                    corpse.AcxMakeEliteCorpse(AcxEliteMarkMultiplier);   // Project ACX: open to all, lasts longer, carries ACX Marks
                 if (AcxFisherGuid != 0)
                     AcxFishing.AddCatchDrops(this, corpse);   // Project ACX: a fishing-hole creature's special drops
 
@@ -723,7 +724,7 @@ namespace ACE.Server.WorldObjects
             }
 
             // contain and non-wielded treasure create
-            if (Biota.PropertiesCreateList != null)
+            if (Biota.PropertiesCreateList != null && !AcxHordeMember)   // Project ACX: horde monsters drop no create-list items
             {
                 var createList = Biota.PropertiesCreateList.Where(i => (i.DestinationType & DestinationType.Contain) != 0 ||
                                 (i.DestinationType & DestinationType.Treasure) != 0 && (i.DestinationType & DestinationType.Wield) == 0).ToList();

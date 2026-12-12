@@ -1,0 +1,496 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Numerics;
+using System.Text;
+using System.Text.Json;
+
+using log4net;
+
+using ACE.Common;
+using ACE.Entity;
+using ACE.Entity.Enum;
+using ACE.Entity.Enum.Properties;
+using ACE.Server.Entity;
+using ACE.Server.Factories;
+using ACE.Server.Network.GameMessages.Messages;
+using ACE.Server.Physics.Common;
+using ACE.Server.WorldObjects;
+
+using Landblock = ACE.Server.Entity.Landblock;
+using Position = ACE.Entity.Position;
+
+namespace ACE.Server.Managers
+{
+    /// <summary>
+    /// Project ACX: horde invasions (JJ 2026-12-12, after Eversong's town raids). A town is overrun by acx_horde_size monsters
+    /// of one kind spread through it, led by a named elite warlord somewhere among them. While he lives, each fallen horde
+    /// monster comes back at its own spot acx_horde_respawn_seconds later. Kill the warlord and the whole horde falls with him;
+    /// his corpse carries acx_horde_marks_multiplier times an elite invasion's ACX Marks, one per player. Nobody kills him in
+    /// acx_horde_duration_minutes and the horde withdraws. Horde monsters keep their random loot but drop nothing from their
+    /// create lists (quest items, shards, fragments, motes: Creature.AcxHordeMember).
+    /// Hordes share the elite invasions' timer (AcxInvasions.Tick rolls acx_horde_chance for a horde), one at a time.
+    /// Each town's hordes are in Content/invasions/hordes.json (three per town; one is picked at random).
+    /// Three world-wide lines per horde (warning, attack, end).
+    /// </summary>
+    public static class AcxHordes
+    {
+        private static readonly ILog log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+
+        public class Monster
+        {
+            public uint Wcid { get; set; }
+            public string Name { get; set; }
+            public int Level { get; set; }
+        }
+
+        public class Warlord
+        {
+            public uint Wcid { get; set; }
+            public string Name { get; set; }
+            public string Body { get; set; }
+            public int Level { get; set; }
+        }
+
+        public class Horde
+        {
+            public string Name { get; set; }
+            public List<Monster> Monsters { get; set; } = new();
+            public Warlord Warlord { get; set; }
+        }
+
+        public class TownHordes
+        {
+            public string Town { get; set; }
+            public int Tier { get; set; }
+            public List<Horde> Hordes { get; set; } = new();
+        }
+
+        private class HordeFile
+        {
+            public List<TownHordes> Towns { get; set; } = new();
+        }
+
+        private class Slot
+        {
+            public uint Wcid;
+            public Position Spot;
+            public Creature Creature;
+            public DateTime? RespawnAt;
+        }
+
+        private enum Phase { Idle, Warning, Active }
+
+        private static List<TownHordes> towns;
+        private static readonly object loadLock = new();
+
+        private static Phase phase = Phase.Idle;
+        private static AcxInvasions.Town town;
+        private static Horde horde;
+        private static DateTime phaseEnds;
+        private static Creature warlord;
+        private static readonly List<Slot> slots = new();
+        private static readonly Dictionary<Landblock, bool> held = new();   // landblock, was permaloaded
+
+        public static bool IsIdle => phase == Phase.Idle;
+        public static string TownName => town?.Name;
+
+        private static string FilePath => Path.Combine(PropertyManager.GetString("content_folder").Item, "invasions", "hordes.json");
+
+        public static List<TownHordes> Towns
+        {
+            get
+            {
+                if (towns == null)
+                    Reload(out _);
+                return towns;
+            }
+        }
+
+        public static bool Reload(out string message)
+        {
+            lock (loadLock)
+            {
+                try
+                {
+                    var file = JsonSerializer.Deserialize<HordeFile>(File.ReadAllText(FilePath), new JsonSerializerOptions { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+                    towns = file.Towns;
+                    message = $"Horde towns loaded: {towns.Count} ({towns.Sum(t => t.Hordes.Count)} hordes) from {FilePath}";
+                    log.Info(message);
+                    return true;
+                }
+                catch (Exception e)
+                {
+                    towns ??= new List<TownHordes>();
+                    message = $"Hordes could not be loaded from {FilePath}: {e.Message}";
+                    log.Error(message);
+                    return false;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Towns that have hordes and can be invaded, leaving out the one an elite is attacking now
+        /// </summary>
+        public static List<AcxInvasions.Town> Candidates(string busyTown)
+        {
+            var names = Towns.Where(t => t.Hordes.Count > 0).Select(t => t.Town).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            return AcxInvasions.Towns.Where(t => t.Invasions && names.Contains(t.Name) && !t.Name.Equals(busyTown, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
+
+        private static void Broadcast(string message) => PlayerManager.BroadcastToAll(new GameMessageSystemChat(message, ChatMessageType.WorldBroadcast));
+
+        public static void Warn(AcxInvasions.Town t, long minutes, string hordeName = null)
+        {
+            var options = Towns.FirstOrDefault(x => x.Town.Equals(t.Name, StringComparison.OrdinalIgnoreCase))?.Hordes;
+            if (options == null || options.Count == 0)
+                return;
+
+            horde = (hordeName != null ? options.FirstOrDefault(h => h.Name.StartsWith(hordeName, StringComparison.OrdinalIgnoreCase)) : null)
+                ?? options[ThreadSafeRandom.Next(0, options.Count - 1)];
+            town = t;
+            phase = Phase.Warning;
+            phaseEnds = DateTime.UtcNow.AddMinutes(minutes);
+            var when = minutes <= 0 ? "It attacks now." : $"You have {minutes} minute{(minutes == 1 ? "" : "s")} to prepare.";
+            Broadcast($"Scouts report a horde of {horde.Name} massing outside {t.Name}. {when}");
+        }
+
+        /// <summary>
+        /// Every 30 seconds on the world thread, from AcxInvasions.Tick
+        /// </summary>
+        public static void Tick(DateTime now)
+        {
+            try
+            {
+                switch (phase)
+                {
+                    case Phase.Warning:
+                        if (now >= phaseEnds)
+                            Attack();
+                        break;
+
+                    case Phase.Active:
+                        if (warlord == null || warlord.IsDestroyed || warlord.CurrentLandblock == null)
+                        {
+                            Clear();   // lost with its landblock: nothing to announce
+                            End();
+                        }
+                        else if (now >= phaseEnds && !warlord.IsDead)
+                            Withdraw();
+                        else if (!warlord.IsDead)
+                            Respawn(now);
+                        break;
+                }
+            }
+            catch (Exception e)
+            {
+                log.Error($"AcxHordes.Tick: {e}");
+            }
+        }
+
+        private static void Attack()
+        {
+            var size = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_size").Item);
+            var spots = FindSpots(town, size + 1);
+            if (spots.Count < Math.Min(10, size + 1))
+            {
+                log.Warn($"AcxHordes: {town.Name}: only {spots.Count} open spots");
+                Broadcast($"The horde of {horde.Name} turned back before reaching {town.Name}.");
+                End();
+                return;
+            }
+
+            // the warlord stands deep in the horde: the spot furthest from the town's centre of the first few
+            var centre = town.Centre.ToGlobal();
+            var warlordSpot = spots.Take(Math.Min(8, spots.Count)).OrderByDescending(s => Vector2.Distance(new Vector2(s.ToGlobal().X, s.ToGlobal().Y), new Vector2(centre.X, centre.Y))).First();
+            spots.Remove(warlordSpot);
+
+            warlord = SpawnWarlord(warlordSpot);
+            if (warlord == null)
+            {
+                Broadcast($"The horde of {horde.Name} turned back before reaching {town.Name}.");
+                Clear();
+                End();
+                return;
+            }
+
+            slots.Clear();
+            for (var i = 0; i < spots.Count; i++)
+            {
+                var slot = new Slot { Wcid = horde.Monsters[i % horde.Monsters.Count].Wcid, Spot = spots[i] };
+                slot.Creature = SpawnMember(slot);
+                if (slot.Creature == null)
+                    slot.RespawnAt = DateTime.UtcNow.AddSeconds(RespawnSeconds);
+                slots.Add(slot);
+            }
+
+            phase = Phase.Active;
+            phaseEnds = DateTime.UtcNow.AddMinutes(PropertyManager.GetLong("acx_horde_duration_minutes").Item);
+            Broadcast($"A horde of {horde.Name} overruns {town.Name}, led by {horde.Warlord.Name}! Kill the warlord to break it. {warlord.Location.GetMapCoordStr()}");
+        }
+
+        private static double RespawnSeconds => Math.Max(10, PropertyManager.GetLong("acx_horde_respawn_seconds").Item);
+
+        /// <summary>
+        /// Open outdoor ground through the town: walkable, no building, not water
+        /// </summary>
+        private static List<Position> FindSpots(AcxInvasions.Town t, int count)
+        {
+            var centre = t.Centre;
+            var centreGlobal = centre.ToGlobal();
+            var spots = new List<Position>();
+            for (var attempt = 0; attempt < count * 12 && spots.Count < count; attempt++)
+            {
+                var angle = (float)ThreadSafeRandom.Next(0.0f, 2 * MathF.PI);
+                var distance = (float)ThreadSafeRandom.Next(10.0f, Math.Max(20.0f, t.Radius * 0.85f));
+                var pos = centre.FromGlobal(centreGlobal + new Vector3(MathF.Cos(angle) * distance, MathF.Sin(angle) * distance, 0));
+                if (pos.Indoors)
+                    continue;
+                pos.PositionZ = pos.GetTerrainZ();
+                if (!pos.IsWalkable())
+                    continue;
+                if (LScape.get_landcell(pos.Cell) is not SortCell cell || cell.has_building() || cell.WaterType == LandDefs.WaterType.EntirelyWater)
+                    continue;
+                pos.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitZ, (float)ThreadSafeRandom.Next(0.0f, 2 * MathF.PI));
+                spots.Add(pos);
+            }
+            return spots;
+        }
+
+        private static Creature SpawnWarlord(Position spot)
+        {
+            if (WorldObjectFactory.CreateNewWorldObject(horde.Warlord.Wcid) is not Creature creature)
+            {
+                log.Warn($"AcxHordes: {town.Name}: warlord weenie {horde.Warlord.Wcid} is not a creature");
+                return null;
+            }
+
+            creature.Location = new Position(spot);
+            creature.SetPosition(PositionType.Home, new Position(creature.Location));
+            creature.Name = horde.Warlord.Name;
+            creature.AcxHordeMember = true;
+            creature.AcxEliteMarkMultiplier = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_marks_multiplier").Item);
+            creature.AcxMakeElite();
+            AcxInvasions.ApplyTownStrength(creature, town);
+            creature.AcxEliteLootTier = town.Tier;
+            creature.Attackable = true;
+            creature.HomeRadius = town.Radius;
+
+            Hold(creature.Location.LandblockId);
+            if (creature.EnterWorld())
+                return creature;
+
+            creature.Destroy();
+            return null;
+        }
+
+        private static Creature SpawnMember(Slot slot)
+        {
+            if (WorldObjectFactory.CreateNewWorldObject(slot.Wcid) is not Creature creature)
+                return null;
+
+            creature.Location = new Position(slot.Spot);
+            creature.SetPosition(PositionType.Home, new Position(creature.Location));
+            creature.AcxHordeMember = true;
+            creature.Attackable = true;
+            creature.HomeRadius = 40;
+
+            Hold(creature.Location.LandblockId);
+            if (creature.EnterWorld())
+                return creature;
+
+            creature.Destroy();
+            return null;
+        }
+
+        private static void Respawn(DateTime now)
+        {
+            foreach (var slot in slots)
+            {
+                if (slot.Creature != null && (slot.Creature.IsDestroyed || slot.Creature.CurrentLandblock == null) && slot.RespawnAt == null)
+                {
+                    slot.Creature = null;   // gone without dying (despawned): back after the usual wait
+                    slot.RespawnAt = now.AddSeconds(RespawnSeconds);
+                }
+                if (slot.Creature == null && slot.RespawnAt != null && now >= slot.RespawnAt)
+                {
+                    slot.Creature = SpawnMember(slot);
+                    slot.RespawnAt = slot.Creature == null ? now.AddSeconds(RespawnSeconds) : null;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Keeps each landblock the horde stands on loaded while nobody is there
+        /// </summary>
+        private static void Hold(LandblockId id)
+        {
+            var landblock = LandblockManager.GetLandblock(id, false);
+            if (landblock == null || held.ContainsKey(landblock))
+                return;
+            held[landblock] = landblock.Permaload;
+            landblock.Permaload = true;
+        }
+
+        private static void Release()
+        {
+            foreach (var (landblock, was) in held)
+                if (!was)
+                    landblock.Permaload = false;
+            held.Clear();
+        }
+
+        /// <summary>
+        /// Removes every living horde monster (the warlord too, if he still stands)
+        /// </summary>
+        private static void Clear()
+        {
+            foreach (var slot in slots)
+                if (slot.Creature != null && !slot.Creature.IsDestroyed && !slot.Creature.IsDead)
+                    slot.Creature.FadeOutAndDestroy();
+            slots.Clear();
+            if (warlord != null && !warlord.IsDestroyed && !warlord.IsDead)
+                warlord.FadeOutAndDestroy();
+        }
+
+        private static void Withdraw()
+        {
+            Clear();
+            Broadcast($"The horde of {horde.Name} withdrew from {town.Name}.");
+            End();
+        }
+
+        private static void End()
+        {
+            Release();
+            warlord = null;
+            horde = null;
+            town = null;
+            phase = Phase.Idle;
+        }
+
+        /// <summary>
+        /// Called from Creature.OnDeath: a fallen horde monster comes back later; the warlord's death breaks the horde
+        /// </summary>
+        public static void OnCreatureDeath(Creature creature)
+        {
+            if (phase != Phase.Active || !creature.AcxHordeMember)
+                return;
+
+            try
+            {
+                if (creature == warlord)
+                {
+                    var killers = creature.DamageHistory.TotalDamage.Values
+                        .Select(e => e.TryGetAttacker() as Player ?? (e.PetOwner != null ? e.TryGetPetOwner() : null))
+                        .Where(p => p != null).Distinct().Take(6).Select(p => p.Name).ToList();
+                    var names = killers.Count == 0 ? "" : $" by {string.Join(", ", killers.Take(5))}{(killers.Count > 5 ? " and others" : "")}";
+                    Broadcast($"{town.Name} is free: {horde.Warlord.Name} was slain{names}, and the horde breaks.");
+                    Clear();
+                    End();
+                    return;
+                }
+
+                var slot = slots.FirstOrDefault(s => s.Creature == creature);
+                if (slot != null)
+                {
+                    slot.Creature = null;
+                    slot.RespawnAt = DateTime.UtcNow.AddSeconds(RespawnSeconds);
+                }
+            }
+            catch (Exception e)
+            {
+                log.Error($"AcxHordes.OnCreatureDeath: {e}");
+            }
+        }
+
+        public static bool IsWarlord(Creature creature) => phase == Phase.Active && creature == warlord;
+
+        public static string Status(bool admin)
+        {
+            switch (phase)
+            {
+                case Phase.Warning:
+                    return $"A horde of {horde.Name} is massing outside {town.Name}. It attacks in {Minutes(phaseEnds)}.";
+                case Phase.Active:
+                    var alive = slots.Count(s => s.Creature != null && !s.Creature.IsDead);
+                    var health = warlord.Health.MaxValue > 0 ? 100.0 * warlord.Health.Current / warlord.Health.MaxValue : 0;
+                    var text = $"A horde of {horde.Name} holds {town.Name}. {horde.Warlord.Name} leads it from {warlord.Location.GetMapCoordStr()}, {health:0}% health. It withdraws in {Minutes(phaseEnds)}.";
+                    if (admin)
+                        text += $" {alive}/{slots.Count} horde monsters standing; warlord {warlord.Name}, level {warlord.Level}, health {warlord.Health.Current:N0}/{warlord.Health.MaxValue:N0}.";
+                    return text;
+                default:
+                    return null;
+            }
+        }
+
+        private static string Minutes(DateTime when)
+        {
+            var minutes = Math.Max(0, (int)Math.Ceiling((when - DateTime.UtcNow).TotalMinutes));
+            return $"{minutes} minute{(minutes == 1 ? "" : "s")}";
+        }
+
+        /// <summary>
+        /// /acxinvasion horde [town] [horde name] [warning minutes]
+        /// </summary>
+        public static string AdminStart(string townName, string hordeName, long? warningMinutes)
+        {
+            if (phase != Phase.Idle)
+                return $"A horde is already under way. {Status(true)}";
+
+            var candidates = Candidates(AcxInvasions.ActiveTownName);
+            AcxInvasions.Town t;
+            if (string.IsNullOrEmpty(townName))
+            {
+                if (candidates.Count == 0)
+                    return "No towns have hordes.";
+                t = candidates[ThreadSafeRandom.Next(0, candidates.Count - 1)];
+            }
+            else
+            {
+                t = candidates.FirstOrDefault(c => c.Name.Equals(townName, StringComparison.OrdinalIgnoreCase))
+                    ?? candidates.FirstOrDefault(c => c.Name.StartsWith(townName, StringComparison.OrdinalIgnoreCase));
+                if (t == null)
+                    return $"No horde town called {townName}. /acxinvasion hordes lists them.";
+            }
+
+            Warn(t, warningMinutes ?? PropertyManager.GetLong("acx_invasion_warning_minutes").Item, hordeName);
+            if (phase == Phase.Warning && phaseEnds <= DateTime.UtcNow)
+                Attack();
+            return Status(true) ?? "The horde could not start.";
+        }
+
+        public static string AdminStop()
+        {
+            switch (phase)
+            {
+                case Phase.Warning:
+                    Broadcast($"The horde of {horde.Name} turned back before reaching {town.Name}.");
+                    End();
+                    return "Horde called off.";
+                case Phase.Active:
+                    Withdraw();
+                    return "Horde removed.";
+                default:
+                    return "No horde is under way.";
+            }
+        }
+
+        public static string AdminKill()
+        {
+            if (phase != Phase.Active || warlord == null)
+                return "No warlord to kill.";
+            warlord.Smite(warlord);
+            return "Warlord slain.";
+        }
+
+        public static string List()
+        {
+            var sb = new StringBuilder($"{Towns.Count} horde towns:\n");
+            foreach (var t in Towns.OrderBy(t => t.Tier).ThenBy(t => t.Town))
+                sb.Append($"T{t.Tier} {t.Town}: {string.Join("; ", t.Hordes.Select(h => $"{h.Name} ({h.Warlord.Name})"))}\n");
+            return sb.ToString().TrimEnd();
+        }
+    }
+}
