@@ -572,6 +572,8 @@ namespace ACE.Server.WorldObjects
 
             if (sourceCreature != null && sourceCreature.IsAcxElite)   // Project ACX: an elite's spells, times its town's damageScale
                 finalDamage *= (float)sourceCreature.AcxEliteDamageScale;
+            else if (sourceCreature != null && sourceCreature.AcxHordeWarlord)   // Project ACX: a horde warlord's spells
+                finalDamage *= ACE.Server.Managers.AcxHordes.WarlordDamage;
 
             // show debug info
             if (sourceCreature != null && sourceCreature.DebugDamage.HasFlag(Creature.DebugDamageType.Attacker))

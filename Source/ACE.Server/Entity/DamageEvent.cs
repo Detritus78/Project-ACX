@@ -385,6 +385,8 @@ namespace ACE.Server.Entity
 
             if (attacker.IsAcxElite)   // Project ACX: elites hit twice as hard (ClassicACE), times their town's damageScale
                 Damage *= (float)(PropertyManager.GetDouble("acx_elite_damage_mod").Item * attacker.AcxEliteDamageScale);
+            else if (attacker.AcxHordeWarlord)   // Project ACX: a horde warlord hits harder, like the Martinate experiments
+                Damage *= Managers.AcxHordes.WarlordDamage;
             if (defender.AcxEliteWardBlocks(CombatType))   // Project ACX: a Warded elite's ward
                 Damage = 0;
 

@@ -94,6 +94,23 @@ namespace ACE.Server.Managers
         private static readonly Dictionary<Landblock, bool> held = new();   // landblock, was permaloaded
 
         public static bool IsIdle => phase == Phase.Idle;
+
+        /// <summary>
+        /// A warlord is boosted like Martinate Holding's experiments (JJ 2026-12-12: "set up like our experimental tuskers and
+        /// virindi in martinate holding"): health x2, skills x1.2, damage x1.3, health regen x1.5, XP x1.5; not an elite
+        /// </summary>
+        public const float WarlordDamage = 1.3f;
+
+        private static void BoostWarlord(Creature creature)
+        {
+            creature.Health.StartingValue = (uint)Math.Round(creature.Health.StartingValue + creature.Health.MaxValue * 1.0);   // health x2
+            creature.Health.Current = creature.Health.MaxValue;
+            foreach (var skill in creature.Skills.Values)
+                skill.InitLevel = (uint)Math.Round(skill.InitLevel * 1.2);
+            creature.HealthRate = (creature.HealthRate ?? 0) * 1.5;
+            if (creature.XpOverride.HasValue)
+                creature.XpOverride = (int)Math.Min(int.MaxValue, creature.XpOverride.Value * 1.5);
+        }
         public static string TownName => town?.Name;
 
         private static string FilePath => Path.Combine(PropertyManager.GetString("content_folder").Item, "invasions", "hordes.json");
@@ -272,6 +289,7 @@ namespace ACE.Server.Managers
             creature.AcxHordeMember = true;
             creature.AcxHordeWarlord = true;
             creature.AcxEliteMarkMultiplier = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_marks_multiplier").Item);
+            BoostWarlord(creature);
             creature.Attackable = true;
             creature.HomeRadius = town.Radius;
 
