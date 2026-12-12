@@ -466,7 +466,7 @@ namespace ACE.Server.Managers
                         DoTransfer(player, allTarget, GetBalance(player), 0, 0);
                     foreach (var c in GetCurrencies(player).Where(c => c.Value > 0 && IsTransferable(c.Key)).ToList())
                         DoTransfer(player, allTarget, 0, c.Key, c.Value);
-                }), $"Send your whole bank to {allTarget.Name}: {list}? Attuned currencies stay with you. This can't be undone.");
+                }), $"Send your whole bank to {Recipient(allTarget)}: {list}? Attuned currencies stay with you. This can't be undone.");
                 return $"Confirm sending your whole bank to {allTarget.Name}.";
             }
 
@@ -529,7 +529,7 @@ namespace ACE.Server.Managers
                 return $"You don't have {what} banked. {Balance(player)}";
 
             player.ConfirmationManager.EnqueueSend(new Confirmation_Custom(player.Guid, () => DoTransfer(player, target, pyreals, currency, count)),
-                $"Send {what} from your bank to {target.Name}'s bank? This can't be undone.");
+                $"Send {what} from your bank to {Recipient(target)}? This can't be undone.");
             return $"Confirm sending {what} to {target.Name}.";
         }
 
@@ -571,11 +571,12 @@ namespace ACE.Server.Managers
             player.Session.Network.EnqueueSend(new GameMessageSystemChat($"Sent {what} to {target.Name}'s bank. {Balance(player)}", ChatMessageType.Broadcast));
         }
 
-        public const string TransferUsage = "Send to another character's bank: /b t all <name> (everything), /b t <amount> <name> (pyreals), /b t marks <count> <name> (any currency). A first name is enough.";
+        public const string TransferUsage = "Send to another character's bank: /b t all <name> (everything), /b t <amount> <name> (pyreals), /b t marks <count> <name> (any currency). Use the full character name.";
 
         /// <summary>
-        /// Project ACX: the character a transfer goes to: the full name, or a first name or start of a name that only one
-        /// character has (JJ 2026-11-24: "Gunnar" for Gunnar Hamarr)
+        /// Project ACX: the character a transfer goes to: the full character name only (JJ 2026-12-12: first names and starts of
+        /// names invited typo-squatting, a look-alike character catching transfers meant for someone else; was first name
+        /// or a unique start of a name since 2026-11-24). Offline characters still count, so mules keep working.
         /// </summary>
         private static IPlayer FindTarget(string name, out string notFound)
         {
@@ -586,15 +587,14 @@ namespace ACE.Server.Managers
                 return null;
             }
             var exact = PlayerManager.FindByName(name);
-            if (exact != null)
+            if (exact != null && !exact.IsDeleted && !exact.IsPendingDeletion)
                 return exact;
-            var matches = PlayerManager.GetAllPlayers().Where(p => !p.IsDeleted && !p.IsPendingDeletion && p.Name != null
-                && p.Name.TrimStart('+').StartsWith(name, StringComparison.OrdinalIgnoreCase)).ToList();
-            if (matches.Count == 1)
-                return matches[0];
-            notFound = matches.Count == 0 ? $"There's no character called {name}." : $"Which one: {string.Join(", ", matches.Select(p => p.Name))}?";
+            notFound = $"There's no character called {name}. Use the full character name.";
             return null;
         }
+
+        /// <summary>The recipient as the confirmation shows it: full name and level, so a look-alike stands out</summary>
+        private static string Recipient(IPlayer target) => $"{target.Name} (level {target.Level ?? 1})";
 
         /// <summary>
         /// Puts all the items in the player's pack, or none of them

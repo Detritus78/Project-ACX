@@ -14,7 +14,7 @@ namespace ACE.Server.Command.Handlers
     /// </summary>
     public static class ACXBankCommands
     {
-        private const string Help = "/b (balance) | /b d a (bank everything) | /b w <amount> | /b w n <MMD|MM|MD|M|D|C> | /b t all <name> (send everything) | /b t <amount> <name> | /b t marks <count|all> <name>. A first name is enough.";
+        private const string Help = "/b (balance) | /b d a (bank everything) | /b w <amount> | /b w n <MMD|MM|MD|M|D|C> | /b t all <name> (send everything) | /b t <amount> <name> | /b t marks <count|all> <name>. Use the full character name.";
 
         [CommandHandler("bank", AccessLevel.Player, CommandHandlerFlag.RequiresWorld, 0,
             "Your bank, anywhere: pyreals (trade notes go in as pyreals and come out as any note size), ACX Marks and every other currency. What you have banked in pyreals sets your wealth rank. Short form: /b.",
