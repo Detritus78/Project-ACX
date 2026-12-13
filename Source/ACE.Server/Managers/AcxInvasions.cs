@@ -319,6 +319,7 @@ namespace ACE.Server.Managers
                 creature.Location.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitZ, angle + MathF.PI / 2);   // facing the town
                 creature.SetPosition(PositionType.Home, new Position(creature.Location));
                 creature.AcxMakeElite();
+                creature.TimeToRot = -1;   // never rot: ACE decays generator-less spawns after 5 minutes (JJ 2026-12-12)
                 ApplyTownStrength(creature, t);
                 creature.AcxEliteLootTier = t.Tier;
                 creature.Attackable = true;

@@ -548,6 +548,10 @@ namespace ACE.Server.Managers
         private static void StripScripts(Creature creature)
         {
             creature.Biota.PropertiesEmote = new List<ACE.Entity.Models.PropertiesEmote>();
+
+            // never rot: ACE decays any dynamic object without a generator 5 minutes after it appears (WorldObject_Decay),
+            // which removed warlords at full health 5:20 in and wiped whole hordes that had spawned together (JJ 2026-12-12)
+            creature.TimeToRot = -1;
         }
 
         private static Creature SpawnWarlord(Position spot)
