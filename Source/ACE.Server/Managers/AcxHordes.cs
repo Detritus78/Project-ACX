@@ -247,6 +247,7 @@ namespace ACE.Server.Managers
             var warlordSpot = spots.Take(Math.Max(1, guardCount)).OrderBy(s => Vector2.Distance(new Vector2(s.ToGlobal().X, s.ToGlobal().Y), new Vector2(centre.X, centre.Y))).First();
             spots.Remove(warlordSpot);
 
+            HoldTownArea(town);
             warlord = SpawnWarlord(warlordSpot);
             if (warlord == null)
             {
@@ -539,6 +540,16 @@ namespace ACE.Server.Managers
             return spots;
         }
 
+        /// <summary>
+        /// Horde monsters spawn as plain fighters: no emote scripts at all (JJ 2026-12-12: Al-Jalima's warlord, a Colosseum
+        /// Kroktok Lugian, ran its arena scripts and removed itself at full health, ending the horde; quest keys and lines
+        /// came the same way). The creature's own list is replaced, never the weenie's shared one.
+        /// </summary>
+        private static void StripScripts(Creature creature)
+        {
+            creature.Biota.PropertiesEmote = new List<ACE.Entity.Models.PropertiesEmote>();
+        }
+
         private static Creature SpawnWarlord(Position spot)
         {
             if (WorldObjectFactory.CreateNewWorldObject(horde.Warlord.Wcid) is not Creature creature)
@@ -549,6 +560,7 @@ namespace ACE.Server.Managers
 
             creature.Location = new Position(spot);
             creature.SetPosition(PositionType.Home, new Position(creature.Location));
+            StripScripts(creature);
             creature.Name = horde.Warlord.Name;   // a plain monster, not an elite (JJ 2026-12-12); his corpse still carries the Marks
             creature.AcxHordeMember = true;
             creature.AcxHordeWarlord = true;
@@ -572,6 +584,7 @@ namespace ACE.Server.Managers
 
             creature.Location = new Position(slot.Spot);
             creature.SetPosition(PositionType.Home, new Position(creature.Location));
+            StripScripts(creature);
             creature.AcxHordeMember = true;
             creature.Attackable = true;
             creature.HomeRadius = town.Radius;   // the whole town: pulled monsters follow (JJ 2026-12-12: "increase the leash")
@@ -611,6 +624,24 @@ namespace ACE.Server.Managers
                 return;
             held[landblock] = landblock.Permaload;
             landblock.Permaload = true;
+        }
+
+        /// <summary>
+        /// Holds every landblock the town reaches (1.5x its radius) for the whole horde: a monster that walks out of the
+        /// landblocks it spawned in must not be unloaded with an empty one (JJ 2026-12-12: Al-Jalima's warlord was removed
+        /// at full health and the horde ended)
+        /// </summary>
+        private static void HoldTownArea(AcxInvasions.Town t)
+        {
+            var centre = t.Centre;
+            var g = centre.ToGlobal();
+            var reach = t.Radius * 1.5f;
+            for (var x = g.X - reach; x <= g.X + reach + 191; x += 192)
+                for (var y = g.Y - reach; y <= g.Y + reach + 191; y += 192)
+                {
+                    var pos = centre.FromGlobal(new Vector3(Math.Min(x, g.X + reach), Math.Min(y, g.Y + reach), g.Z));
+                    Hold(pos.LandblockId);
+                }
         }
 
         private static void Release()
