@@ -387,7 +387,7 @@ namespace ACE.Server.Managers
                     return ip != null && ip.AsSpan().SequenceEqual(bytes);
                 }).ToList();
                 if (sameAddress.Count >= perIp)
-                    return ($"{string.Join(", ", sameAddress.Select(VaultName))} is already leased from your connection; one vault per household.", false);
+                    return ($"{string.Join(", ", sameAddress.Select(VaultName))} is already leased from your connection; one vault per household. If you share your internet with other players, post on Discord and an exception will be made.", false);
             }
 
             var days = Setting("acx_vault_rent_days");
