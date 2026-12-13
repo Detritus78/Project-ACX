@@ -327,7 +327,11 @@ namespace ACE.Server.Managers
 
                 Hold(creature.Location.LandblockId);
                 if (creature.EnterWorld())
-                    return creature;
+                {
+                    if (!AcxHordes.UnderCover(creature))   // Project ACX: not under a rock or platform (JJ 2026-12-12: Cragstone's elite spawned underground)
+                        return creature;
+                    log.Warn($"AcxInvasions: {t.Name}: spot {creature.Location.ToLOCString()} is under cover, trying another");
+                }
 
                 Release();
                 creature.Destroy();

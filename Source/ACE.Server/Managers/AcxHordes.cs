@@ -247,10 +247,20 @@ namespace ACE.Server.Managers
             // the warlord stands in the middle of the pack (JJ 2026-12-12: packed together in town, "almost on top of each other")
             var centre = clusterCentre;
             var warlordSpot = spots.Take(Math.Max(1, guardCount)).OrderBy(s => Vector2.Distance(new Vector2(s.ToGlobal().X, s.ToGlobal().Y), new Vector2(centre.X, centre.Y))).First();
-            spots.Remove(warlordSpot);
 
             HoldTownArea(town);
-            warlord = SpawnWarlord(warlordSpot);
+            // the warlord's spot: nearest the middle, else the next nearest guard spot that isn't under cover
+            warlord = null;
+            foreach (var candidate in spots.Take(Math.Max(1, guardCount)).OrderBy(s => Vector2.Distance(new Vector2(s.ToGlobal().X, s.ToGlobal().Y), new Vector2(centre.X, centre.Y))).Take(6))
+            {
+                warlord = SpawnWarlord(candidate);
+                if (warlord != null)
+                {
+                    warlordSpot = candidate;
+                    break;
+                }
+            }
+            spots.Remove(warlordSpot);
             if (warlord == null)
             {
                 Broadcast($"The horde of {horde.Name} turned back before reaching {town.Name}.");
@@ -556,6 +566,22 @@ namespace ACE.Server.Managers
             creature.TimeToRot = -1;
         }
 
+        /// <summary>
+        /// True when a just-placed creature has something over it (rock, platform, roof): the line from 25 m straight above
+        /// down to it is blocked (JJ 2026-12-12: Cragstone's elite spawned underground). Public for AcxInvasions.
+        /// </summary>
+        public static bool UnderCover(Creature creature)
+        {
+            // off by default: the sight test from the air rejected every spot on Preview (2026-12-12); to be redone
+            if (!PropertyManager.GetBool("acx_spawn_cover_check").Item)
+                return false;
+            if (creature.PhysicsObj == null || creature.Location == null)
+                return true;
+            var above = new Position(creature.Location);
+            above.PositionZ += 25;
+            return !creature.IsDirectVisible(above);
+        }
+
         private static Creature SpawnWarlord(Position spot)
         {
             if (WorldObjectFactory.CreateNewWorldObject(horde.Warlord.Wcid) is not Creature creature)
@@ -577,7 +603,11 @@ namespace ACE.Server.Managers
 
             Hold(creature.Location.LandblockId);
             if (creature.EnterWorld())
-                return creature;
+            {
+                if (!UnderCover(creature))
+                    return creature;
+                log.Warn($"AcxHordes: {town.Name}: warlord spot {spot.ToLOCString()} is under cover, trying another");
+            }
 
             creature.Destroy();
             return null;
@@ -596,10 +626,10 @@ namespace ACE.Server.Managers
             creature.HomeRadius = town.Radius;   // the whole town: pulled monsters follow (JJ 2026-12-12: "increase the leash")
 
             Hold(creature.Location.LandblockId);
-            if (creature.EnterWorld())
+            if (creature.EnterWorld() && !UnderCover(creature))
                 return creature;
 
-            creature.Destroy();
+            creature.Destroy();   // a spot under cover stays empty (its slot retries on the respawn timer)
             return null;
         }
 
