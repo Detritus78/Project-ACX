@@ -105,8 +105,10 @@ namespace ACE.Server.Managers
         {
             creature.Health.StartingValue = (uint)Math.Round(creature.Health.StartingValue + creature.Health.MaxValue * Math.Max(0, PropertyManager.GetDouble("acx_horde_warlord_health").Item - 1));   // health x acx_horde_warlord_health (1.6; was 2, JJ 2026-12-12: Neydisa's 21,000 was "rough")
             creature.Health.Current = creature.Health.MaxValue;
-            foreach (var skill in creature.Skills.Values)
-                skill.InitLevel = (uint)Math.Round(skill.InitLevel * 1.2);
+            // skills x1.2, but not the defenses (JJ 2026-12-12: three players "cant hit him consistently" at Neydisa)
+            foreach (var (skill, value) in creature.Skills)
+                if (skill != Skill.MeleeDefense && skill != Skill.MissileDefense && skill != Skill.MagicDefense)
+                    value.InitLevel = (uint)Math.Round(value.InitLevel * 1.2);
             creature.HealthRate = (creature.HealthRate ?? 0) * 1.5;
             if (creature.XpOverride.HasValue)
                 creature.XpOverride = (int)Math.Min(int.MaxValue, creature.XpOverride.Value * 1.5);
