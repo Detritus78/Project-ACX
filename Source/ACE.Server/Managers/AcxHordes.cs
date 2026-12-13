@@ -423,12 +423,13 @@ namespace ACE.Server.Managers
                     if (guards.Count < guardTotal * 3 / 4)
                         continue;
 
-                    // the spokes, turned so none points straight at the arrival point
+                    // the spokes: the first points straight back at the arrival point, so the direct way in runs into it (JJ
+                    // 2026-12-12: walking straight into town reached the warlord quickly, down the lane between two spokes)
                     var spokeSpots = new List<Position>();
                     var taken = new List<Vector2>();
                     for (var sp = 0; sp < spokes; sp++)
                     {
-                        var spokeAngle = angle + MathF.PI + (sp + 0.5f) * 2 * MathF.PI / spokes;
+                        var spokeAngle = angle + MathF.PI + sp * 2 * MathF.PI / spokes;
                         var dir = new Vector3(MathF.Cos(spokeAngle), MathF.Sin(spokeAngle), 0);
                         var across = new Vector3(-dir.Y, dir.X, 0);
                         var placed = 0;
