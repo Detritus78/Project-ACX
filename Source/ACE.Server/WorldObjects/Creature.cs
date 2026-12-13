@@ -109,6 +109,7 @@ namespace ACE.Server.WorldObjects
 
             foreach (var kvp in Biota.PropertiesSkill)
                 Skills[kvp.Key] = new CreatureSkill(this, kvp.Key, kvp.Value);
+            AcxScaleAttackSkills();   // Project ACX: monsters' attack skills (acx_mob_attack_skill_scale)
 
             if (Health.Current <= 0)
                 Health.Current = Health.MaxValue;

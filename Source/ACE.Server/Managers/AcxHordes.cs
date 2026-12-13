@@ -508,7 +508,7 @@ namespace ACE.Server.Managers
             if (pos.Indoors)
                 return null;
             pos.PositionZ = pos.GetTerrainZ();
-            if (!pos.IsWalkable())
+            if (!pos.IsWalkable() || SpotCovered(pos))
                 return null;
             if (LScape.get_landcell(pos.Cell) is not SortCell cell || cell.has_building() || cell.WaterType == LandDefs.WaterType.EntirelyWater)
                 return null;
@@ -541,7 +541,7 @@ namespace ACE.Server.Managers
                 if (pos.Indoors)
                     continue;
                 pos.PositionZ = pos.GetTerrainZ();
-                if (!pos.IsWalkable())
+                if (!pos.IsWalkable() || SpotCovered(pos))
                     continue;
                 if (LScape.get_landcell(pos.Cell) is not SortCell cell || cell.has_building() || cell.WaterType == LandDefs.WaterType.EntirelyWater)
                     continue;
@@ -572,15 +572,55 @@ namespace ACE.Server.Managers
         /// </summary>
         public static bool UnderCover(Creature creature)
         {
-            // off by default: the sight test from the air rejected every spot on Preview (2026-12-12); to be redone
-            if (!PropertyManager.GetBool("acx_spawn_cover_check").Item)
-                return false;
+            // never used: a sight test from the air rejected every spot on Preview (2026-12-12); SpotCovered replaces it
+            return false;
+#pragma warning disable CS0162
+
             if (creature.PhysicsObj == null || creature.Location == null)
                 return true;
             var above = new Position(creature.Location);
             above.PositionZ += 25;
             return !creature.IsDirectVisible(above);
+#pragma warning restore CS0162
         }
+
+        /// <summary>
+        /// True when a spawn spot lies under one of the landblock's static objects (rock, platform, wall, tree): the object's
+        /// bounding sphere covers the spot across the ground and its top is above the spot (JJ 2026-12-12: elites spawned
+        /// underground at Eastham and Cragstone, inside or beneath scenery standing on the terrain). Buildings are checked
+        /// separately (has_building). Off with acx_spawn_cover_check.
+        /// </summary>
+        public static bool SpotCovered(Position pos)
+        {
+            if (!PropertyManager.GetBool("acx_spawn_cover_check").Item || pos == null)
+                return false;
+            var landblock = LScape.get_landblock(pos.LandblockId.Raw);
+            if (landblock?.StaticObjects == null)
+                return false;
+            var p = pos.Pos;
+            foreach (var obj in landblock.StaticObjects)
+            {
+                if (obj?.Position == null)
+                    continue;
+                var o = obj.Position.Frame.Origin;
+                var r = obj.GetRadius();
+                if (r < 0.5f)
+                    continue;
+                var dx = o.X - p.X;
+                var dy = o.Y - p.Y;
+                if (dx * dx + dy * dy > r * r)
+                    continue;
+                if (o.Z + obj.GetHeight() > p.Z + 1.5f)
+                {
+                    CoveredRejects++;
+                    return true;
+                }
+            }
+            CoveredPasses++;
+            return false;
+        }
+
+        public static int CoveredRejects, CoveredPasses;   // shown by /acxinvasion (admin)
 
         private static Creature SpawnWarlord(Position spot)
         {

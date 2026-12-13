@@ -298,7 +298,7 @@ namespace ACE.Server.Managers
                     if (pos.Indoors)
                         continue;
                     pos.PositionZ = pos.GetTerrainZ();
-                    if (!pos.IsWalkable())
+                    if (!pos.IsWalkable() || AcxHordes.SpotCovered(pos))   // Project ACX: not under scenery (Eastham, Cragstone)
                         continue;
                     if (LScape.get_landcell(pos.Cell) is not SortCell cell || cell.has_building() || cell.WaterType == LandDefs.WaterType.EntirelyWater)
                         continue;
@@ -446,6 +446,7 @@ namespace ACE.Server.Managers
                 sb.Append(PropertyManager.GetBool("acx_invasions_enabled").Item ? "" : " Invasions are off (acx_invasions_enabled).");
                 if (phase == Phase.Idle)
                     sb.Append($" Next invasion roll in {Minutes(nextInvasion)}.");
+                sb.Append($" Cover check: {AcxHordes.CoveredRejects} spots rejected, {AcxHordes.CoveredPasses} passed.");
             }
             return sb.ToString();
         }
