@@ -491,7 +491,9 @@ namespace ACE.Server.WorldObjects
 
             var numItemsDropped = IsPKDeath(corpse.KillerId) ? GetNumItemsDropped(corpse) : 0;   // Project ACX: no item drops to monsters
 
-            var numCoinsDropped = GetNumCoinsDropped();
+            // Project ACX: a pure no-drop server: a death to a monster drops no pyreals either (JJ 2026-12-12: "the pyreal drops were
+            // left overs from tombstones"); only rares drop (GetSlipperyItems). PK deaths keep retail's pyreal drop.
+            var numCoinsDropped = IsPKDeath(corpse.KillerId) ? GetNumCoinsDropped() : 0;
 
             var level = Level ?? 1;
             var canDropWielded = level >= 35;
