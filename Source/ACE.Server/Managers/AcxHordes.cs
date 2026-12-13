@@ -643,6 +643,7 @@ namespace ACE.Server.Managers
 
         private static void End()
         {
+            lastSeen.Clear();
             Release();
             warlord = null;
             horde = null;
@@ -688,6 +689,35 @@ namespace ACE.Server.Managers
 
         private static string Article(string name) => "AEIOUaeiou".IndexOf(name[0]) >= 0 ? "an" : "a";
 
+        /// <summary>
+        /// A horde monster that rolled a spell stops to cast once in range, and casting needs a clear line to the target; in a
+        /// packed horde other bodies block it, so it stood frozen in its fight stance (JJ 2026-12-12: "standers", only in the
+        /// hordes whose monsters cast). One that hasn't moved or attacked for a heartbeat (~5 s) while out of melee reach drops
+        /// the spell and closes in for melee.
+        /// </summary>
+        private static void UnstickCaster(Creature creature)
+        {
+            var key = creature.Guid.Full;
+            var here = creature.Location.ToGlobal();
+            var moved = !lastSeen.TryGetValue(key, out var before) || Vector3.Distance(before, here) > 0.5f;
+            lastSeen[key] = here;
+
+            if (moved || creature.AttackTarget == null || creature.IsDead)
+                return;
+            if (Timers.RunningTime - creature.PrevAttackTime < 5)
+                return;
+            if (creature.AttackTarget.Location == null || creature.Location.DistanceTo(creature.AttackTarget.Location) <= 3)
+                return;
+
+            creature.CurrentAttack = CombatType.Melee;
+            creature.MaxRange = creature.GetMaxRange();
+            creature.IsTurning = false;
+            creature.IsMoving = false;
+            stuckFixes++;
+        }
+
+        private static int stuckFixes;
+
         public static bool IsWarlord(Creature creature) => phase == Phase.Active && creature == warlord;
 
         /// <summary>
@@ -695,10 +725,18 @@ namespace ACE.Server.Managers
         /// one standing still, like an elite invader (monsters otherwise notice players only as those move; JJ 2026-12-12:
         /// "they aren't attacking they are just standing there")
         /// </summary>
+        private static readonly Dictionary<uint, Vector3> lastSeen = new();
+
         public static void OnMemberHeartbeat(Creature creature)
         {
-            if (creature.IsAwake || creature.PhysicsObj == null || creature.Location == null)
+            if (creature.PhysicsObj == null || creature.Location == null)
                 return;
+
+            if (creature.IsAwake)
+            {
+                UnstickCaster(creature);
+                return;
+            }
 
             var range = PropertyManager.GetDouble("acx_invasion_awareness").Item;
             var target = creature.PhysicsObj.ObjMaint.GetKnownPlayersValuesAsPlayer()
@@ -786,7 +824,7 @@ namespace ACE.Server.Managers
         {
             if (phase != Phase.Active)
                 return "No horde is under way.";
-            var sb = new StringBuilder();
+            var sb = new StringBuilder($"Unstuck so far: {stuckFixes}\n");
             var list = new List<Creature> { warlord };
             list.AddRange(slots.Where(s => s.Creature != null && !s.Creature.IsDead).Select(s => s.Creature));
             foreach (var c in list.Where(c => c != null).Take(12))
@@ -794,7 +832,7 @@ namespace ACE.Server.Managers
                 var players = c.PhysicsObj?.ObjMaint.GetKnownPlayersValuesAsPlayer().ToList() ?? new List<Player>();
                 var nearest = players.Where(p => p.Location != null).OrderBy(p => c.Location.DistanceTo(p.Location)).FirstOrDefault();
                 var visibleTargets = c.PhysicsObj?.ObjMaint.GetVisibleTargetsValuesOfTypeCreature().Count ?? -1;
-                sb.Append($"{c.Name}: state {c.MonsterState}, awake {c.IsAwake}, target {c.AttackTarget?.Name ?? "-"}, attackable {c.Attackable}, tolerance {c.Tolerance}, "
+                sb.Append($"{c.Name}: state {c.MonsterState}, awake {c.IsAwake}, attack {c.CurrentAttack?.ToString() ?? "-"}, moving {c.IsMoving}, target {c.AttackTarget?.Name ?? "-"}, attackable {c.Attackable}, tolerance {c.Tolerance}, "
                     + $"physics {(c.PhysicsObj != null)}, landblock {c.CurrentLandblock?.Id.Landblock:X4}, known players {players.Count}, visible targets {visibleTargets}, "
                     + $"nearest {(nearest != null ? $"{nearest.Name} {c.Location.DistanceTo(nearest.Location):0} m" : "-")}, awareness {c.VisualAwarenessRange:0}\n");
             }
