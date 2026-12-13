@@ -660,7 +660,7 @@ namespace ACE.Server.Managers
                 ("acx_horde_flank_distance", new Property<long>(40, "Project ACX: metres from the centre pack to each flanking pack")),
                 ("acx_horde_guard_spread", new Property<long>(12, "Project ACX: the honour guard stands within this many metres of the warlord")),
                 ("acx_horde_spread", new Property<long>(20, "Project ACX: horde monsters stand within this many metres of their wing's centre, packed together (JJ 2026-12-12)")),
-                ("acx_horde_portal_clearance", new Property<long>(35, "Project ACX: horde monsters keep at least this many metres from every portal and lifestone in town, so arrivals are free (JJ 2026-12-12)")),
+                ("acx_horde_portal_clearance", new Property<long>(45, "Project ACX: horde monsters keep at least this many metres from every portal and lifestone in town, so arrivals are free (JJ 2026-12-12)")),
                 ("acx_horde_respawn_seconds", new Property<long>(180, "Project ACX: a fallen horde monster comes back at its spot after this many seconds while the warlord lives (JJ 2026-12-12)")),
                 ("acx_horde_duration_minutes", new Property<long>(60, "Project ACX: a horde whose warlord nobody kills withdraws after this many minutes (JJ: an hour)")),
                 ("acx_horde_marks_multiplier", new Property<long>(2, "Project ACX: a horde warlord's corpse carries this many times acx_invasion_corpse_marks (JJ: double)")),

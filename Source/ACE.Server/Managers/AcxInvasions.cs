@@ -61,6 +61,19 @@ namespace ACE.Server.Managers
             public float DamageScale { get; set; } = 1;
 
             public Position Centre => new Position(Convert.ToUInt32(Cell, 16), X, Y, Z, 0, 0, 0, 1);
+
+            /// <summary>
+            /// Project ACX: where portals, gems and recalls land players in this town (portal destinations from the world
+            /// database, written into towns.json 2026-12-12), kept clear of hordes (JJ: Arwic's spawned "at the drop point")
+            /// </summary>
+            public List<Arrival> Arrivals { get; set; } = new();
+        }
+
+        public class Arrival
+        {
+            public string Cell { get; set; }
+            public float X { get; set; }
+            public float Y { get; set; }
         }
 
         /// <summary>

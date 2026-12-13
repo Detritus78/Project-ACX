@@ -299,6 +299,12 @@ namespace ACE.Server.Managers
                             points.Add(new Vector2(g.X, g.Y));
                         }
                 }
+            // and where players land: portal and recall destinations (towns.json arrivals)
+            foreach (var a in t.Arrivals)
+            {
+                var g = new Position(Convert.ToUInt32(a.Cell, 16), a.X, a.Y, 0, 0, 0, 0, 1).ToGlobal();
+                points.Add(new Vector2(g.X, g.Y));
+            }
             return points;
         }
 

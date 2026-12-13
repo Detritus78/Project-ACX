@@ -23,7 +23,19 @@
    "invaderName": "Mosswart Chief",
    "invaderLevel": 30,
    "healthScale": 0.5,
-   "damageScale": 0.8
+   "damageScale": 0.8,
+   "arrivals": [
+    {
+     "cell": "BB9F0040",
+     "x": 169.4,
+     "y": 168.3
+    },
+    {
+     "cell": "BB9F0030",
+     "x": 122.3,
+     "y": 176.5
+    }
+   ]
   },
   {
    "name": "Holtburg",
@@ -36,7 +48,14 @@
    "invader": 30490,
    "invaderName": "Drudge Robber Baron",
    "invaderLevel": 15,
-   "damageScale": 1.8
+   "damageScale": 1.8,
+   "arrivals": [
+    {
+     "cell": "A9B40019",
+     "x": 84.0,
+     "y": 7.1
+    }
+   ]
   },
   {
    "name": "Sanamar",
@@ -50,7 +69,19 @@
    "invaderName": "Aggressive Penguin",
    "invaderLevel": 8,
    "healthScale": 0.57,
-   "damageScale": 4
+   "damageScale": 4,
+   "arrivals": [
+    {
+     "cell": "33D90015",
+     "x": 59.1,
+     "y": 100.3
+    },
+    {
+     "cell": "33D90009",
+     "x": 44.8,
+     "y": 20.1
+    }
+   ]
   },
   {
    "name": "Shoushi",
@@ -63,7 +94,14 @@
    "invaderName": "Hollow Minion",
    "invaderLevel": 29,
    "healthScale": 0.3,
-   "damageScale": 0.83
+   "damageScale": 0.83,
+   "arrivals": [
+    {
+     "cell": "DA55001D",
+     "x": 84.8,
+     "y": 99.0
+    }
+   ]
   },
   {
    "name": "Yaraq",
@@ -76,7 +114,14 @@
    "invaderName": "Mad Star Marionette",
    "invaderLevel": 26,
    "healthScale": 0.45,
-   "damageScale": 4
+   "damageScale": 4,
+   "arrivals": [
+    {
+     "cell": "7D64000D",
+     "x": 31.9,
+     "y": 104.6
+    }
+   ]
   },
   {
    "name": "Greenspire",
@@ -89,7 +134,19 @@
    "invaderName": "Black Rat",
    "invaderLevel": 15,
    "healthScale": 3.05,
-   "damageScale": 4
+   "damageScale": 4,
+   "arrivals": [
+    {
+     "cell": "2BB5003C",
+     "x": 179.0,
+     "y": 86.6
+    },
+    {
+     "cell": "2BB40028",
+     "x": 110.8,
+     "y": 176.2
+    }
+   ]
   },
   {
    "name": "Lytelthorpe",
@@ -103,7 +160,14 @@
    "invaderName": "Drudge Sneaker",
    "invaderLevel": 8,
    "healthScale": 0.8,
-   "damageScale": 4
+   "damageScale": 4,
+   "arrivals": [
+    {
+     "cell": "C0800007",
+     "x": 11.7,
+     "y": 155.6
+    }
+   ]
   },
   {
    "name": "Rithwic",
@@ -116,7 +180,14 @@
    "invaderName": "Lich",
    "invaderLevel": 20,
    "healthScale": 0.35,
-   "damageScale": 0.85
+   "damageScale": 0.85,
+   "arrivals": [
+    {
+     "cell": "C98C0028",
+     "x": 113.7,
+     "y": 190.3
+    }
+   ]
   },
   {
    "name": "Al-Arqas",
@@ -130,7 +201,14 @@
    "invaderName": "Mosswart Chief",
    "invaderLevel": 30,
    "healthScale": 0.5,
-   "damageScale": 0.8
+   "damageScale": 0.8,
+   "arrivals": [
+    {
+     "cell": "8F58003B",
+     "x": 183.9,
+     "y": 60.2
+    }
+   ]
   },
   {
    "name": "Hebian-to",
@@ -144,7 +222,14 @@
    "invaderName": "Lich",
    "invaderLevel": 20,
    "healthScale": 0.35,
-   "damageScale": 0.85
+   "damageScale": 0.85,
+   "arrivals": [
+    {
+     "cell": "E64E002F",
+     "x": 138.3,
+     "y": 161.9
+    }
+   ]
   },
   {
    "name": "Kryst",
@@ -158,7 +243,14 @@
    "invaderName": "Shadow Lieutenant",
    "invaderLevel": 60,
    "healthScale": 0.28,
-   "damageScale": 3.64
+   "damageScale": 3.64,
+   "arrivals": [
+    {
+     "cell": "E822002A",
+     "x": 132.7,
+     "y": 37.9
+    }
+   ]
   },
   {
    "name": "Nanto",
@@ -172,7 +264,14 @@
    "invaderName": "Mosswart Soul Trapper",
    "invaderLevel": 50,
    "healthScale": 0.25,
-   "damageScale": 4
+   "damageScale": 4,
+   "arrivals": [
+    {
+     "cell": "E63E0022",
+     "x": 97.0,
+     "y": 37.7
+    }
+   ]
   },
   {
    "name": "Samsur",
@@ -186,7 +285,14 @@
    "invaderName": "Drudge Servant",
    "invaderLevel": 15,
    "damageScale": 4,
-   "healthScale": 0.8
+   "healthScale": 0.8,
+   "arrivals": [
+    {
+     "cell": "977B000C",
+     "x": 25.8,
+     "y": 73.9
+    }
+   ]
   },
   {
    "name": "Tufa",
@@ -199,7 +305,14 @@
    "invaderName": "Dread Mu-miyah",
    "invaderLevel": 60,
    "damageScale": 4,
-   "healthScale": 0.37
+   "healthScale": 0.37,
+   "arrivals": [
+    {
+     "cell": "876C0008",
+     "x": 2.0,
+     "y": 186.9
+    }
+   ]
   },
   {
    "name": "Yanshi",
@@ -213,7 +326,14 @@
    "invaderName": "Burun Ruuk Scamp",
    "invaderLevel": 40,
    "healthScale": 0.22,
-   "damageScale": 2.9
+   "damageScale": 2.9,
+   "arrivals": [
+    {
+     "cell": "B46F001E",
+     "x": 75.2,
+     "y": 124.1
+    }
+   ]
   },
   {
    "name": "Bluespire",
@@ -226,7 +346,19 @@
    "invaderName": "Olthoi Servant",
    "invaderLevel": 50,
    "healthScale": 0.48,
-   "damageScale": 2.11
+   "damageScale": 2.11,
+   "arrivals": [
+    {
+     "cell": "21B00017",
+     "x": 48.2,
+     "y": 165.9
+    },
+    {
+     "cell": "21B00016",
+     "x": 55.0,
+     "y": 129.0
+    }
+   ]
   },
   {
    "name": "Redspire",
@@ -239,7 +371,14 @@
    "invaderName": "Ves the Mad",
    "invaderLevel": 80,
    "damageScale": 1.8,
-   "healthScale": 1.8
+   "healthScale": 1.8,
+   "arrivals": [
+    {
+     "cell": "17B2002A",
+     "x": 132.6,
+     "y": 25.8
+    }
+   ]
   },
   {
    "name": "Baishi",
@@ -253,7 +392,14 @@
    "invaderName": "Ember",
    "invaderLevel": 80,
    "damageScale": 3.32,
-   "healthScale": 0.45
+   "healthScale": 0.45,
+   "arrivals": [
+    {
+     "cell": "CE410007",
+     "x": 12.6,
+     "y": 152.8
+    }
+   ]
   },
   {
    "name": "Eastham",
@@ -267,7 +413,19 @@
    "invaderName": "Obsidian Golem",
    "invaderLevel": 60,
    "healthScale": 0.23,
-   "damageScale": 1.94
+   "damageScale": 1.94,
+   "arrivals": [
+    {
+     "cell": "CD95002A",
+     "x": 123.9,
+     "y": 36.2
+    },
+    {
+     "cell": "CE940035",
+     "x": 151.1,
+     "y": 112.6
+    }
+   ]
   },
   {
    "name": "Glenden Wood",
@@ -281,7 +439,24 @@
    "invaderName": "Lich Lord",
    "invaderLevel": 60,
    "healthScale": 0.26,
-   "damageScale": 2.29
+   "damageScale": 2.29,
+   "arrivals": [
+    {
+     "cell": "A0A4001F",
+     "x": 76.1,
+     "y": 158.7
+    },
+    {
+     "cell": "A0A40025",
+     "x": 96.3,
+     "y": 119.8
+    },
+    {
+     "cell": "A0A40017",
+     "x": 69.1,
+     "y": 148.7
+    }
+   ]
   },
   {
    "name": "Khayyaban",
@@ -294,7 +469,14 @@
    "invaderName": "Revenant",
    "invaderLevel": 60,
    "healthScale": 0.16,
-   "damageScale": 1.91
+   "damageScale": 1.91,
+   "arrivals": [
+    {
+     "cell": "9F440012",
+     "x": 90.0,
+     "y": 24.6
+    }
+   ]
   },
   {
    "name": "Lin",
@@ -307,7 +489,14 @@
    "invaderName": "Revenant",
    "invaderLevel": 60,
    "healthScale": 0.16,
-   "damageScale": 1.91
+   "damageScale": 1.91,
+   "arrivals": [
+    {
+     "cell": "DC3C0011",
+     "x": 59.7,
+     "y": 10.8
+    }
+   ]
   },
   {
    "name": "Mayoi",
@@ -321,7 +510,14 @@
    "invaderName": "Inkitan the Crazed",
    "invaderLevel": 100,
    "healthScale": 0.21,
-   "damageScale": 0.43
+   "damageScale": 0.43,
+   "arrivals": [
+    {
+     "cell": "E6320021",
+     "x": 107.4,
+     "y": 10.8
+    }
+   ]
   },
   {
    "name": "Sawato",
@@ -335,7 +531,19 @@
    "invaderName": "Frost",
    "invaderLevel": 80,
    "damageScale": 3.24,
-   "healthScale": 0.47
+   "healthScale": 0.47,
+   "arrivals": [
+    {
+     "cell": "C95A0025",
+     "x": 108.0,
+     "y": 108.0
+    },
+    {
+     "cell": "C95B0001",
+     "x": 14.8,
+     "y": 0.3
+    }
+   ]
   },
   {
    "name": "Tou-Tou",
@@ -348,7 +556,14 @@
    "invaderName": "Opor Niffis",
    "invaderLevel": 61,
    "healthScale": 0.26,
-   "damageScale": 2.28
+   "damageScale": 2.28,
+   "arrivals": [
+    {
+     "cell": "F5590034",
+     "x": 152.6,
+     "y": 80.8
+    }
+   ]
   },
   {
    "name": "Uziz",
@@ -362,7 +577,14 @@
    "invaderName": "Dread Mu-miyah",
    "invaderLevel": 60,
    "damageScale": 4,
-   "healthScale": 0.37
+   "healthScale": 0.37,
+   "arrivals": [
+    {
+     "cell": "A260003C",
+     "x": 182.9,
+     "y": 87.9
+    }
+   ]
   },
   {
    "name": "Xarabydun",
@@ -375,7 +597,14 @@
    "invaderName": "Tumerok South Vanguard Leader",
    "invaderLevel": 100,
    "healthScale": 0.3,
-   "damageScale": 0.7
+   "damageScale": 0.7,
+   "arrivals": [
+    {
+     "cell": "934B0021",
+     "x": 108.3,
+     "y": 6.1
+    }
+   ]
   },
   {
    "name": "Zaikhal",
@@ -388,7 +617,19 @@
    "invaderName": "Impious Lichen High Priest",
    "invaderLevel": 53,
    "healthScale": 0.27,
-   "damageScale": 0.5
+   "damageScale": 0.5,
+   "arrivals": [
+    {
+     "cell": "80900013",
+     "x": 64.9,
+     "y": 55.7
+    },
+    {
+     "cell": "80900006",
+     "x": 12.0,
+     "y": 132.0
+    }
+   ]
   },
   {
    "name": "Al-Jalima",
@@ -402,7 +643,14 @@
    "invaderName": "Martinate Simulacrum",
    "invaderLevel": 50,
    "damageScale": 3.38,
-   "healthScale": 0.44
+   "healthScale": 0.44,
+   "arrivals": [
+    {
+     "cell": "8588002C",
+     "x": 120.4,
+     "y": 95.5
+    }
+   ]
   },
   {
    "name": "Arwic",
@@ -415,7 +663,19 @@
    "invaderName": "Olthoi Noble",
    "invaderLevel": 80,
    "damageScale": 2.83,
-   "healthScale": 0.52
+   "healthScale": 0.52,
+   "arrivals": [
+    {
+     "cell": "C6A9002A",
+     "x": 133.3,
+     "y": 32.3
+    },
+    {
+     "cell": "C6A90009",
+     "x": 46.8,
+     "y": 4.2
+    }
+   ]
   },
   {
    "name": "Westwatch",
@@ -428,7 +688,14 @@
    "invaderName": "Viamontian Mercenary",
    "invaderLevel": 80,
    "healthScale": 0.23,
-   "damageScale": 3.37
+   "damageScale": 3.37,
+   "arrivals": [
+    {
+     "cell": "23DA002C",
+     "x": 139.9,
+     "y": 91.1
+    }
+   ]
   },
   {
    "name": "Freehold",
@@ -441,7 +708,14 @@
    "invaderName": "Foul Moarsman",
    "invaderLevel": 80,
    "healthScale": 1.47,
-   "damageScale": 2.5
+   "damageScale": 2.5,
+   "arrivals": [
+    {
+     "cell": "F224001A",
+     "x": 81.8,
+     "y": 33.0
+    }
+   ]
   },
   {
    "name": "Qalabar",
@@ -455,7 +729,19 @@
    "invaderName": "Skeleton Bone Lord",
    "invaderLevel": 60,
    "healthScale": 0.28,
-   "damageScale": 2.0
+   "damageScale": 2.0,
+   "arrivals": [
+    {
+     "cell": "9722003A",
+     "x": 168.4,
+     "y": 24.6
+    },
+    {
+     "cell": "9722001D",
+     "x": 82.0,
+     "y": 102.0
+    }
+   ]
   },
   {
    "name": "Ahurenga",
@@ -468,7 +754,14 @@
    "invaderName": "Olthoi Warrior",
    "invaderLevel": 115,
    "healthScale": 0.35,
-   "damageScale": 0.57
+   "damageScale": 0.57,
+   "arrivals": [
+    {
+     "cell": "FB90009",
+     "x": 43.0,
+     "y": 8.6
+    }
+   ]
   },
   {
    "name": "Bandit Castle",
@@ -481,7 +774,14 @@
    "invaderName": "Risen Lord",
    "invaderLevel": 100,
    "healthScale": 0.47,
-   "damageScale": 1.72
+   "damageScale": 1.72,
+   "arrivals": [
+    {
+     "cell": "BDD00006",
+     "x": 16.9,
+     "y": 120.5
+    }
+   ]
   },
   {
    "name": "Danby's Outpost",
@@ -494,7 +794,14 @@
    "invaderName": "Cloywer the Unstable",
    "invaderLevel": 115,
    "healthScale": 0.22,
-   "damageScale": 0.45
+   "damageScale": 0.45,
+   "arrivals": [
+    {
+     "cell": "5A9C0004",
+     "x": 23.5,
+     "y": 77.1
+    }
+   ]
   },
   {
    "name": "Dryreach",
@@ -507,7 +814,29 @@
    "invaderName": "Olthoi Noble",
    "invaderLevel": 80,
    "damageScale": 2.83,
-   "healthScale": 0.52
+   "healthScale": 0.52,
+   "arrivals": [
+    {
+     "cell": "DB75000B",
+     "x": 28.0,
+     "y": 72.0
+    },
+    {
+     "cell": "DA750035",
+     "x": 164.0,
+     "y": 99.7
+    },
+    {
+     "cell": "DB740007",
+     "x": 16.7,
+     "y": 164.8
+    },
+    {
+     "cell": "DA75002B",
+     "x": 137.7,
+     "y": 62.1
+    }
+   ]
   },
   {
    "name": "Kara",
@@ -521,7 +850,14 @@
    "invaderName": "Frost",
    "invaderLevel": 80,
    "damageScale": 3.24,
-   "healthScale": 0.47
+   "healthScale": 0.47,
+   "arrivals": [
+    {
+     "cell": "BA170039",
+     "x": 181.2,
+     "y": 3.2
+    }
+   ]
   },
   {
    "name": "Linvak Tukal",
@@ -534,7 +870,14 @@
    "invaderName": "Extas Raider",
    "invaderLevel": 100,
    "healthScale": 0.28,
-   "damageScale": 0.63
+   "damageScale": 0.63,
+   "arrivals": [
+    {
+     "cell": "A21E001A",
+     "x": 83.0,
+     "y": 38.0
+    }
+   ]
   },
   {
    "name": "Neydisa",
@@ -547,7 +890,14 @@
    "invaderName": "Gelidite Lord",
    "invaderLevel": 100,
    "healthScale": 0.16,
-   "damageScale": 0.68
+   "damageScale": 0.68,
+   "arrivals": [
+    {
+     "cell": "95D60033",
+     "x": 146.9,
+     "y": 71.3
+    }
+   ]
   },
   {
    "name": "Plateau",
@@ -561,7 +911,19 @@
    "invaderName": "Nomad Mu-miyah",
    "invaderLevel": 100,
    "healthScale": 0.34,
-   "damageScale": 0.57
+   "damageScale": 0.57,
+   "arrivals": [
+    {
+     "cell": "49B60008",
+     "x": 13.1,
+     "y": 181.2
+    },
+    {
+     "cell": "49B70021",
+     "x": 100.1,
+     "y": 20.8
+    }
+   ]
   },
   {
    "name": "Refuge",
@@ -574,7 +936,14 @@
    "invaderName": "Armored Tusker",
    "invaderLevel": 100,
    "healthScale": 0.58,
-   "damageScale": 1.2
+   "damageScale": 1.2,
+   "arrivals": [
+    {
+     "cell": "F6820033",
+     "x": 145.7,
+     "y": 49.9
+    }
+   ]
   },
   {
    "name": "Silyun",
@@ -588,7 +957,19 @@
    "invaderName": "Whispering Blade Guard",
    "invaderLevel": 115,
    "healthScale": 1.2,
-   "damageScale": 1.2
+   "damageScale": 1.2,
+   "arrivals": [
+    {
+     "cell": "26EC0035",
+     "x": 156.0,
+     "y": 108.0
+    },
+    {
+     "cell": "26EC003D",
+     "x": 175.9,
+     "y": 110.3
+    }
+   ]
   },
   {
    "name": "Timaru",
@@ -602,7 +983,19 @@
    "invaderName": "Mercenary",
    "invaderLevel": 80,
    "healthScale": 1.94,
-   "damageScale": 4
+   "damageScale": 4,
+   "arrivals": [
+    {
+     "cell": "1EB60013",
+     "x": 58.6,
+     "y": 61.1
+    },
+    {
+     "cell": "1DB60016",
+     "x": 71.4,
+     "y": 134.3
+    }
+   ]
   },
   {
    "name": "Beach Fort",
@@ -615,7 +1008,14 @@
    "invaderName": "Despe the Insane",
    "invaderLevel": 160,
    "healthScale": 0.17,
-   "damageScale": 0.4
+   "damageScale": 0.4,
+   "arrivals": [
+    {
+     "cell": "42DE000C",
+     "x": 25.0,
+     "y": 84.5
+    }
+   ]
   },
   {
    "name": "Candeth Keep",
@@ -628,7 +1028,24 @@
    "invaderName": "Mercenary",
    "invaderLevel": 115,
    "damageScale": 4,
-   "healthScale": 0.76
+   "healthScale": 0.76,
+   "arrivals": [
+    {
+     "cell": "2B120029",
+     "x": 120.6,
+     "y": 1.5
+    },
+    {
+     "cell": "2B120019",
+     "x": 89.8,
+     "y": 6.2
+    },
+    {
+     "cell": "2B110028",
+     "x": 110.5,
+     "y": 177.4
+    }
+   ]
   },
   {
    "name": "Fiun",
@@ -641,7 +1058,14 @@
    "invaderName": "Algid Warrior",
    "invaderLevel": 165,
    "healthScale": 0.1,
-   "damageScale": 0.4
+   "damageScale": 0.4,
+   "arrivals": [
+    {
+     "cell": "38F7001B",
+     "x": 91.0,
+     "y": 54.0
+    }
+   ]
   },
   {
    "name": "Fort Tethana",
@@ -655,7 +1079,14 @@
    "invaderName": "Scold",
    "invaderLevel": 135,
    "healthScale": 0.027,
-   "damageScale": 1.8
+   "damageScale": 1.8,
+   "arrivals": [
+    {
+     "cell": "2681001D",
+     "x": 77.7,
+     "y": 108.1
+    }
+   ]
   },
   {
    "name": "Stonehold",
@@ -669,7 +1100,19 @@
    "invaderName": "Sclavus Sentinel",
    "invaderLevel": 225,
    "healthScale": 1.125,
-   "damageScale": 1.44
+   "damageScale": 1.44,
+   "arrivals": [
+    {
+     "cell": "64D5000B",
+     "x": 30.0,
+     "y": 50.0
+    },
+    {
+     "cell": "64D50025",
+     "x": 115.2,
+     "y": 120.0
+    }
+   ]
   },
   {
    "name": "Wai Jhou",
@@ -682,7 +1125,14 @@
    "invaderName": "Spirit of Protection",
    "invaderLevel": 250,
    "healthScale": 0.486,
-   "damageScale": 1.9
+   "damageScale": 1.9,
+   "arrivals": [
+    {
+     "cell": "3F310007",
+     "x": 23.0,
+     "y": 149.6
+    }
+   ]
   },
   {
    "name": "Ayan Baqur",
@@ -696,7 +1146,24 @@
    "invaderName": "Siabot the Deranged",
    "invaderLevel": 160,
    "healthScale": 0.17,
-   "damageScale": 0.4
+   "damageScale": 0.4,
+   "arrivals": [
+    {
+     "cell": "1133001F",
+     "x": 88.1,
+     "y": 166.2
+    },
+    {
+     "cell": "1134001D",
+     "x": 82.0,
+     "y": 105.0
+    },
+    {
+     "cell": "1133001D",
+     "x": 82.9,
+     "y": 118.9
+    }
+   ]
   },
   {
    "name": "Eastwatch",
@@ -709,7 +1176,14 @@
    "invaderName": "Viamontian Tribune",
    "invaderLevel": 135,
    "healthScale": 0.1,
-   "damageScale": 0.44
+   "damageScale": 0.44,
+   "arrivals": [
+    {
+     "cell": "49F00013",
+     "x": 70.0,
+     "y": 70.0
+    }
+   ]
   }
  ]
 }
