@@ -187,8 +187,10 @@ namespace ACE.Server.Managers
             town = t;
             phase = Phase.Warning;
             phaseEnds = DateTime.UtcNow.AddMinutes(minutes);
-            var when = minutes <= 0 ? "It attacks now." : $"You have {minutes} minute{(minutes == 1 ? "" : "s")} to prepare.";
-            Broadcast($"Scouts report a horde of {horde.Name} massing outside {t.Name}. {when}");
+            // no warning by default (JJ 2026-12-12: "set both to no warning. and make an announcement at spawn time"): the attack
+            // line is the only announcement then
+            if (minutes > 0)
+                Broadcast($"Scouts report a horde of {horde.Name} massing outside {t.Name}. You have {minutes} minute{(minutes == 1 ? "" : "s")} to prepare.");
             return true;
         }
 
@@ -270,7 +272,8 @@ namespace ACE.Server.Managers
 
             phase = Phase.Active;
             phaseEnds = DateTime.UtcNow.AddMinutes(PropertyManager.GetLong("acx_horde_duration_minutes").Item);
-            Broadcast($"A horde of {horde.Name} overruns {town.Name}, led by {horde.Warlord.Name}! Kill the warlord to break it. {warlord.Location.GetMapCoordStr()}");
+            // no coordinates (JJ 2026-12-12: "Don't give any coordinates")
+            Broadcast($"A horde of {horde.Name} overruns {town.Name}, led by {Article(horde.Warlord.Name)} {horde.Warlord.Name}! Kill the warlord to stop them.");
         }
 
         private static double RespawnSeconds => Math.Max(10, PropertyManager.GetLong("acx_horde_respawn_seconds").Item);
@@ -313,84 +316,190 @@ namespace ACE.Server.Managers
         private static float Clearance => Math.Max(0, PropertyManager.GetLong("acx_horde_portal_clearance").Item);
 
         /// <summary>
-        /// The horde's ground, a battle line (JJ 2026-12-12: "<horde 30> <horde 19 + boss> <horde 30>", "think like a military
-        /// strike on a town"): a command post of the warlord and his honour guard of acx_horde_centre_size packed within
-        /// acx_horde_guard_spread metres, and two wings of acx_horde_flank_size acx_horde_flank_distance metres out on either
-        /// side, the line facing the nearest portal or lifestone (other angles if there's no room). The centre is the town's, or the nearest open place in town (the inner 40% of its radius,
-        /// then 60%), wanting the full portal clearance first, then less (Tufa: buildings on every ground square at its centre;
-        /// Samsur: a pack formed outside town). Returns every spot; the warlord takes the one nearest clusterCentre.
+        /// The horde's ground, a battle line facing where players arrive (JJ 2026-12-12: "<horde 30> <horde 19 + boss>
+        /// <horde 30>", "think like a military strike on a town"; at Arwic: "a great spot to attack from its the front. You just
+        /// need to back the center group up ... by a lot"). The front line, two wings of acx_horde_flank_size, stands
+        /// acx_horde_portal_clearance metres (or 60, 75) out from the town's main arrival point, acx_horde_flank_distance
+        /// metres to either side; the command post, the warlord and his honour guard of acx_horde_centre_size within
+        /// acx_horde_guard_spread metres, stands acx_horde_command_depth metres further back. Twelve directions are tried,
+        /// away from the arrival point first. Every spot keeps the clearance from every arrival point, portal and lifestone;
+        /// it is never given up (it once was: Arwic's line formed 10 m from the drop). Returns every spot, the guard first;
+        /// clusterCentre is the command post.
         /// </summary>
         private static List<Position> PlanSpots(AcxInvasions.Town t, out Vector3 clusterCentre, out int guardCount)
         {
+            if (!string.Equals(PropertyManager.GetString("acx_horde_formation").Item, "line", StringComparison.OrdinalIgnoreCase))
+                return PlanHub(t, out clusterCentre, out guardCount);
+
             var centreGlobal = t.Centre.ToGlobal();
             var arrivals = ArrivalPoints(t);
-            var centreCount = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_centre_size").Item) + 1;   // + the warlord
+            var guardTotal = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_centre_size").Item) + 1;   // + the warlord
             var flankCount = (int)Math.Max(0, PropertyManager.GetLong("acx_horde_flank_size").Item);
             var flankDistance = (float)Math.Max(10, PropertyManager.GetLong("acx_horde_flank_distance").Item);
+            var depth = (float)Math.Max(0, PropertyManager.GetLong("acx_horde_command_depth").Item);
             var spread = (float)Math.Max(5, PropertyManager.GetLong("acx_horde_spread").Item);
-            var centreSpread = flankCount > 0 ? (float)Math.Max(5, PropertyManager.GetLong("acx_horde_guard_spread").Item) : spread;
-            guardCount = 0;
+            var guardSpread = (float)Math.Max(5, PropertyManager.GetLong("acx_horde_guard_spread").Item);
+            var clearance = Clearance;
 
-            List<Vector3> Candidates(float reach)
-            {
-                var list = new List<Vector3> { centreGlobal };
-                for (var ring = 10f; ring <= reach; ring += 10f)
-                    for (var a = 0; a < 12; a++)
-                    {
-                        var angle = a * MathF.PI / 6;
-                        list.Add(centreGlobal + new Vector3(MathF.Cos(angle) * ring, MathF.Sin(angle) * ring, 0));
-                    }
-                return list;
-            }
+            // the arrival point the attack faces: the one nearest the town's centre (portals and landing spots alike)
+            var centre2 = new Vector2(centreGlobal.X, centreGlobal.Y);
+            var front = arrivals.Count > 0 ? arrivals.OrderBy(a => Vector2.DistanceSquared(a, centre2)).First() : centre2;
+            var away = Vector2.DistanceSquared(centre2, front) > 1 ? MathF.Atan2(centre2.Y - front.Y, centre2.X - front.X) : 0f;
 
             var best = new List<Position>();
             clusterCentre = centreGlobal;
-            foreach (var (share, reach) in new[] { (1f, 0.4f), (0.5f, 0.4f), (0f, 0.4f), (0f, 0.6f) })
+            guardCount = 0;
+            foreach (var gap in new[] { clearance, clearance + 15, clearance + 30 })
             {
-                var clearance = Clearance * share;
-                foreach (var c in Candidates(t.Radius * reach))
+                for (var k = 0; k < 12; k++)
                 {
-                    var centrePack = FindSpots(t, c, arrivals, centreCount, clearance, centreSpread);
-                    if (centrePack.Count < centreCount * 3 / 4)
-                        continue;
-                    if (centrePack.Count > best.Count)
-                    {
-                        best = centrePack;
-                        clusterCentre = c;
-                        guardCount = centrePack.Count;
-                    }
-                    if (flankCount == 0)
-                        return centrePack;
+                    // away from the arrival point first, then swinging either side of it
+                    var angle = away + (k % 2 == 0 ? 1 : -1) * ((k + 1) / 2) * MathF.PI / 6;
+                    var forward = new Vector3(MathF.Cos(angle), MathF.Sin(angle), 0);
+                    var side = new Vector3(-forward.Y, forward.X, 0);
+                    var line = new Vector3(front.X, front.Y, centreGlobal.Z) + forward * gap;
+                    var post = line + forward * depth;
 
-                    // the line of battle faces the nearest arrival point: wings at right angles to it first, then other angles
-                    var facing = 0f;
-                    if (arrivals.Count > 0)
+                    var guards = FindSpots(t, post, arrivals, guardTotal, clearance, guardSpread);
+                    if (guards.Count < guardTotal * 3 / 4)
+                        continue;
+                    var left = flankCount > 0 ? FindSpots(t, line - side * flankDistance, arrivals, flankCount, clearance, spread) : new List<Position>();
+                    var right = flankCount > 0 ? FindSpots(t, line + side * flankDistance, arrivals, flankCount, clearance, spread) : new List<Position>();
+                    var all = guards.Concat(left).Concat(right).ToList();
+                    if (all.Count > best.Count)
                     {
-                        var near = arrivals.OrderBy(a => Vector2.DistanceSquared(a, new Vector2(c.X, c.Y))).First();
-                        facing = MathF.Atan2(near.Y - c.Y, near.X - c.X) + MathF.PI / 2;
+                        best = all;
+                        clusterCentre = post;
+                        guardCount = guards.Count;
                     }
-                    for (var a = 0; a < 6; a++)
+                    if (left.Count >= flankCount * 3 / 4 && right.Count >= flankCount * 3 / 4)
                     {
-                        var angle = facing + a * MathF.PI / 6;
-                        var axis = new Vector3(MathF.Cos(angle), MathF.Sin(angle), 0) * flankDistance;
-                        var left = FindSpots(t, c - axis, arrivals, flankCount, clearance, spread);
-                        var right = FindSpots(t, c + axis, arrivals, flankCount, clearance, spread);
-                        var all = centrePack.Concat(left).Concat(right).ToList();
-                        if (all.Count > best.Count)
-                        {
-                            best = all;
-                            clusterCentre = c;
-                            guardCount = centrePack.Count;
-                        }
-                        if (left.Count >= flankCount * 3 / 4 && right.Count >= flankCount * 3 / 4)
-                        {
-                            guardCount = centrePack.Count;
-                            return all;
-                        }
+                        log.Info($"AcxHordes: {t.Name}: line {gap:0} m from the arrival point, command post {gap + depth:0} m, turned {(angle - away) * 180 / MathF.PI:0} degrees");
+                        return all;
                     }
                 }
             }
+            if (best.Count > 0)
+                log.Info($"AcxHordes: {t.Name}: no full line fits; using the best found, {best.Count} spots");
             return best;
+        }
+
+        /// <summary>
+        /// A hub and spoke (JJ 2026-12-12: "break the generators up into a hub and spoke formation"): the hub is the warlord
+        /// and his honour guard of acx_horde_centre_size within acx_horde_guard_spread metres; acx_horde_spokes spokes of
+        /// acx_horde_flank_size * 2 / spokes monsters each run acx_horde_spoke_length metres out from it, two abreast. The hub
+        /// stands far enough from the town's main arrival point that the nearest spoke tip keeps acx_horde_portal_clearance;
+        /// twelve directions and three distances are tried, away from the arrival point first. Every spot keeps the clearance
+        /// from every arrival point, portal and lifestone.
+        /// </summary>
+        private static List<Position> PlanHub(AcxInvasions.Town t, out Vector3 clusterCentre, out int guardCount)
+        {
+            var centreGlobal = t.Centre.ToGlobal();
+            var arrivals = ArrivalPoints(t);
+            var guardTotal = (int)Math.Max(1, PropertyManager.GetLong("acx_horde_centre_size").Item) + 1;   // + the warlord
+            var spokeTotal = (int)Math.Max(0, PropertyManager.GetLong("acx_horde_flank_size").Item) * 2;
+            var spokes = (int)Math.Clamp(PropertyManager.GetLong("acx_horde_spokes").Item, 1, 12);
+            var length = (float)Math.Max(10, PropertyManager.GetLong("acx_horde_spoke_length").Item);
+            var guardSpread = (float)Math.Max(5, PropertyManager.GetLong("acx_horde_guard_spread").Item);
+            var clearance = Clearance;
+            var perSpoke = spokeTotal / spokes;
+
+            var centre2 = new Vector2(centreGlobal.X, centreGlobal.Y);
+            var front = arrivals.Count > 0 ? arrivals.OrderBy(a => Vector2.DistanceSquared(a, centre2)).First() : centre2;
+            var away = Vector2.DistanceSquared(centre2, front) > 1 ? MathF.Atan2(centre2.Y - front.Y, centre2.X - front.X) : 0f;
+
+            var best = new List<Position>();
+            clusterCentre = centreGlobal;
+            guardCount = 0;
+            foreach (var extra in new[] { 5f, 20f, 35f })
+            {
+                var distance = clearance + length + extra;
+                for (var k = 0; k < 12; k++)
+                {
+                    var angle = away + (k % 2 == 0 ? 1 : -1) * ((k + 1) / 2) * MathF.PI / 6;
+                    var hub = new Vector3(front.X, front.Y, centreGlobal.Z) + new Vector3(MathF.Cos(angle), MathF.Sin(angle), 0) * distance;
+
+                    var guards = FindSpots(t, hub, arrivals, guardTotal, clearance, guardSpread);
+                    if (guards.Count < guardTotal * 3 / 4)
+                        continue;
+
+                    // the spokes, turned so none points straight at the arrival point
+                    var spokeSpots = new List<Position>();
+                    var taken = new List<Vector2>();
+                    for (var sp = 0; sp < spokes; sp++)
+                    {
+                        var spokeAngle = angle + MathF.PI + (sp + 0.5f) * 2 * MathF.PI / spokes;
+                        var dir = new Vector3(MathF.Cos(spokeAngle), MathF.Sin(spokeAngle), 0);
+                        var across = new Vector3(-dir.Y, dir.X, 0);
+                        var placed = 0;
+                        for (var step = 0; placed < perSpoke && step < perSpoke * 2; step++)
+                        {
+                            var along = guardSpread + 4 + step * (length - guardSpread - 4) / Math.Max(1, perSpoke / 2);
+                            var g = hub + dir * along + across * ((step % 2 == 0) ? 1.6f : -1.6f);
+                            var spot = CheckSpot(t, g, arrivals, clearance, taken);
+                            if (spot == null)
+                                continue;
+                            spokeSpots.Add(spot);
+                            taken.Add(new Vector2(g.X, g.Y));
+                            placed++;
+                        }
+                    }
+
+                    // the wedges between the spokes get a looser scatter (JJ: "feel free to fill in between the spokes")
+                    var fill = (int)Math.Max(0, PropertyManager.GetLong("acx_horde_fill").Item);
+                    var fillSpots = new List<Position>();
+                    for (var attempt = 0; attempt < fill * 10 && fillSpots.Count < fill; attempt++)
+                    {
+                        var fa = (float)ThreadSafeRandom.Next(0.0f, 2 * MathF.PI);
+                        var fd = (float)ThreadSafeRandom.Next(guardSpread + 4, length * 0.85f);
+                        var g = hub + new Vector3(MathF.Cos(fa), MathF.Sin(fa), 0) * fd;
+                        var spot = CheckSpot(t, g, arrivals, clearance, taken);
+                        if (spot == null)
+                            continue;
+                        fillSpots.Add(spot);
+                        taken.Add(new Vector2(g.X, g.Y));
+                    }
+
+                    var all = guards.Concat(spokeSpots).Concat(fillSpots).ToList();
+                    if (all.Count > best.Count)
+                    {
+                        best = all;
+                        clusterCentre = hub;
+                        guardCount = guards.Count;
+                    }
+                    if (spokeSpots.Count >= spokeTotal * 3 / 4)
+                    {
+                        log.Info($"AcxHordes: {t.Name}: hub {distance:0} m from the arrival point, turned {(angle - away) * 180 / MathF.PI:0} degrees, {spokeSpots.Count} on the spokes");
+                        return all;
+                    }
+                }
+            }
+            if (best.Count > 0)
+                log.Info($"AcxHordes: {t.Name}: no full hub and spoke fits; using the best found, {best.Count} spots");
+            return best;
+        }
+
+        /// <summary>
+        /// One spawn spot at a global point, or null: outdoors, walkable, no building, not water, the clearance from every
+        /// arrival point, and MinGap from the spots already taken
+        /// </summary>
+        private static Position CheckSpot(AcxInvasions.Town t, Vector3 global, List<Vector2> arrivals, float clearance, List<Vector2> taken)
+        {
+            var g2 = new Vector2(global.X, global.Y);
+            if (arrivals.Any(a => Vector2.Distance(a, g2) < clearance))
+                return null;
+            if (taken.Any(o => Vector2.DistanceSquared(o, g2) < MinGap * MinGap))
+                return null;
+            var pos = t.Centre.FromGlobal(global);
+            if (pos.Indoors)
+                return null;
+            pos.PositionZ = pos.GetTerrainZ();
+            if (!pos.IsWalkable())
+                return null;
+            if (LScape.get_landcell(pos.Cell) is not SortCell cell || cell.has_building() || cell.WaterType == LandDefs.WaterType.EntirelyWater)
+                return null;
+            pos.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitZ, (float)ThreadSafeRandom.Next(0.0f, 2 * MathF.PI));
+            return pos;
         }
 
         /// <summary>
@@ -576,6 +685,8 @@ namespace ACE.Server.Managers
             }
         }
 
+        private static string Article(string name) => "AEIOUaeiou".IndexOf(name[0]) >= 0 ? "an" : "a";
+
         public static bool IsWarlord(Creature creature) => phase == Phase.Active && creature == warlord;
 
         /// <summary>
@@ -605,7 +716,7 @@ namespace ACE.Server.Managers
                 case Phase.Active:
                     var alive = slots.Count(s => s.Creature != null && !s.Creature.IsDead);
                     var health = warlord.Health.MaxValue > 0 ? 100.0 * warlord.Health.Current / warlord.Health.MaxValue : 0;
-                    var text = $"A horde of {horde.Name} holds {town.Name}. {horde.Warlord.Name} leads it from {warlord.Location.GetMapCoordStr()}, {health:0}% health. It withdraws in {Minutes(phaseEnds)}.";
+                    var text = $"A horde of {horde.Name} holds {town.Name}, led by {Article(horde.Warlord.Name)} {horde.Warlord.Name} at {health:0}% health{(admin ? $" ({warlord.Location.GetMapCoordStr()})" : "")}. It withdraws in {Minutes(phaseEnds)}.";
                     if (admin)
                         text += $" {alive}/{slots.Count} horde monsters standing; warlord {warlord.Name}, level {warlord.Level}, health {warlord.Health.Current:N0}/{warlord.Health.MaxValue:N0}.";
                     return text;

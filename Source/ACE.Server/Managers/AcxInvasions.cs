@@ -258,8 +258,9 @@ namespace ACE.Server.Managers
             town = t;
             phase = Phase.Warning;
             phaseEnds = DateTime.UtcNow.AddMinutes(minutes);
-            var when = minutes <= 0 ? "It attacks now." : $"You have {minutes} minute{(minutes == 1 ? "" : "s")} to prepare.";   // JJ 2026-11-14
-            Broadcast($"Scouts report an elite {t.InvaderName} gathering outside {t.Name}. {when}");
+            // no warning by default (JJ 2026-12-12): the attack line is the only announcement then
+            if (minutes > 0)
+                Broadcast($"Scouts report an elite {t.InvaderName} gathering outside {t.Name}. You have {minutes} minute{(minutes == 1 ? "" : "s")} to prepare.");
         }
 
         private static void Attack()
@@ -276,7 +277,7 @@ namespace ACE.Server.Managers
             invader = created;
             phase = Phase.Active;
             phaseEnds = DateTime.UtcNow.AddMinutes(PropertyManager.GetLong("acx_invasion_duration_minutes").Item);
-            Broadcast($"{invader.Name} attacks {town.Name}! {invader.Location.GetMapCoordStr()}");
+            Broadcast($"{invader.Name} attacks {town.Name}!");   // no coordinates (JJ 2026-12-12)
         }
 
         private static Creature Spawn(Town t, out string error)
@@ -423,7 +424,7 @@ namespace ACE.Server.Managers
                     break;
                 case Phase.Active:
                     var health = invader.Health.MaxValue > 0 ? 100.0 * invader.Health.Current / invader.Health.MaxValue : 0;
-                    sb.Append($"{invader.Name} is attacking {town.Name} at {invader.Location.GetMapCoordStr()}, {health:0}% health. It withdraws in {Minutes(phaseEnds)}. {invader.AcxEliteDescription()}");
+                    sb.Append($"{invader.Name} is attacking {town.Name}{(admin ? $" at {invader.Location.GetMapCoordStr()}" : "")}, {health:0}% health. It withdraws in {Minutes(phaseEnds)}. {invader.AcxEliteDescription()}");
                     if (admin)
                         sb.Append($" Health {invader.Health.Current:N0}/{invader.Health.MaxValue:N0}, level {invader.Level}, {invader.XpOverride:N0} XP.");
                     break;
