@@ -646,6 +646,7 @@ namespace ACE.Server.Managers
             DictOf(
                 ("acx_vault_rent_days", new Property<long>(30, "Project ACX: days of rent a Vault Deed or Vault Rent Writ pays for a Haven vault (prices are the items' values at the Vault Keeper)")),
                 ("acx_vault_max_prepaid_days", new Property<long>(180, "Project ACX: how far ahead a Haven vault's rent can be paid")),
+                ("acx_vault_per_ip", new Property<long>(1, "Project ACX: vaults leased from one internet address, all its accounts together (0 = no limit; JJ, from the 2026-12-13 wipe)")),
                 ("acx_vault_per_account", new Property<long>(2, "Project ACX: vaults one account can lease (0 = no limit). 2 since 2026-11-16 (JJ: \"Yes set it to two\"; the ACX Guide tells players they may lease up to two)")),
                 ("acx_vault_item_slots", new Property<long>(102, "Project ACX: item slots in a Haven vault's main compartment (a main pack is 102)")),
                 ("acx_vault_bag_slots", new Property<long>(7, "Project ACX: bag slots in a Haven vault (a character has 7)")),

@@ -368,6 +368,28 @@ namespace ACE.Server.Managers
             if (allowed > 0 && mine.Count >= allowed)
                 return ($"Your account already leases {string.Join(", ", mine.Select(VaultName))}; an account can lease {allowed}.", false);
 
+            // Project ACX: one vault per internet address (JJ 2026-12-10, from the 2026-12-13 wipe): accounts are free, so a
+            // per-account cap stopped nobody. A lease is refused while any account last seen at this address holds one.
+            // Addresses in AllowUnlimitedSessionsFromIPAddresses are exempt (households, by admin choice).
+            var perIp = Setting("acx_vault_per_ip");
+            var address = player.Session?.EndPointC2S?.Address;
+            if (perIp > 0 && address != null && !Common.ConfigManager.Config.Server.Network.AllowUnlimitedSessionsFromIPAddresses.Contains(address.ToString()))
+            {
+                var bytes = address.GetAddressBytes();
+                var sameAddress = AllVaults(vault.CurrentLandblock).Where(v =>
+                {
+                    var owner = Leaseholder(v);
+                    if (owner == null)
+                        return false;
+                    if (owner == account)
+                        return true;
+                    var ip = Database.DatabaseManager.Authentication.GetAccountById((uint)owner.Value)?.LastLoginIP;
+                    return ip != null && ip.AsSpan().SequenceEqual(bytes);
+                }).ToList();
+                if (sameAddress.Count >= perIp)
+                    return ($"{string.Join(", ", sameAddress.Select(VaultName))} is already leased from your connection; one vault per household.", false);
+            }
+
             var days = Setting("acx_vault_rent_days");
             vault.SetProperty(PropertyInt.AcxVaultOwnerAccount, (int)account);
             vault.SetProperty(PropertyString.AcxVaultOwnerName, player.Name);
