@@ -656,7 +656,7 @@ namespace ACE.Server.Managers
                 ("acx_invasion_duration_minutes", new Property<long>(30, "Project ACX: an invader nobody kills leaves after this many minutes")),
                 ("acx_world_characters_per_ip", new Property<long>(3, "Project ACX: characters from one internet address that may be out in the world at once; any number may sit in Concordia (WorldObjects/Player_AcxWorldCap.cs; 0 = no cap)")),
                 ("acx_horde_centre_size", new Property<long>(19, "Project ACX: horde invasions (Managers/AcxHordes.cs): the warlord's honour guard, packed around him at the command post (JJ 2026-12-12: 30 / 19 + boss / 30)")),
-                ("acx_horde_flank_size", new Property<long>(30, "Project ACX: monsters in each of the horde's two flanking packs (0 = no flanks)")),
+                ("acx_horde_flank_size", new Property<long>(22, "Project ACX: monsters in each of a line horde's two wings; a hub horde puts twice this on its spokes (22: 44 on 5 spokes, JJ 2026-12-12: shorter spokes, the rest between them)")),
                 ("acx_horde_flank_distance", new Property<long>(40, "Project ACX: metres from the centre pack to each flanking pack")),
                 ("acx_horde_fill", new Property<long>(35, "Project ACX: monsters scattered between a hub-and-spoke horde's spokes")),
                 ("acx_horde_spokes", new Property<long>(5, "Project ACX: spokes in a hub-and-spoke horde (acx_horde_formation hub)")),
