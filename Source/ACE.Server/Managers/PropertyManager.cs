@@ -776,6 +776,7 @@ namespace ACE.Server.Managers
                 ("acx_elite_damage_mod", new Property<double>(2.0, "Project ACX: elites' melee and missile damage multiplier (ClassicACE: double)")),
                 ("acx_elite_loot_quality", new Property<double>(0.5, "Project ACX: loot quality mod of an elite's drop (ClassicACE's elite_mob_loot_quality; most retail tables use 0, boss tables 0.25)")),
                 ("acx_invasion_awareness", new Property<double>(30, "Project ACX: an idle invader wakes for any player within this many metres, even one standing still")),
+                ("acx_horde_warlord_health", new Property<double>(1.6, "Project ACX: a horde warlord's health multiplier (was 2, the Martinate boost; 1.6 since 2026-12-12)")),
                 ("acx_horde_chance", new Property<double>(0.3, "Project ACX: share of invasion rolls that start a horde instead of an elite (Managers/AcxHordes.cs)")),
                 ("acx_twohanded_crit_bonus", new Property<double>(0.05, "Project ACX: extra critical chance for players attacking with two-handed weapons")),
                 ("cantrip_drop_rate", new Property<double>(1.0, "Scales the chance for cantrips to drop in each tier. Defaults to 1.0, as per end of retail")),
