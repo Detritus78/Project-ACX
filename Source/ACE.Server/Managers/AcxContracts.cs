@@ -481,6 +481,17 @@ namespace ACE.Server.Managers
         /// holding a lead has it replaced (dropping a lead is free). A lead still pays nothing itself and the marker pays each
         /// character once, so sharing can't be farmed. Mules and fellows already holding this same lead aren't asked.
         /// </summary>
+        public static void ShareLead(Player player)
+        {
+            var lead = Load(player).Lead;
+            if (lead == null)
+            {
+                player.SendMessage("You have no lead to share. A Town Crier gives one once your contract slots are full.");
+                return;
+            }
+            ShareLead(player, lead);
+        }
+
         private static void ShareLead(Player player, Contract lead)
         {
             if (player.Fellowship == null)

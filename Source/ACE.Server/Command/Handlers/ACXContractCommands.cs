@@ -48,5 +48,13 @@ namespace ACE.Server.Command.Handlers
         {
             AcxContracts.Share(session.Player, parameters.Length > 0 && int.TryParse(parameters[0], out var n) ? n : 1);
         }
+
+        // Project ACX: "share lead" (JJ 2026-12-13: "It could be /sl share lead")
+        [CommandHandler("sl", AccessLevel.Player, CommandHandlerFlag.RequiresWorld, 0,
+            "Share your lead with your fellowship: each fellow gets a yes/no popup for their own copy. It uses no contract slot.")]
+        public static void HandleShareLead(Session session, params string[] parameters)
+        {
+            AcxContracts.ShareLead(session.Player);
+        }
     }
 }
