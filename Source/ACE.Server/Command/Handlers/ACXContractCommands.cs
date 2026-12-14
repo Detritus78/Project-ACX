@@ -42,7 +42,7 @@ namespace ACE.Server.Command.Handlers
 
         // Project ACX: "share contract" (JJ asked for /cs, but AC:Unreal keeps /cs for Society chat, so it never reaches the server)
         [CommandHandler("sc", AccessLevel.Player, CommandHandlerFlag.RequiresWorld, 0,
-            "Share a contract with your fellowship (the number from /contract's list, the top one if left out): each fellow gets a yes/no popup, and taking it uses one of their contracts for the day.",
+            "Share a contract or your lead with your fellowship (the number from /contract's list, the top one if left out): each fellow gets a yes/no popup. A contract uses one of their contracts for the day; a lead uses none.",
             "[number]")]
         public static void HandleShareContract(Session session, params string[] parameters)
         {

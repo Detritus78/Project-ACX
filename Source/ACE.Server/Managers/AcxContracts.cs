@@ -421,6 +421,11 @@ namespace ACE.Server.Managers
         public static void Share(Player player, int number = 1)
         {
             var state = Load(player);
+            if (state.Lead != null && number == state.Active.Count + 1)
+            {
+                ShareLead(player, state.Lead);
+                return;
+            }
             if (state.Active.Count == 0)
             {
                 player.SendMessage("You have no contract to share.");
@@ -469,6 +474,64 @@ namespace ACE.Server.Managers
 
             player.SendMessage(offered ? "Contract offered." : "Nobody in your fellowship can take that contract.");
         }
+
+        /// <summary>
+        /// /sc on the lead's number (JJ 2026-12-13: "Leads should be sharable in a fellow"): each fellow, at any level, gets a
+        /// yes/no popup for their own copy of the lead (own gem, own 24 hours). It uses no slot, like any lead; one already
+        /// holding a lead has it replaced (dropping a lead is free). A lead still pays nothing itself and the marker pays each
+        /// character once, so sharing can't be farmed. Mules and fellows already holding this same lead aren't asked.
+        /// </summary>
+        private static void ShareLead(Player player, Contract lead)
+        {
+            if (player.Fellowship == null)
+            {
+                player.SendMessage("You're not in a fellowship.");
+                return;
+            }
+            var sharer = player.Guid.Full;
+            var offered = false;
+            foreach (var fellow in player.Fellowship.GetFellowshipMembers().Values.Where(p => p != player && !p.IsAcxMule))
+            {
+                var theirs = Load(fellow).Lead;
+                if (theirs != null && theirs.Landblock == lead.Landblock)
+                    continue;
+                var explored = fellow.QuestManager.HasQuest($"AcxDungeonMarker_{lead.Landblock}");
+                var cost = theirs != null ? $"Taking it replaces your lead to {theirs.Task}." : "It uses no contract slot.";
+                var pay = explored ? "You've explored it already, so its marker won't pay you again." : "It pays nothing itself; the marker pays as usual.";
+                var prompt = $"{player.Name} shares a lead:\n\n{Describe(lead)}\n\n{cost} {pay}\n\nAccept shared lead?";
+                if (fellow.ConfirmationManager.EnqueueSend(new Confirmation_AcxChoice(fellow.Guid, () => AcceptLead(fellow, lead, sharer), () => AnswerLead(sharer, false)), prompt))
+                    offered = true;
+            }
+            player.SendMessage(offered ? "Lead offered." : "Nobody in your fellowship can take that lead.");
+        }
+
+        private static void AcceptLead(Player fellow, Contract shared, uint sharer)
+        {
+            var state = Load(fellow);
+            if (state.Lead != null && state.Lead.Landblock == shared.Landblock)
+                return;
+            var copy = new Contract
+            {
+                Id = Guid.NewGuid().ToString("N")[..8], Landblock = shared.Landblock, Name = shared.Name, Level = shared.Level, Distance = shared.Distance,
+                TargetWcid = shared.TargetWcid, TargetName = shared.TargetName, Needed = shared.Needed, Received = Time.GetUnixTime()
+            };
+            var error = GiveGem(fellow, copy);
+            if (error != null)
+            {
+                fellow.SendMessage(error);
+                AnswerLead(sharer, false);
+                return;
+            }
+            var old = state.Lead;
+            state.Lead = copy;
+            Save(fellow, state);
+            if (old != null)
+                RemoveGem(fellow, old);
+            fellow.SendMessage($"Lead taken, for the next 24 hours: {Describe(copy)}.");
+            AnswerLead(sharer, true);
+        }
+
+        private static void AnswerLead(uint sharer, bool accepted) => PlayerManager.GetOnlinePlayer(sharer)?.SendMessage(accepted ? "Lead accepted." : "Lead rejected.");
 
         /// <summary>
         /// A fellow above the sharer's level range is asked to escort the contract instead of taking a copy
