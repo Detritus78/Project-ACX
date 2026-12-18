@@ -15,6 +15,32 @@ namespace ACE.Server.WorldObjects
     /// </summary>
     public static class ProjectileCollisionHelper
     {
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+
+        /// <summary>
+        /// Project ACX (2026-12-18): an Alchemist's bomb that ends without hitting its target logs why and where. Greenspire's
+        /// Elite Black Rat took no bomb at all (22 of 22 "hit the environment", from flat ground and up close; melee and the
+        /// golem hit it), and the client's line is the same for every way a missile can end: another object touched first,
+        /// the ground or a wall, a start point the thrower can't see, a projectile that didn't enter the world.
+        /// </summary>
+        public static void AcxLogBombMiss(WorldObject proj, string what)
+        {
+            if (proj == null || !AcxBombWcids.IsBomb(proj.WeenieClassId) || proj.ProjectileSource is not Player player)
+                return;
+            var target = proj.ProjectileTarget;
+            var p = proj.PhysicsObj?.Position?.ACEPosition() ?? proj.Location;
+            var t = target?.PhysicsObj?.Position?.ACEPosition() ?? target?.Location;
+            var ground = p != null && !p.Indoors ? $", ground z {p.GetTerrainZ():0.00}" : "";
+            var gap = p != null && t != null
+                ? $"{p.DistanceTo(t):0.00} m from {target.Name} 0x{target.Guid.Full:X8} at {t.ToLOCString()} (dz {p.PositionZ - t.PositionZ:0.00}, its height {target.Height:0.00})"
+                : "no target position";
+            var from = player.Location != null && p != null ? $", {player.Location.DistanceTo(p):0.00} m from the thrower" : "";
+            var flew = proj.AcxBombLaunchedAt != default ? $"after {(DateTime.UtcNow - proj.AcxBombLaunchedAt).TotalSeconds:0.00} s" : "";
+            var v = proj.PhysicsObj?.Velocity;
+            var vel = v != null ? $", velocity ({v.Value.X:0.00}, {v.Value.Y:0.00}, {v.Value.Z:0.00})" : "";
+            log.Info($"[AcxBombMiss] {player.Name}'s {proj.Name}: {what} at {p?.ToLOCString()}{ground}{from} {flew}{vel}; {gap}. Throw: {proj.AcxBombLaunch ?? "?"}");
+        }
+
         public static void OnCollideObject(WorldObject worldObject, WorldObject target)
         {
             if (!worldObject.PhysicsObj.is_active()) return;
@@ -24,6 +50,7 @@ namespace ACE.Server.WorldObjects
             if (worldObject.ProjectileTarget == null || worldObject.ProjectileTarget != target)
             {
                 //Console.WriteLine("Unintended projectile target! (should be " + ProjectileTarget.Guid.Full.ToString("X8") + " - " + ProjectileTarget.Name + ")");
+                worldObject.AcxBombMissReason = $"touched {target.Name} 0x{target.Guid.Full:X8}, not its target";
                 OnCollideEnvironment(worldObject);
                 return;
             }
@@ -162,6 +189,8 @@ namespace ACE.Server.WorldObjects
                 return;
 
             //Console.WriteLine($"Projectile.OnCollideEnvironment({WorldObject.Name} - {WorldObject.Guid})");
+
+            AcxLogBombMiss(worldObject, worldObject.AcxBombMissReason ?? "touched the ground or a wall");
 
             worldObject.CurrentLandblock?.RemoveWorldObject(worldObject.Guid, showError: !worldObject.PhysicsObj.entering_world);
             worldObject.PhysicsObj.set_active(false);

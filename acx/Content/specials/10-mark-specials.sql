@@ -139,9 +139,13 @@ SELECT s.recipe, s.stone, c.target_W_C_I_D, NOW() FROM acx_slayer s JOIN cook_bo
 INSERT INTO cook_book (recipe_Id, source_W_C_I_D, target_W_C_I_D, last_Modified)
 SELECT s.recipe, s.stone, w.class_Id, NOW() FROM acx_slayer s JOIN weenie w ON w.class_Id >= 900000 AND w.type IN (3, 4, 6, 35);
 
--- slayer stones' description
+-- slayer stones' Use text and description (2026-12-18, JJ: "every one of these slayers have the same description": the
+-- Use text (14) came from retail's Mukkir gem, "...give it a Mukkir Slayer effect", on all ten)
+DELETE FROM weenie_properties_string WHERE type = 14 AND object_Id IN (SELECT stone FROM acx_slayer);
 INSERT INTO weenie_properties_string (object_Id, type, value)
-SELECT s.stone, 16, CONCAT('Use it on a looted weapon to let it slay ', s.plural, '. The stone is used up, and a weapon takes only one slayer. Traded for ACX Marks.') FROM acx_slayer s;
+SELECT s.stone, 14, CONCAT('Use this stone on a looted weapon or caster to make it slay ', s.plural, '.') FROM acx_slayer s;
+INSERT INTO weenie_properties_string (object_Id, type, value)
+SELECT s.stone, 16, 'The stone is used up, and a weapon takes only one slayer. Traded for ACX Marks.' FROM acx_slayer s;
 
 -- the Mark Trader sells them all
 DELETE FROM weenie_properties_create_list WHERE object_Id = 45501 AND (weenie_Class_Id BETWEEN 900860 AND 900879

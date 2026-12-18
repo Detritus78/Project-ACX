@@ -226,6 +226,7 @@ namespace ACE.Server.WorldObjects
             var localOrigin = GetProjectileSpawnOrigin(ammo.WeenieClassId, aimLevel);
 
             var velocity = CalculateProjectileVelocity(localOrigin, target, projectileSpeed, out Vector3 origin, out Quaternion orientation);
+            var acxLaunchTrace = AcxLastLaunchTrace;   // Project ACX: the solved throw, for the bomb's miss line
 
             //Console.WriteLine($"Velocity: {velocity}");
 
@@ -260,6 +261,12 @@ namespace ACE.Server.WorldObjects
                 UpdateVitalDelta(Stamina, -staminaCost);
 
                 var projectile = LaunchProjectile(launcher, ammo, target, origin, orientation, velocity);
+                if (projectile != null && Factories.Tables.Wcids.AcxBombWcids.IsBomb(projectile.WeenieClassId))   // Project ACX: for the miss line
+                {
+                    var tp = target.PhysicsObj?.Position != null ? ACE.Server.Entity.PositionExtensions.ACEPosition(target.PhysicsObj.Position) : null;
+                    projectile.AcxBombLaunch = acxLaunchTrace + (tp != null ? $"; at release the target stood at {tp.ToLOCString()}" : "");
+                    projectile.AcxBombLaunchedAt = DateTime.UtcNow;
+                }
                 UpdateAmmoAfterLaunch(ammo);
             });
 

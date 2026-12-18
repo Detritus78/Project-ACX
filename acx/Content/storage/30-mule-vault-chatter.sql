@@ -22,7 +22,7 @@ INSERT INTO weenie_properties_emote_action (emote_Id, `order`, type, delay, exte
 INSERT INTO weenie_properties_emote (object_Id, category, probability) VALUES (900903, 5, 0.0200);
 INSERT INTO weenie_properties_emote_action (emote_Id, `order`, type, delay, extent, message) VALUES (LAST_INSERT_ID(), 0, 8, 0, 20, 'No, the mules don''t get a say. That''s what makes them mules.');
 INSERT INTO weenie_properties_emote (object_Id, category, probability) VALUES (900903, 5, 0.0225);
-INSERT INTO weenie_properties_emote_action (emote_Id, `order`, type, delay, extent, message) VALUES (LAST_INSERT_ID(), 0, 8, 0, 20, 'See that barrel? Best friend you''ve got. You should visit more.');
+INSERT INTO weenie_properties_emote_action (emote_Id, `order`, type, delay, extent, message) VALUES (LAST_INSERT_ID(), 0, 8, 0, 20, 'See that acid pit? Best friend you''ve got. You should visit more.');
 INSERT INTO weenie_properties_emote (object_Id, category, probability) VALUES (900903, 5, 0.0250);
 INSERT INTO weenie_properties_emote_action (emote_Id, `order`, type, delay, extent, message) VALUES (LAST_INSERT_ID(), 0, 8, 0, 20, 'I asked my last mule what he was thinking about. He''s still working on it.');
 

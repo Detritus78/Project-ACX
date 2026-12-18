@@ -142,6 +142,14 @@ namespace ACE.Server.WorldObjects
             if (!Guid.IsDynamic())
                 return false;
 
+            // Project ACX (2026-12-18): a monster placed by code (an invader, a horde, fished up, /acxspawnat, an admin's /create)
+            // is never saved. Saved, it came back from the shard as a second object while its old physics body stayed in the
+            // world with nothing behind it: missiles stopped on that body and counted as hitting the environment, and the
+            // monster rubber-banded against it (Greenspire's Elite Black Rat took no bomb, 2026-12-18). Generator spawns were
+            // never saved; these are temporary the same way (invaders withdraw, hordes and catches go). Players and pets aside.
+            if (this is Creature && this is not Player)
+                return false;
+
             if (BiotaOriginatedFromOrHasBeenSavedToDatabase())
                 return true;
 

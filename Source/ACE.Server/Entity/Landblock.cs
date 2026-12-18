@@ -819,6 +819,11 @@ namespace ACE.Server.Entity
 
         private bool AddWorldObjectInternal(WorldObject wo)
         {
+            // Project ACX test switch (Preview): no monsters in the world, for bot/patrol tests
+            if (wo is Creature c && wo is not Player && c.IsMonster && wo.WeenieType != WeenieType.CombatPet
+                && PropertyManager.GetBool("acx_no_monsters").Item)
+                return false;
+
             if (LandblockManager.CurrentlyTickingLandblockGroupsMultiThreaded)
             {
                 if (CurrentLandblockGroup != null && CurrentLandblockGroup != LandblockManager.CurrentMultiThreadedTickingLandblockGroup.Value)

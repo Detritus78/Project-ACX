@@ -37,163 +37,165 @@ DELETE c, k FROM landblock_instance_link k JOIN landblock_instance c ON c.guid =
 WHERE k.parent_GUID IN (0x7018A01A, 0x7018A0F6) AND w.type = 62;
 DELETE FROM landblock_instance_link WHERE child_GUID BETWEEN 0x7018AC00 AND 0x7018AC7F;
 DELETE FROM landblock_instance WHERE guid BETWEEN 0x7018AC00 AND 0x7018AC7F;
+-- 2026-12-18 (JJ: "one side to be enlight and the other side to be forget", like the two real temples): the west room is
+-- Forgetfulness, the east room Enlightenment, all 37 skills in each, the same order on the same columns in both rooms
+-- (clockwise from the northwest corner: weapons, fighting styles, defenses, body and allegiance, magic, lore and
+-- awareness, tinkering, crafts; the rooms are the same shape 70 m apart). Each gem stands on a column (the DAT's
+-- 02000E64; the 6 middle ones keep the attribute gems), on the shelf on the column's face toward the room (JJ: "a flat
+-- edge facing the room, a shelf, where they should sit"): flat at 2.0 m, 0.45-0.55 m out along the column's own -y axis
+-- and about 0.6 m wide; the gem's collision ball (r 0.10, from the gem's origin up) 0.54 m out, clear of the face behind,
+-- its mesh (0.18 m under the origin) resting on the shelf at origin z 2.19. Over the tip (3.0, 3.15 m) they didn't spawn
+-- at all; overlapping the slanted top, the server pushed them aside. 37 skills on 36 columns: Fletching shares
+-- Missile Weapons' shelf, side by side (JJ: "put the fletching beside the missile weapon one"); Lockpick has the last one. Each gem is linked to its own room's generator.
 INSERT INTO landblock_instance (guid, weenie_Class_Id, obj_Cell_Id, origin_X, origin_Y, origin_Z, angles_W, angles_X, angles_Y, angles_Z, is_Link_Child) VALUES
-    -- west room, northwest corner: weapons
-    (0x7018AC00, 22318, 0x018A021D, 57.2, -85.95, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Light Weapons Gem of Forgetfulness
-    (0x7018AC01, 22353, 0x018A021D, 58, -85.95, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Light Weapons Gem of Enlightenment
-    (0x7018AC02, 22345, 0x018A021D, 59.8, -85.95, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Heavy Weapons Gem of Forgetfulness
-    (0x7018AC03, 22380, 0x018A021D, 60.6, -85.95, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Heavy Weapons Gem of Enlightenment
-    (0x7018AC04, 22324, 0x018A021D, 62.4, -85.95, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Finesse Weapons Gem of Forgetfulness
-    (0x7018AC05, 22359, 0x018A021D, 63.2, -85.95, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Finesse Weapons Gem of Enlightenment
-    (0x7018AC06, 41739, 0x018A021D, 55.95, -87.2, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Two Handed Combat Gem of Forgetfulness
-    (0x7018AC07, 41740, 0x018A021D, 55.95, -88, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Two Handed Combat Gem of Enlightenment
-    (0x7018AC08, 22319, 0x018A021D, 55.95, -89.8, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Missile Weapons Gem of Forgetfulness
-    (0x7018AC09, 22354, 0x018A021D, 55.95, -90.6, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Missile Weapons Gem of Enlightenment
-    -- west room, northeast corner: fighting styles
-    (0x7018AC0A, 45376, 0x018A023B, 92.8, -85.95, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Dual Wield Gem of Forgetfulness
-    (0x7018AC0B, 45381, 0x018A023B, 92, -85.95, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Dual Wield Gem of Enlightenment
-    (0x7018AC0C, 45378, 0x018A023B, 90.2, -85.95, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Shield Gem of Forgetfulness
-    (0x7018AC0D, 45383, 0x018A023B, 89.4, -85.95, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Shield Gem of Enlightenment
-    (0x7018AC0E, 45379, 0x018A023B, 87.6, -85.95, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Sneak Attack Gem of Forgetfulness
-    (0x7018AC0F, 45384, 0x018A023B, 86.8, -85.95, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Sneak Attack Gem of Enlightenment
-    (0x7018AC10, 45375, 0x018A023B, 94.05, -87.2, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Dirty Fighting Gem of Forgetfulness
-    (0x7018AC11, 45380, 0x018A023B, 94.05, -88, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Dirty Fighting Gem of Enlightenment
-    (0x7018AC12, 45377, 0x018A023B, 94.05, -89.8, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Recklessness Gem of Forgetfulness
-    (0x7018AC13, 45382, 0x018A023B, 94.05, -90.6, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Recklessness Gem of Enlightenment
-    -- west room, southwest corner: defenses
-    (0x7018AC14, 22339, 0x018A0222, 57.2, -124.05, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Melee Defense Gem of Forgetfulness
-    (0x7018AC15, 22374, 0x018A0222, 58, -124.05, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Melee Defense Gem of Enlightenment
-    (0x7018AC16, 22340, 0x018A0222, 59.8, -124.05, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Missile Defense Gem of Forgetfulness
-    (0x7018AC17, 22375, 0x018A0222, 60.6, -124.05, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Missile Defense Gem of Enlightenment
-    (0x7018AC18, 22336, 0x018A0222, 55.95, -122.8, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Magic Defense Gem of Forgetfulness
-    (0x7018AC19, 22371, 0x018A0222, 55.95, -122, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Magic Defense Gem of Enlightenment
-    -- west room, southeast corner: body and allegiance
-    (0x7018AC1A, 22327, 0x018A0241, 92.8, -124.05, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Healing Gem of Forgetfulness
-    (0x7018AC1B, 22362, 0x018A0241, 92, -124.05, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Healing Gem of Enlightenment
-    (0x7018AC1C, 22342, 0x018A0241, 90.2, -124.05, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Run Gem of Forgetfulness
-    (0x7018AC1D, 22377, 0x018A0241, 89.4, -124.05, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Run Gem of Enlightenment
-    (0x7018AC1E, 22330, 0x018A0241, 87.6, -124.05, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Jump Gem of Forgetfulness
-    (0x7018AC1F, 22365, 0x018A0241, 86.8, -124.05, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Jump Gem of Enlightenment
-    (0x7018AC20, 22331, 0x018A0241, 94.05, -122.8, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Leadership Gem of Forgetfulness
-    (0x7018AC21, 22366, 0x018A0241, 94.05, -122, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Leadership Gem of Enlightenment
-    (0x7018AC22, 22334, 0x018A0241, 94.05, -120.2, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Loyalty Gem of Forgetfulness
-    (0x7018AC23, 22369, 0x018A0241, 94.05, -119.4, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Loyalty Gem of Enlightenment
-    -- east room, northwest corner: magic schools
-    (0x7018AC24, 22348, 0x018A028D, 127.2, -85.95, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- War Magic Gem of Forgetfulness
-    (0x7018AC25, 22383, 0x018A028D, 128, -85.95, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- War Magic Gem of Enlightenment
-    (0x7018AC26, 22332, 0x018A028D, 129.8, -85.95, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Life Magic Gem of Forgetfulness
-    (0x7018AC27, 22367, 0x018A028D, 130.6, -85.95, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Life Magic Gem of Enlightenment
-    (0x7018AC28, 22322, 0x018A028D, 132.4, -85.95, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Creature Enchantment Gem of Forgetfulness
-    (0x7018AC29, 22357, 0x018A028D, 133.2, -85.95, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Creature Enchantment Gem of Enlightenment
-    (0x7018AC2A, 22329, 0x018A028D, 125.95, -87.2, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Item Enchantment Gem of Forgetfulness
-    (0x7018AC2B, 22364, 0x018A028D, 125.95, -88, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Item Enchantment Gem of Enlightenment
-    (0x7018AC2C, 43402, 0x018A028D, 125.95, -89.8, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Void Magic Gem of Forgetfulness
-    (0x7018AC2D, 43400, 0x018A028D, 125.95, -90.6, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Void Magic Gem of Enlightenment
-    (0x7018AC2E, 49481, 0x018A028D, 125.95, -92.4, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Summoning Gem of Forgetfulness
-    (0x7018AC2F, 49484, 0x018A028D, 125.95, -93.2, 0.005, -0.233293, 0, 0, -0.972407, 1),   -- Summoning Gem of Enlightenment
-    -- east room, northeast corner: lore and awareness
-    (0x7018AC30, 22338, 0x018A02AB, 162.8, -85.95, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Mana Conversion Gem of Forgetfulness
-    (0x7018AC31, 22373, 0x018A02AB, 162, -85.95, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Mana Conversion Gem of Enlightenment
-    (0x7018AC32, 22316, 0x018A02AB, 160.2, -85.95, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Arcane Lore Gem of Forgetfulness
-    (0x7018AC33, 22351, 0x018A02AB, 159.4, -85.95, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Arcane Lore Gem of Enlightenment
-    (0x7018AC34, 22321, 0x018A02AB, 157.6, -85.95, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Assess Creature Gem of Forgetfulness
-    (0x7018AC35, 22356, 0x018A02AB, 156.8, -85.95, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Assess Creature Gem of Enlightenment
-    (0x7018AC36, 22341, 0x018A02AB, 164.05, -87.2, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Assess Person Gem of Forgetfulness
-    (0x7018AC37, 22376, 0x018A02AB, 164.05, -88, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Assess Person Gem of Enlightenment
-    (0x7018AC38, 22325, 0x018A02AB, 164.05, -89.8, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Deception Gem of Forgetfulness
-    (0x7018AC39, 22360, 0x018A02AB, 164.05, -90.6, 0.005, -0.852558, 0, 0, -0.522632, 1),   -- Deception Gem of Enlightenment
-    -- east room, southwest corner: tinkering
-    (0x7018AC3A, 22317, 0x018A0293, 127.2, -124.05, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Armor Tinkering Gem of Forgetfulness
-    (0x7018AC3B, 22352, 0x018A0293, 128, -124.05, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Armor Tinkering Gem of Enlightenment
-    (0x7018AC3C, 22349, 0x018A0293, 129.8, -124.05, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Weapon Tinkering Gem of Forgetfulness
-    (0x7018AC3D, 22384, 0x018A0293, 130.6, -124.05, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Weapon Tinkering Gem of Enlightenment
-    (0x7018AC3E, 22328, 0x018A0293, 125.95, -122.8, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Item Tinkering Gem of Forgetfulness
-    (0x7018AC3F, 22363, 0x018A0293, 125.95, -122, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Item Tinkering Gem of Enlightenment
-    (0x7018AC40, 22337, 0x018A0293, 125.95, -120.2, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Magic Item Tinkering Gem of Forgetfulness
-    (0x7018AC41, 22372, 0x018A0293, 125.95, -119.4, 0.005, 0.522633, 0, 0, -0.852558, 1),   -- Magic Item Tinkering Gem of Enlightenment
-    -- east room, southeast corner: crafts
-    (0x7018AC42, 22315, 0x018A02B0, 162.8, -124.05, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Alchemy Gem of Forgetfulness
-    (0x7018AC43, 22350, 0x018A02B0, 162, -124.05, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Alchemy Gem of Enlightenment
-    (0x7018AC44, 22320, 0x018A02B0, 160.2, -124.05, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Cooking Gem of Forgetfulness
-    (0x7018AC45, 22355, 0x018A02B0, 159.4, -124.05, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Cooking Gem of Enlightenment
-    (0x7018AC46, 22326, 0x018A02B0, 164.05, -122.8, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Fletching Gem of Forgetfulness
-    (0x7018AC47, 22361, 0x018A02B0, 164.05, -122, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Fletching Gem of Enlightenment
-    (0x7018AC48, 22333, 0x018A02B0, 164.05, -120.2, 0.005, 0.972407, 0, 0, -0.233293, 1),   -- Lockpick Gem of Forgetfulness
-    (0x7018AC49, 22368, 0x018A02B0, 164.05, -119.4, 0.005, 0.972407, 0, 0, -0.233293, 1);   -- Lockpick Gem of Enlightenment
+    (0x7018AC00, 22318, 0x018A021D, 56.16, -93.91, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Light Weapons Gem of Forgetfulness
+    (0x7018AC01, 22353, 0x018A028D, 126.16, -93.91, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Light Weapons Gem of Enlightenment
+    (0x7018AC02, 22345, 0x018A021D, 56.01, -91.94, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Heavy Weapons Gem of Forgetfulness
+    (0x7018AC03, 22380, 0x018A028D, 126.01, -91.94, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Heavy Weapons Gem of Enlightenment
+    (0x7018AC04, 22324, 0x018A021D, 56.04, -89.57, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Finesse Weapons Gem of Forgetfulness
+    (0x7018AC05, 22359, 0x018A028D, 126.04, -89.57, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Finesse Weapons Gem of Enlightenment
+    (0x7018AC06, 41739, 0x018A021D, 56.13, -87.06, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Two Handed Combat Gem of Forgetfulness
+    (0x7018AC07, 41740, 0x018A028D, 126.13, -87.06, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Two Handed Combat Gem of Enlightenment
+    (0x7018AC08, 22319, 0x018A021D, 64.12, -93.80, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Missile Weapons Gem of Forgetfulness
+    (0x7018AC09, 22354, 0x018A028D, 134.12, -93.80, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Missile Weapons Gem of Enlightenment
+    (0x7018AC0A, 45376, 0x018A021D, 57.13, -86.04, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Dual Wield Gem of Forgetfulness
+    (0x7018AC0B, 45381, 0x018A028D, 127.13, -86.04, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Dual Wield Gem of Enlightenment
+    (0x7018AC0C, 45378, 0x018A021D, 59.56, -86.05, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Shield Gem of Forgetfulness
+    (0x7018AC0D, 45383, 0x018A028D, 129.56, -86.05, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Shield Gem of Enlightenment
+    (0x7018AC0E, 45379, 0x018A021D, 62.02, -86.07, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Sneak Attack Gem of Forgetfulness
+    (0x7018AC0F, 45384, 0x018A028D, 132.02, -86.07, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Sneak Attack Gem of Enlightenment
+    (0x7018AC10, 45375, 0x018A021D, 64.06, -86.13, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Dirty Fighting Gem of Forgetfulness
+    (0x7018AC11, 45380, 0x018A028D, 134.06, -86.13, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Dirty Fighting Gem of Enlightenment
+    (0x7018AC12, 45377, 0x018A023B, 86.09, -86.16, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Recklessness Gem of Forgetfulness
+    (0x7018AC13, 45382, 0x018A02AB, 156.09, -86.16, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Recklessness Gem of Enlightenment
+    (0x7018AC14, 22339, 0x018A023B, 88.06, -86.01, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Melee Defense Gem of Forgetfulness
+    (0x7018AC15, 22374, 0x018A02AB, 158.06, -86.01, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Melee Defense Gem of Enlightenment
+    (0x7018AC16, 22340, 0x018A023B, 90.43, -86.04, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Missile Defense Gem of Forgetfulness
+    (0x7018AC17, 22375, 0x018A02AB, 160.43, -86.04, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Missile Defense Gem of Enlightenment
+    (0x7018AC18, 22336, 0x018A023B, 92.94, -86.13, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Magic Defense Gem of Forgetfulness
+    (0x7018AC19, 22371, 0x018A02AB, 162.94, -86.13, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Magic Defense Gem of Enlightenment
+    (0x7018AC1A, 22327, 0x018A023B, 86.05, -93.97, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Healing Gem of Forgetfulness
+    (0x7018AC1B, 22362, 0x018A02AB, 156.05, -93.97, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Healing Gem of Enlightenment
+    (0x7018AC1C, 22342, 0x018A023B, 93.96, -87.13, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Run Gem of Forgetfulness
+    (0x7018AC1D, 22377, 0x018A02AB, 163.96, -87.13, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Run Gem of Enlightenment
+    (0x7018AC1E, 22330, 0x018A023B, 93.95, -89.56, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Jump Gem of Forgetfulness
+    (0x7018AC1F, 22365, 0x018A02AB, 163.95, -89.56, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Jump Gem of Enlightenment
+    (0x7018AC20, 22331, 0x018A023B, 93.93, -92.02, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Leadership Gem of Forgetfulness
+    (0x7018AC21, 22366, 0x018A02AB, 163.93, -92.02, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Leadership Gem of Enlightenment
+    (0x7018AC22, 22334, 0x018A023B, 93.87, -94.06, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Loyalty Gem of Forgetfulness
+    (0x7018AC23, 22369, 0x018A02AB, 163.87, -94.06, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Loyalty Gem of Enlightenment
+    (0x7018AC24, 22348, 0x018A0241, 93.84, -116.09, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- War Magic Gem of Forgetfulness
+    (0x7018AC25, 22383, 0x018A02B0, 163.84, -116.09, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- War Magic Gem of Enlightenment
+    (0x7018AC26, 22332, 0x018A0241, 93.99, -118.06, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Life Magic Gem of Forgetfulness
+    (0x7018AC27, 22367, 0x018A02B0, 163.99, -118.06, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Life Magic Gem of Enlightenment
+    (0x7018AC28, 22322, 0x018A0241, 93.96, -120.43, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Creature Enchantment Gem of Forgetfulness
+    (0x7018AC29, 22357, 0x018A02B0, 163.96, -120.43, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Creature Enchantment Gem of Enlightenment
+    (0x7018AC2A, 22329, 0x018A0241, 93.87, -122.94, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Item Enchantment Gem of Forgetfulness
+    (0x7018AC2B, 22364, 0x018A02B0, 163.87, -122.94, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Item Enchantment Gem of Enlightenment
+    (0x7018AC2C, 43402, 0x018A0241, 86.03, -116.05, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Void Magic Gem of Forgetfulness
+    (0x7018AC2D, 43400, 0x018A02B0, 156.03, -116.05, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Void Magic Gem of Enlightenment
+    (0x7018AC2E, 49481, 0x018A0241, 92.88, -123.95, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Summoning Gem of Forgetfulness
+    (0x7018AC2F, 49484, 0x018A02B0, 162.87, -123.96, 2.19, -0.233293, 0, 0, -0.972407, 1),   -- Summoning Gem of Enlightenment
+    (0x7018AC30, 22338, 0x018A0241, 90.44, -123.95, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Mana Conversion Gem of Forgetfulness
+    (0x7018AC31, 22373, 0x018A02B0, 160.44, -123.95, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Mana Conversion Gem of Enlightenment
+    (0x7018AC32, 22316, 0x018A0241, 87.98, -123.93, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Arcane Lore Gem of Forgetfulness
+    (0x7018AC33, 22351, 0x018A02B0, 157.98, -123.93, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Arcane Lore Gem of Enlightenment
+    (0x7018AC34, 22321, 0x018A0241, 85.94, -123.87, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Assess Creature Gem of Forgetfulness
+    (0x7018AC35, 22356, 0x018A02B0, 155.94, -123.87, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Assess Creature Gem of Enlightenment
+    (0x7018AC36, 22341, 0x018A0222, 63.91, -123.84, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Assess Person Gem of Forgetfulness
+    (0x7018AC37, 22376, 0x018A0293, 133.91, -123.84, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Assess Person Gem of Enlightenment
+    (0x7018AC38, 22325, 0x018A0222, 61.94, -123.99, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Deception Gem of Forgetfulness
+    (0x7018AC39, 22360, 0x018A0293, 131.94, -123.99, 2.19, -0.852558, 0, 0, -0.522632, 1),   -- Deception Gem of Enlightenment
+    (0x7018AC3A, 22317, 0x018A0222, 59.57, -123.96, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Armor Tinkering Gem of Forgetfulness
+    (0x7018AC3B, 22352, 0x018A0293, 129.57, -123.96, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Armor Tinkering Gem of Enlightenment
+    (0x7018AC3C, 22349, 0x018A0222, 57.06, -123.87, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Weapon Tinkering Gem of Forgetfulness
+    (0x7018AC3D, 22384, 0x018A0293, 127.06, -123.87, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Weapon Tinkering Gem of Enlightenment
+    (0x7018AC3E, 22328, 0x018A0222, 63.95, -116.03, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Item Tinkering Gem of Forgetfulness
+    (0x7018AC3F, 22363, 0x018A0293, 133.96, -116.03, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Item Tinkering Gem of Enlightenment
+    (0x7018AC40, 22337, 0x018A0222, 56.04, -122.87, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Magic Item Tinkering Gem of Forgetfulness
+    (0x7018AC41, 22372, 0x018A0293, 126.04, -122.87, 2.19, 0.522633, 0, 0, -0.852558, 1),   -- Magic Item Tinkering Gem of Enlightenment
+    (0x7018AC42, 22315, 0x018A0222, 56.05, -120.44, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Alchemy Gem of Forgetfulness
+    (0x7018AC43, 22350, 0x018A0293, 126.05, -120.44, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Alchemy Gem of Enlightenment
+    (0x7018AC44, 22320, 0x018A0222, 56.07, -117.98, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Cooking Gem of Forgetfulness
+    (0x7018AC45, 22355, 0x018A0293, 126.07, -117.98, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Cooking Gem of Enlightenment
+    (0x7018AC46, 22326, 0x018A021D, 63.82, -94.10, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Fletching Gem of Forgetfulness
+    (0x7018AC47, 22361, 0x018A028D, 133.82, -94.10, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Fletching Gem of Enlightenment
+    (0x7018AC48, 22333, 0x018A0222, 56.13, -115.94, 2.19, 0.972407, 0, 0, -0.233293, 1),   -- Lockpick Gem of Forgetfulness
+    (0x7018AC49, 22368, 0x018A0293, 126.13, -115.94, 2.19, 0.972407, 0, 0, -0.233293, 1);   -- Lockpick Gem of Enlightenment
 INSERT INTO landblock_instance_link (parent_GUID, child_GUID) VALUES
     (0x7018A01A, 0x7018AC00),
-    (0x7018A01A, 0x7018AC01),
+    (0x7018A0F6, 0x7018AC01),
     (0x7018A01A, 0x7018AC02),
-    (0x7018A01A, 0x7018AC03),
+    (0x7018A0F6, 0x7018AC03),
     (0x7018A01A, 0x7018AC04),
-    (0x7018A01A, 0x7018AC05),
+    (0x7018A0F6, 0x7018AC05),
     (0x7018A01A, 0x7018AC06),
-    (0x7018A01A, 0x7018AC07),
+    (0x7018A0F6, 0x7018AC07),
     (0x7018A01A, 0x7018AC08),
-    (0x7018A01A, 0x7018AC09),
+    (0x7018A0F6, 0x7018AC09),
     (0x7018A01A, 0x7018AC0A),
-    (0x7018A01A, 0x7018AC0B),
+    (0x7018A0F6, 0x7018AC0B),
     (0x7018A01A, 0x7018AC0C),
-    (0x7018A01A, 0x7018AC0D),
+    (0x7018A0F6, 0x7018AC0D),
     (0x7018A01A, 0x7018AC0E),
-    (0x7018A01A, 0x7018AC0F),
+    (0x7018A0F6, 0x7018AC0F),
     (0x7018A01A, 0x7018AC10),
-    (0x7018A01A, 0x7018AC11),
+    (0x7018A0F6, 0x7018AC11),
     (0x7018A01A, 0x7018AC12),
-    (0x7018A01A, 0x7018AC13),
+    (0x7018A0F6, 0x7018AC13),
     (0x7018A01A, 0x7018AC14),
-    (0x7018A01A, 0x7018AC15),
+    (0x7018A0F6, 0x7018AC15),
     (0x7018A01A, 0x7018AC16),
-    (0x7018A01A, 0x7018AC17),
+    (0x7018A0F6, 0x7018AC17),
     (0x7018A01A, 0x7018AC18),
-    (0x7018A01A, 0x7018AC19),
+    (0x7018A0F6, 0x7018AC19),
     (0x7018A01A, 0x7018AC1A),
-    (0x7018A01A, 0x7018AC1B),
+    (0x7018A0F6, 0x7018AC1B),
     (0x7018A01A, 0x7018AC1C),
-    (0x7018A01A, 0x7018AC1D),
+    (0x7018A0F6, 0x7018AC1D),
     (0x7018A01A, 0x7018AC1E),
-    (0x7018A01A, 0x7018AC1F),
+    (0x7018A0F6, 0x7018AC1F),
     (0x7018A01A, 0x7018AC20),
-    (0x7018A01A, 0x7018AC21),
+    (0x7018A0F6, 0x7018AC21),
     (0x7018A01A, 0x7018AC22),
-    (0x7018A01A, 0x7018AC23),
-    (0x7018A0F6, 0x7018AC24),
+    (0x7018A0F6, 0x7018AC23),
+    (0x7018A01A, 0x7018AC24),
     (0x7018A0F6, 0x7018AC25),
-    (0x7018A0F6, 0x7018AC26),
+    (0x7018A01A, 0x7018AC26),
     (0x7018A0F6, 0x7018AC27),
-    (0x7018A0F6, 0x7018AC28),
+    (0x7018A01A, 0x7018AC28),
     (0x7018A0F6, 0x7018AC29),
-    (0x7018A0F6, 0x7018AC2A),
+    (0x7018A01A, 0x7018AC2A),
     (0x7018A0F6, 0x7018AC2B),
-    (0x7018A0F6, 0x7018AC2C),
+    (0x7018A01A, 0x7018AC2C),
     (0x7018A0F6, 0x7018AC2D),
-    (0x7018A0F6, 0x7018AC2E),
+    (0x7018A01A, 0x7018AC2E),
     (0x7018A0F6, 0x7018AC2F),
-    (0x7018A0F6, 0x7018AC30),
+    (0x7018A01A, 0x7018AC30),
     (0x7018A0F6, 0x7018AC31),
-    (0x7018A0F6, 0x7018AC32),
+    (0x7018A01A, 0x7018AC32),
     (0x7018A0F6, 0x7018AC33),
-    (0x7018A0F6, 0x7018AC34),
+    (0x7018A01A, 0x7018AC34),
     (0x7018A0F6, 0x7018AC35),
-    (0x7018A0F6, 0x7018AC36),
+    (0x7018A01A, 0x7018AC36),
     (0x7018A0F6, 0x7018AC37),
-    (0x7018A0F6, 0x7018AC38),
+    (0x7018A01A, 0x7018AC38),
     (0x7018A0F6, 0x7018AC39),
-    (0x7018A0F6, 0x7018AC3A),
+    (0x7018A01A, 0x7018AC3A),
     (0x7018A0F6, 0x7018AC3B),
-    (0x7018A0F6, 0x7018AC3C),
+    (0x7018A01A, 0x7018AC3C),
     (0x7018A0F6, 0x7018AC3D),
-    (0x7018A0F6, 0x7018AC3E),
+    (0x7018A01A, 0x7018AC3E),
     (0x7018A0F6, 0x7018AC3F),
-    (0x7018A0F6, 0x7018AC40),
+    (0x7018A01A, 0x7018AC40),
     (0x7018A0F6, 0x7018AC41),
-    (0x7018A0F6, 0x7018AC42),
+    (0x7018A01A, 0x7018AC42),
     (0x7018A0F6, 0x7018AC43),
-    (0x7018A0F6, 0x7018AC44),
+    (0x7018A01A, 0x7018AC44),
     (0x7018A0F6, 0x7018AC45),
-    (0x7018A0F6, 0x7018AC46),
+    (0x7018A01A, 0x7018AC46),
     (0x7018A0F6, 0x7018AC47),
-    (0x7018A0F6, 0x7018AC48),
+    (0x7018A01A, 0x7018AC48),
     (0x7018A0F6, 0x7018AC49);
 
 UPDATE landblock_instance SET weenie_Class_Id = 22942 WHERE guid = 0x7018A099;   -- Gem of Lowering Strength
