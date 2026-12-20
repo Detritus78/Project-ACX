@@ -23,9 +23,12 @@ namespace ACE.Server.WorldObjects
         /// golem hit it), and the client's line is the same for every way a missile can end: another object touched first,
         /// the ground or a wall, a start point the thrower can't see, a projectile that didn't enter the world.
         /// </summary>
+        /// <summary>Project ACX: the [AcxBombMiss] diagnostic is on (acx_bomb_miss_log, off by default).</summary>
+        public static bool AcxBombMissLogOn => PropertyManager.GetBool("acx_bomb_miss_log").Item;
+
         public static void AcxLogBombMiss(WorldObject proj, string what)
         {
-            if (proj == null || !AcxBombWcids.IsBomb(proj.WeenieClassId) || proj.ProjectileSource is not Player player)
+            if (!AcxBombMissLogOn || proj == null || !AcxBombWcids.IsBomb(proj.WeenieClassId) || proj.ProjectileSource is not Player player)
                 return;
             var target = proj.ProjectileTarget;
             var p = proj.PhysicsObj?.Position?.ACEPosition() ?? proj.Location;

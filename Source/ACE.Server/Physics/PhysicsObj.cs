@@ -458,6 +458,7 @@ namespace ACE.Server.Physics
             // Project ACX: an Alchemist's bomb that touches an object during a step-down check isn't counted as hitting it
             if (transition.SpherePath.StepDown && transition.ObjectInfo?.Object is { } acxMoverObj && acxMoverObj.State.HasFlag(PhysicsState.Missile)
                 && acxMoverObj.WeenieObj?.WorldObject is { } acxMover && ACE.Server.Factories.Tables.Wcids.AcxBombWcids.IsBomb(acxMover.WeenieClassId)
+                && ACE.Server.WorldObjects.ProjectileCollisionHelper.AcxBombMissLogOn
                 && acxMover.AcxBombMissReason == null && WeenieObj?.WorldObject != null)
                 acxMover.AcxBombMissReason = $"touched {WeenieObj.WorldObject.Name} 0x{ID:X8} during a step-down check (not counted as a hit)";
 
@@ -2694,7 +2695,7 @@ namespace ACE.Server.Physics
                     if (State.HasFlag(PhysicsState.Inelastic))
                     {
                         if (WeenieObj?.WorldObject is { } acxMover && acxMover.AcxBombMissReason == null
-                            && ACE.Server.Factories.Tables.Wcids.AcxBombWcids.IsBomb(acxMover.WeenieClassId))   // Project ACX: a bomb's miss line
+                            && ACE.Server.Factories.Tables.Wcids.AcxBombWcids.IsBomb(acxMover.WeenieClassId) && ACE.Server.WorldObjects.ProjectileCollisionHelper.AcxBombMissLogOn)   // Project ACX: a bomb's miss line
                             acxMover.AcxBombMissReason = $"stopped by a surface (normal {collisions.CollisionNormal.X:0.00}, {collisions.CollisionNormal.Y:0.00}, {collisions.CollisionNormal.Z:0.00})"
                                 + $", objects touched: {collisions.CollideObject.Count} [{string.Join("; ", collisions.CollideObject.Where(o => o != null).Select(o => $"{o.WeenieObj?.WorldObject?.Name ?? (o.WeenieObj == null ? "no weenie link" : "weenie gone")} 0x{o.ID:X8}{(ReferenceEquals(ServerObjectManager.GetObjectA(o.ID), o) ? " (the live body for its id)" : $" (NOT the live body: that one is {ServerObjectManager.GetObjectA(o.ID)?.WeenieObj?.WorldObject?.Name ?? "missing"}{(ReferenceEquals(WeenieObj?.WorldObject?.ProjectileTarget?.PhysicsObj, ServerObjectManager.GetObjectA(o.ID)) ? ", our target's" : "")})")} setup 0x{o.PartArray?.Setup?._dat?.Id ?? 0:X8} at ({o.Position.Frame.Origin.X:0.00}, {o.Position.Frame.Origin.Y:0.00}, {o.Position.Frame.Origin.Z:0.00}) in 0x{o.Position.ObjCellID:X8}{(o.State.HasFlag(PhysicsState.Static) ? " STATIC" : "")}, radius {o.GetRadius():0.00}"))}]"
                                 + $", environment: {collisions.CollidedWithEnvironment}, cell 0x{CurCell?.ID ?? 0:X8}";
@@ -3357,7 +3358,7 @@ namespace ACE.Server.Physics
             if (obj.State.HasFlag(PhysicsState.ReportCollisionsAsEnvironment))
             {
                 if (State.HasFlag(PhysicsState.Missile) && WeenieObj?.WorldObject is { } acxMover && acxMover.AcxBombMissReason == null
-                    && ACE.Server.Factories.Tables.Wcids.AcxBombWcids.IsBomb(acxMover.WeenieClassId))   // Project ACX: a bomb's miss line
+                    && ACE.Server.Factories.Tables.Wcids.AcxBombWcids.IsBomb(acxMover.WeenieClassId) && ACE.Server.WorldObjects.ProjectileCollisionHelper.AcxBombMissLogOn)   // Project ACX: a bomb's miss line
                     acxMover.AcxBombMissReason = $"touched {obj.WeenieObj?.WorldObject?.Name ?? "an object"} 0x{obj.ID:X8}, which reports collisions as the environment";
                 return report_environment_collision(prev_has_contact);
             }

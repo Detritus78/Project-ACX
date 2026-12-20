@@ -279,7 +279,7 @@ namespace ACE.Server.WorldObjects
 
             var velocity = GetProjectileVelocity(target, startPos, dir, endPos, projectileSpeed, out float time);
             // Project ACX: the solved throw, kept for an Alchemist's bomb that misses (ProjectileCollisionHelper.AcxLogBombMiss)
-            if (this is Player)
+            if (this is Player && ProjectileCollisionHelper.AcxBombMissLogOn)   // only while the bomb miss log is on
                 AcxLastLaunchTrace = $"aimed from ({startPos.X:0.00}, {startPos.Y:0.00}, {startPos.Z:0.00}) at ({endPos.X:0.00}, {endPos.Y:0.00}, {endPos.Z:0.00})"
                 + $" (+{target.Height / GetAimHeight(target):0.00} over its feet, height {target.Height:0.00} / {GetAimHeight(target):0.0}), speed {projectileSpeed:0.0},"
                 + $" velocity ({velocity.X:0.00}, {velocity.Y:0.00}, {velocity.Z:0.00}), flight {time:0.00} s{(crossLandblock ? ", across landblocks (global)" : "")}";

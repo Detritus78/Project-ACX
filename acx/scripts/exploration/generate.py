@@ -127,6 +127,23 @@ ONLY_TARGETS = {
 LEVEL_FIXED = {"536D": 25,    # Nuhmudira's Dungeon: 15-30 before the level-120 bookcase
                "0193": 15}    # Knath Lair: its 80-100 K'naths are behind locked (Lockpick 300) doors
 
+# 2026-12-19 (JJ: Sclavus Keep was a level 20 contract with five level 60s in it; "if they can't do it then they have to
+# abandon and they lose that contract for the day"): the middle monster's level says nothing about a strong minority. Where
+# the strongest group (at least 3 monsters and 5% of the dungeon) is 25 or more levels over it, the dungeon's level is 20
+# under that group, so nobody is sent there more than about 25 levels short of it. Not for the dungeons above: their
+# strong monsters are known to be out of the way (locked doors, quest gates, other wings).
+STRONG_GAP, STRONG_UNDER = 25, 20
+strong = {}   # landblock -> the strongest group's level, where it set the level
+
+def strong_level(c, total):
+    """the highest level that at least 3 monsters and 5% of them reach"""
+    acc = 0.0
+    for m in sorted(c, key=lambda m: -weenies[m][2]):
+        acc += c[m]
+        if acc >= 3 and acc >= total * 0.05:
+            return weenies[m][2]
+    return 0
+
 def level_of(lb_hex, old):
     lb = int(lb_hex, 16)
     if lb_hex.upper() in LEVEL_FIXED:
@@ -140,6 +157,10 @@ def level_of(lb_hex, old):
             if acc >= total / 2:
                 med = weenies[m][2]
                 break
+        top = strong_level(c, total)
+        if lb_hex.upper() not in ONLY_TARGETS and top >= med + STRONG_GAP:
+            med = top - STRONG_UNDER
+            strong[lb_hex.upper()] = top
     else:
         med = min(old, 275)   # no monsters: exploration only
     return max(med, portal_min.get(lb, 0))
@@ -148,7 +169,8 @@ def monsters(lb_hex, level):
     lb = int(lb_hex, 16)
     only = ONLY_TARGETS.get(lb_hex.upper())
     c = counts_of(lb)
-    picks = [(w, n) for w, n in c.items() if n >= 5 and (only is None or weenies[w][1] in only) and level * 0.6 <= weenies[w][2] <= level * 1.6 + 10]
+    most = level + 10 if lb_hex.upper() in strong else level * 1.6 + 10   # the strong group itself is never the target
+    picks = [(w, n) for w, n in c.items() if n >= 5 and (only is None or weenies[w][1] in only) and level * 0.6 <= weenies[w][2] <= most]
     return [{"wcid": w, "name": weenies[w][1], "count": round(n)} for w, n in sorted(picks, key=lambda x: -x[1])[:4]]
 
 if MONSTERS_ONLY:
