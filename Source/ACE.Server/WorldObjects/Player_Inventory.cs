@@ -2125,6 +2125,13 @@ namespace ACE.Server.WorldObjects
             if (allowedWielder != null && (allowedWielder != Guid.Full))
                 return WeenieError.YouDoNotOwnThatItem; // Unsure of the exact message
 
+            // Project ACX: a mule wears any armor, clothing or shield, whatever skill or level it asks for, to try outfits on
+            // (JJ 2026-12-21: "so that you can use your mule to style"). A mule can't fight or cast (Player_AcxMule.cs), so
+            // the requirements guard nothing on it. Heritage armor and another's bonded items stay refused, above.
+            if (IsAcxMule && ((item.ValidLocations & (EquipMask.Clothing | EquipMask.Armor)) != 0
+                || (item.ValidLocations == EquipMask.Shield && item.ItemType == ItemType.Armor)))
+                return WeenieError.None;
+
             var result = CheckWieldRequirement(item.WieldRequirements, item.WieldSkillType, item.WieldDifficulty);
             if (result != WeenieError.None)
                 return result;
