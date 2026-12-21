@@ -97,7 +97,10 @@ namespace ACE.Server.WorldObjects
             {
                 // TODO: change to coalesced CurrentWieldedLocation
                 GetPlacementLocation(item, wieldedLocation, out var placement, out var parentLocation);
-                return EquippedObjects.Values.Where(i => i.ParentLocation != null && i.ParentLocation == parentLocation && i.CurrentWieldedLocation != EquipMask.MissileAmmo).ToList();
+                // Project ACX: the off hand is one slot whether a weapon is held on LeftWeapon or (unarmed) LeftUnarmed
+                bool offHand = parentLocation == ACE.Entity.Enum.ParentLocation.LeftWeapon || parentLocation == ACE.Entity.Enum.ParentLocation.LeftUnarmed;
+                return EquippedObjects.Values.Where(i => i.ParentLocation != null && i.CurrentWieldedLocation != EquipMask.MissileAmmo
+                    && (i.ParentLocation == parentLocation || offHand && (i.ParentLocation == ACE.Entity.Enum.ParentLocation.LeftWeapon || i.ParentLocation == ACE.Entity.Enum.ParentLocation.LeftUnarmed))).ToList();
             }
 
             if (item is Clothing)
@@ -535,7 +538,14 @@ namespace ACE.Server.WorldObjects
                     else
                     {
                         placement = ACE.Entity.Enum.Placement.RightHandNonCombat;
-                        parentLocation = ACE.Entity.Enum.ParentLocation.LeftWeapon;
+                        // Project ACX: an unarmed weapon (claw, katar, cestus, nekode, hand wraps) goes on the body's LeftUnarmed
+                        // holding point (9), which the human setup turns for it; LeftWeapon (8) is turned like the right hand,
+                        // and the claw, whose setup has no frame of its own for a hand, was drawn backwards in every client
+                        // (JJ 2026-12-20: Shade dual-wielding claws, seen on the retail client too). GetEquippedItems takes 8
+                        // and 9 as the one off-hand slot.
+                        parentLocation = item.W_WeaponType == WeaponType.Unarmed
+                            ? ACE.Entity.Enum.ParentLocation.LeftUnarmed
+                            : ACE.Entity.Enum.ParentLocation.LeftWeapon;
                     }
                     break;
 

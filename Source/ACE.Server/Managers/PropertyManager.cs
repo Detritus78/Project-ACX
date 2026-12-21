@@ -783,6 +783,7 @@ namespace ACE.Server.Managers
                 ("acx_invasion_awareness", new Property<double>(30, "Project ACX: an idle invader wakes for any player within this many metres, even one standing still")),
                 ("acx_horde_warlord_health", new Property<double>(1.6, "Project ACX: a horde warlord's health multiplier (was 2, the Martinate boost; 1.6 since 2026-12-12)")),
                 ("acx_horde_chance", new Property<double>(0.3, "Project ACX: share of invasion rolls that start a horde instead of an elite (Managers/AcxHordes.cs)")),
+                ("acx_player_position_interval", new Property<double>(1.0, "Project ACX: seconds between the positions others get of a player who starts, stops or turns (their own client reports those at once, and where they are once a second while running; retail 1). Lower = followers and onlookers see turns sooner, for more packets")),
                 ("acx_twohanded_crit_bonus", new Property<double>(0.05, "Project ACX: extra critical chance for players attacking with two-handed weapons")),
                 ("cantrip_drop_rate", new Property<double>(1.0, "Scales the chance for cantrips to drop in each tier. Defaults to 1.0, as per end of retail")),
                 ("cloak_cooldown_seconds", new Property<double>(5.0, "The number of seconds between possible cloak procs.")),

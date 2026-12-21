@@ -522,7 +522,7 @@ namespace ACE.Server.WorldObjects
                 if (RecordCast.Enabled)
                     RecordCast.Log($"CurPos: {Location.ToLOCString()}");
 
-                if (RequestedLocationBroadcast || DateTime.UtcNow - LastUpdatePosition >= MoveToState_UpdatePosition_Threshold)
+                if (RequestedLocationBroadcast || DateTime.UtcNow - LastUpdatePosition >= TimeSpan.FromSeconds(PropertyManager.GetDouble("acx_player_position_interval").Item))   // Project ACX: was MoveToState_UpdatePosition_Threshold, 1 s
                     SendUpdatePosition();
                 else
                     Session.Network.EnqueueSend(new GameMessageUpdatePosition(this));
