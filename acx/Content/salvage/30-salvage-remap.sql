@@ -1,10 +1,11 @@
 -- Project ACX: salvage that retail left without a use (or used for heritage requirements, which are gone) gets a job.
 --   Yellow Garnet / White Quartz / Green Jade / Amethyst: a weapon's or caster's element becomes fire / cold / acid / lightning
---   Onyx / Tourmaline / White Jade: a weapon's damage type becomes piercing / slashing / bludgeoning
+--   (Onyx / Tourmaline / White Jade changed a weapon's damage type to piercing / slashing / bludgeoning until 2026-12-22,
+--   when JJ removed them: unused again; their recipes 9305-9307 are deleted below and not made)
 --   Turquoise: Arcane Lore requirement -5;  Serpentine: Arcane Lore requirement -10, and the item's mana cost doubles
 --   Tiger Eye: imbues a caster with Elemental Rending (fire, cold, acid and lightning rending; no nether)
 --   Teak / Ebony: a melee weapon's missile / magic defense bonus +1%
--- An item's damage type can be changed once, by any of the seven, and it takes on the look and name of that weapon's
+-- An item's damage type can be changed once, by any of the four, and it takes on the look and name of that weapon's
 -- version with the new type (a battle axe made fire becomes a Flaming Battle Axe; nether loses its smoke and sparks).
 -- The code (Managers/RecipeManager_Acx.cs) picks these recipes by the salvage's material and applies the effects;
 -- the rows here carry the skill, the messages and the requirements. Obsidian, Satin, Oak and Porcelain stay unused.
@@ -29,9 +30,6 @@ INSERT INTO acx_remap VALUES
     (9302, 3848, 28, 1, 0x38001002, 'white quartz', 'You apply the white quartz. The weapon now deals cold damage.', 8),
     (9303, 3848, 28, 1, 0x38001003, 'green jade', 'You apply the green jade. The weapon now deals acid damage.', 32),
     (9304, 3848, 28, 1, 0x38001004, 'amethyst', 'You apply the amethyst. The weapon now deals lightning damage.', 64),
-    (9305, 3848, 28, 1, 0x38001005, 'onyx', 'You apply the onyx. The weapon now deals piercing damage.', 2),
-    (9306, 3848, 28, 1, 0x38001006, 'tourmaline', 'You apply the tourmaline. The weapon now deals slashing damage.', 1),
-    (9307, 3848, 28, 1, 0x38001007, 'white jade', 'You apply the white jade. The weapon now deals bludgeoning damage.', 4),
     (9308, 3848, 18, 1, 0x38001008, 'turquoise', 'You apply the turquoise, lowering the item''s Arcane Lore requirement.', NULL),
     (9309, 3848, 18, 1, 0x38001009, 'serpentine', 'You apply the serpentine, lowering the item''s Arcane Lore requirement at the cost of more mana.', NULL),
     (9310, 4452, 30, 2, 0x3800100A, 'tiger eye', 'You apply the tiger eye, imbuing the implement with Elemental Rending.', NULL),

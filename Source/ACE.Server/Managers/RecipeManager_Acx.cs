@@ -38,9 +38,9 @@ namespace ACE.Server.Managers
             { MaterialType.WhiteQuartz,  (AcxTinker.Cold,           9302, 9314) },
             { MaterialType.GreenJade,    (AcxTinker.Acid,           9303, 9315) },
             { MaterialType.Amethyst,     (AcxTinker.Lightning,      9304, 9316) },
-            { MaterialType.Onyx,         (AcxTinker.Pierce,         9305, 0) },
-            { MaterialType.Tourmaline,   (AcxTinker.Slash,          9306, 0) },
-            { MaterialType.WhiteJade,    (AcxTinker.Bludgeon,       9307, 0) },
+            // Onyx, Tourmaline and White Jade (pierce, slash, bludgeon) are unused again since 2026-12-22 (JJ: "Remove all
+            // three"): a slash/pierce weapon made one physical type swung at full power as pierce, or a blade did bludgeon,
+            // +18% to +96% against Olthoi (/acxsurvival dtype=). AcxTinker keeps their numbers for the data ids.
             { MaterialType.Turquoise,    (AcxTinker.ArcaneLore5,    9308, 0) },
             { MaterialType.Serpentine,   (AcxTinker.ArcaneLore10,   9309, 0) },
             { MaterialType.TigerEye,     (AcxTinker.ElementalRend,  9310, 0) },

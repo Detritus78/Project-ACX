@@ -68,6 +68,9 @@ namespace ACE.Server.Managers
             public string Aetheria = "defense";
             public string Trinket;           // null: each build's own
             public string MeleeKind;         // "Heavy.Schlagers": the melee builds' loot weapon kind (and skill); null: Long Swords
+            public float? PowerLevel;       // power=: the bar every swing goes at; null: 1 (full)
+            public uint? OnlyWeaponWcid;     // wcid=: only that weapon of the melee kind; null: every version
+            public DamageType? MeleeDamageType;   // dtype=bludgeon: the melee weapons changed as White Jade (Onyx, ...) does (RecipeManager_Acx); null: as rolled
             public int LootTier;             // tier=N: the gear of loot tier N at every level (0: the level's)
             public string BombImbue;         // bombimbue=rend|cs|cb|ar: an imbue on the Alchemist's bombs (null: none, as the game allows)
             public bool ThrownShield;        // shield=1: the Alchemist and the thrown build carry a shield (a thrown weapon leaves a hand free)
@@ -338,6 +341,14 @@ namespace ACE.Server.Managers
 
         // the melee builds' weapon kind ("Heavy.Schlagers"); null: Long Swords
         [ThreadStatic] private static string survivalMeleeKind;
+
+        // dtype=: the melee weapons' damage type after a damage-type tinker (JJ 2026-12-21: a multi-strike dagger as rolled
+        // against the same made bludgeon, on Olthoi); null: as rolled
+        [ThreadStatic] private static DamageType? survivalMeleeDamageType;
+
+        // power= and wcid= (JJ 2026-12-21: the plain multi-strike dagger thrusting fast against slashing at full power)
+        [ThreadStatic] private static float? survivalPowerLevel;
+        [ThreadStatic] private static uint? survivalOnlyWeaponWcid;
         private static (Type Table, Skill Skill)? MeleeClass(string kind) => kind?.Split('.')[0].ToLowerInvariant() switch
         {
             "heavy" => (typeof(HeavyWeaponWcids), Skill.HeavyWeapons), "light" => (typeof(LightWeaponWcids), Skill.LightWeapons), "finesse" => (typeof(FinesseWeaponWcids), Skill.FinesseWeapons), _ => null,
@@ -718,8 +729,17 @@ namespace ACE.Server.Managers
             var kindClass = MeleeClass(survivalMeleeKind);
             var swords = ((Factories.Entity.ChanceTable<WeenieClassName>)(kindClass?.Table ?? typeof(HeavyWeaponWcids)).GetField(kindClass != null ? survivalMeleeKind.Split('.')[1] : "LongSwords", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null)).Select(e => (uint)e.result).Distinct();
             foreach (var wcid in swords)
-                if (RollWeaponFull(wcid, tier) is WorldObject sword)
+                if ((survivalOnlyWeaponWcid == null || (uint)wcid == survivalOnlyWeaponWcid) && RollWeaponFull(wcid, tier) is WorldObject sword)
+                {
+                    if (survivalMeleeDamageType is DamageType changed)
+                    {
+                        // what SetAcxDamageType does to the weapon's damage (its look and glow don't fight)
+                        sword.W_DamageType = changed;
+                        if (sword.ResistanceModifierType != null && sword.ResistanceModifierType != DamageType.Undef)
+                            sword.ResistanceModifierType = changed;
+                    }
                     gear.Swords.Add(sword);
+                }
 
             var nodachis = ((Factories.Entity.ChanceTable<WeenieClassName>)typeof(TwoHandedWeaponWcids).GetField("Nodachis", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null)).Select(e => (uint)e.result).Distinct();
             foreach (var wcid in nodachis)
@@ -916,7 +936,7 @@ namespace ACE.Server.Managers
             var mode = b.Style == "melee" ? CombatMode.Melee : b.Style == "missile" ? CombatMode.Missile : CombatMode.Magic;
             SetCombatMode(p, mode);
             p.CurrentMotionState = new Motion(p.GetCombatStance());
-            p.PowerLevel = 1.0f;
+            p.PowerLevel = survivalPowerLevel ?? 1.0f;
             p.AccuracyLevel = 1.0f;
             p.AttackHeight = AttackHeight.Medium;
             p.Health.Current = p.Health.MaxValue;
@@ -2497,6 +2517,9 @@ namespace ACE.Server.Managers
             survivalAetheria = o.Aetheria;
             survivalTrinket = o.Trinket;
             survivalMeleeKind = o.MeleeKind;
+            survivalMeleeDamageType = o.MeleeDamageType;
+            survivalPowerLevel = o.PowerLevel;
+            survivalOnlyWeaponWcid = o.OnlyWeaponWcid;
             survivalLootTier = o.LootTier;
             survivalBombImbue = o.BombImbue;
             var builds = SurvivalBuilds.Where(b => o.Builds.Contains(b.Name)).ToList();
@@ -2726,7 +2749,7 @@ namespace ACE.Server.Managers
             var dir = Path.Combine("Logs", "acxbench");
             Directory.CreateDirectory(dir);
             var stamp = started.ToString("yyyyMMdd-HHmmss");
-            var tag = (o.MeleeKind != null ? $"-{o.MeleeKind}" : "") + (o.Gear > 0 ? $"-gear{o.Gear}" : "") + (o.ArmorSet != null ? $"-{o.ArmorSet}" : "") + (o.Gear >= 2 && o.Aetheria != "defense" ? $"-{o.Aetheria}" : "");
+            var tag = (o.MeleeKind != null ? $"-{o.MeleeKind}" : "") + (o.MeleeDamageType != null ? $"-{o.MeleeDamageType}" : "") + (o.OnlyWeaponWcid != null ? $"-w{o.OnlyWeaponWcid}" : "") + (o.PowerLevel != null ? $"-p{o.PowerLevel:0.##}" : "") + (o.Gear > 0 ? $"-gear{o.Gear}" : "") + (o.ArmorSet != null ? $"-{o.ArmorSet}" : "") + (o.Gear >= 2 && o.Aetheria != "defense" ? $"-{o.Aetheria}" : "");
             var file = Path.Combine(dir, $"acxsurvival-{string.Join("_", o.Levels)}{tag}-{stamp}.csv");
             File.WriteAllText(file, sb.ToString());
             var sheetFile = Path.Combine(dir, $"acxsurvival-builds-{string.Join("_", o.Levels)}{tag}-{stamp}.csv");

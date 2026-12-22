@@ -295,6 +295,20 @@ namespace ACE.Server.Command.Handlers
                     case "wtable":
                         options.MeleeKind = value;   // e.g. Heavy.Schlagers, Light.Daggers, Finesse.Rapiers
                         break;
+                    case "power":   // 0-1: the power bar every swing goes at (1 by default); under 0.33 a slash/pierce weapon thrusts
+                        if (float.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var power))
+                            options.PowerLevel = Math.Clamp(power, 0f, 1f);
+                        break;
+                    case "wcid":   // only this weapon of the wtable= kind (wcid=314: the plain Dagger of Light.Daggers)
+                        if (uint.TryParse(value, out var onlyWcid)) options.OnlyWeaponWcid = onlyWcid;
+                        break;
+                    case "dtype":   // bludgeon | slash | pierce | fire | cold | acid | lightning: the melee weapons' damage type, as the salvage tinkers set it
+                        options.MeleeDamageType = value.ToLowerInvariant() switch
+                        {
+                            "bludgeon" => DamageType.Bludgeon, "slash" => DamageType.Slash, "pierce" => DamageType.Pierce, "fire" => DamageType.Fire,
+                            "cold" or "frost" => DamageType.Cold, "acid" => DamageType.Acid, "lightning" or "electric" => DamageType.Electric, _ => null
+                        };
+                        break;
                     case "bombimbue":   // cs | cb | ar | rend: an imbue on the Alchemist's bombs (none by default, as the game allows)
                         options.BombImbue = value.ToLowerInvariant();
                         break;
