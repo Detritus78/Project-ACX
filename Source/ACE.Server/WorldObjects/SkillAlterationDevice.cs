@@ -86,7 +86,7 @@ namespace ACE.Server.WorldObjects
                 switch (TypeOfAlteration)
                 {
                     case SkillAlterationType.Specialize:
-                        msg += $"specialize your {skill.Skill.ToSentence()} skill and cost {skillBase.UpgradeCostFromTrainedToSpecialized} credits.";
+                        msg += $"specialize your {skill.Skill.ToSentence()} skill and cost {Player.AcxSpecializeCost(skill.Skill, skillBase)} credits.";
                         break;
                     case SkillAlterationType.Lower:
                         msg += $"lower your {skill.Skill.ToSentence()} skill from {(skill.AdvancementClass == SkillAdvancementClass.Specialized ? "specialized to trained" : "trained to untrained")} and refund the skill credits and experience invested in this skill.";
@@ -117,7 +117,7 @@ namespace ACE.Server.WorldObjects
                     }
 
                     // ensure player has enough available skill credits
-                    if (player.AvailableSkillCredits < skillBase.UpgradeCostFromTrainedToSpecialized)
+                    if (player.AvailableSkillCredits < Player.AcxSpecializeCost(skill.Skill, skillBase))   // Project ACX: tinkering's 999 in the DAT
                     {
                         player.Session.Network.EnqueueSend(new GameEventWeenieErrorWithString(player.Session, WeenieErrorWithString.NotEnoughSkillCreditsToSpecialize, skill.Skill.ToSentence()));
                         return false;
@@ -135,7 +135,7 @@ namespace ACE.Server.WorldObjects
                             specializedCost = heritageAdjustedCost.PrimaryCost;
                     }
 
-                    if (GetTotalSpecializedCredits(player) + specializedCost > 70)
+                    if (!Player.AugSpecSkills.Contains(skill.Skill) && GetTotalSpecializedCredits(player) + specializedCost > 70)   // Project ACX: tinkering stays outside the cap
                     {
                         player.Session.Network.EnqueueSend(new GameEventWeenieErrorWithString(player.Session, WeenieErrorWithString.TooManyCreditsInSpecializedSkills, skill.Skill.ToSentence()));
                         return false;
@@ -173,7 +173,7 @@ namespace ACE.Server.WorldObjects
                 // Gem of Enlightenment
                 case SkillAlterationType.Specialize:
 
-                    if (player.SpecializeSkill(skill.Skill, skillBase.UpgradeCostFromTrainedToSpecialized, false))
+                    if (player.SpecializeSkill(skill.Skill, Player.AcxSpecializeCost(skill.Skill, skillBase), false))
                     {
                         var updateSkill = new GameMessagePrivateUpdateSkill(player, skill);
                         var availableSkillCredits = new GameMessagePrivateUpdatePropertyInt(player, PropertyInt.AvailableSkillCredits, player.AvailableSkillCredits ?? 0);
@@ -193,7 +193,7 @@ namespace ACE.Server.WorldObjects
                     {
                         var specializedViaAugmentation = player.IsSkillSpecializedViaAugmentation(skill.Skill, out var playerHasAugmentation) && playerHasAugmentation;
 
-                        if (player.UnspecializeSkill(skill.Skill, skillBase.UpgradeCostFromTrainedToSpecialized))
+                        if (player.UnspecializeSkill(skill.Skill, Player.AcxSpecializeCost(skill.Skill, skillBase)))
                         {
                             var updateSkill = new GameMessagePrivateUpdateSkill(player, skill);
                             var availableSkillCredits = new GameMessagePrivateUpdatePropertyInt(player, PropertyInt.AvailableSkillCredits, player.AvailableSkillCredits ?? 0);

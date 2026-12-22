@@ -651,6 +651,27 @@ namespace ACE.Server.WorldObjects
             return AugSpecSkills.Contains(skill);
         }
 
+        /// <summary>
+        /// Project ACX: the credits a Gem of Enlightenment takes to specialize a trained skill, and what lowering it gives
+        /// back (JJ 2026-12-22, the tinkering gems in Concordia: "we just have to set the cost and refund"). The DAT gives
+        /// the augmentation-only skills (tinkering, Salvaging) a specialized cost of 999, so a gem asked about 995 credits:
+        /// for them it's their trained cost again (Weapon Tinkering 4, as the gem says), and they stay outside the 70-credit
+        /// cap like the augmentation specs. A spec from the augmentation itself still gives no credits back.
+        /// </summary>
+        public static int AcxSpecializeCost(Skill skill, ACE.DatLoader.Entity.SkillBase skillBase) =>
+            AugSpecSkills.Contains(skill) ? skillBase.TrainedCost : skillBase.UpgradeCostFromTrainedToSpecialized;
+
+        /// <summary>Project ACX: the augmentation that specializes an augmentation-only skill, else null</summary>
+        public static PropertyInt? AcxSpecializeAugmentation(Skill skill) => skill switch
+        {
+            Skill.ArmorTinkering => PropertyInt.AugmentationSpecializeArmorTinkering,
+            Skill.ItemTinkering => PropertyInt.AugmentationSpecializeItemTinkering,
+            Skill.MagicItemTinkering => PropertyInt.AugmentationSpecializeMagicItemTinkering,
+            Skill.WeaponTinkering => PropertyInt.AugmentationSpecializeWeaponTinkering,
+            Skill.Salvaging => PropertyInt.AugmentationSpecializeSalvaging,
+            _ => null,
+        };
+
         public override bool GetHeritageBonus(WorldObject weapon)
         {
             if (weapon == null || !weapon.IsMasterable)
@@ -896,7 +917,7 @@ namespace ACE.Server.WorldObjects
                 creatureSkill.AdvancementClass = SkillAdvancementClass.Trained;
                 creatureSkill.InitLevel = 0;
                 if (!skillIsSpecializedViaAugmentation) // Tinkering skills can be unspecialized, but do not refund upgrade cost.
-                    AvailableSkillCredits += skillBase.UpgradeCostFromTrainedToSpecialized;
+                    AvailableSkillCredits += AcxSpecializeCost(creatureSkill.Skill, skillBase);   // Project ACX: a gem's spec gives back what it took
             }
 
             // temple untraining 'always trained' skills:

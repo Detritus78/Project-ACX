@@ -473,6 +473,10 @@ namespace ACE.Server.Command.Handlers
                             case Skill.MagicItemTinkering:
                             case Skill.WeaponTinkering:
                             case Skill.Salvaging:
+                                // Project ACX: specialized with a Gem of Enlightenment rather than the augmentation: its trained
+                                // cost again (Player.AcxSpecializeCost), outside the 70-credit cap
+                                if (Player.AcxSpecializeAugmentation(skill.Key) is PropertyInt aug && (player.GetProperty(aug) ?? 0) == 0)
+                                    used += skillInfo.TrainedCost;
                                 continue;
                         }
 

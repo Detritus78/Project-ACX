@@ -34,7 +34,7 @@ namespace ACE.Server.WorldObjects
                     creatureSkill.AdvancementClass = SkillAdvancementClass.Trained;
                     creatureSkill.InitLevel = 0;
                     if (!viaAugmentation)
-                        AvailableSkillCredits += skillBase.UpgradeCostFromTrainedToSpecialized;
+                        AvailableSkillCredits += AcxSpecializeCost(creatureSkill.Skill, skillBase);   // a gem's tinkering spec: what it took
                 }
 
                 if (untrainable)
