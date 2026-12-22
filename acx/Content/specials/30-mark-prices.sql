@@ -6,6 +6,7 @@
 -- The attuned copies of retail's eternal items (900880-900886) are priced in 20-attuned-goods.sql. Applies last.
 -- 2026-11-25: prices cut to about 1/5-1/10 (JJ: "go with your prices"): the economy log showed about 1 Mark per hour
 -- played, so the old prices took 30-1000 hours.
+-- 2026-12-22: eternal ammo in three grades (JJ): Prismatic 150 -> 50, Greater 150, Deadly 300 (new, 900950-900955).
 -- Preview sells everything for 1 Mark for testing (acx/Experiments/mark-specials-preview-prices.sql). Re-runnable.
 
 DROP TEMPORARY TABLE IF EXISTS acx_mark_price;
@@ -16,9 +17,11 @@ INSERT INTO acx_mark_price VALUES
     (900860, 25, 0),     -- Eternal Concordia Portal Gem
     (900861, 15, 0),     -- Rune of Primary Portal Recall
     (900862, 15, 0),     -- Rune of Secondary Portal Recall
-    (900863, 150, 0),   -- Eternal Arrow
-    (900864, 150, 0),   -- Eternal Quarrel
-    (900865, 150, 0),   -- Eternal Atlatl Dart
+    (900863, 50, 0),    -- Eternal Arrow
+    (900864, 50, 0),    -- Eternal Quarrel
+    (900865, 50, 0),    -- Eternal Atlatl Dart
+    (900950, 150, 0), (900951, 150, 0), (900952, 150, 0),   -- Greater Eternal Arrow / Quarrel / Atlatl Dart
+    (900953, 300, 0), (900954, 300, 0), (900955, 300, 0),   -- Deadly Eternal Arrow / Quarrel / Atlatl Dart
     (900870, 50, 0), (900871, 50, 0), (900872, 50, 0), (900873, 50, 0), (900874, 50, 0),   -- ACX slayer stones (+50%)
     (900875, 50, 0), (900876, 50, 0), (900877, 50, 0), (900878, 50, 0), (900879, 50, 0),
     (30082, 10, 0), (30083, 10, 0), (30085, 10, 0), (30086, 10, 0), (30087, 10, 0),             -- Perennial dyes

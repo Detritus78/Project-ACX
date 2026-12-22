@@ -9,7 +9,7 @@
 --   900885         Rune of Lifestone Recall                 50
 --   900886         Rune of Portal Recall                    75
 -- (JJ's prices from the Mark Trader Prices sheet; kits, charge, lockpick and runes cut 2026-11-25.) ACX's own goods are attuned in place: the Eternal Concordia Portal Gem
--- and the Primary / Secondary Portal Recall runes (900860-900862), Eternal Arrow / Quarrel / Atlatl Dart (900863-900865),
+-- and the Primary / Secondary Portal Recall runes (900860-900862), Eternal Arrow / Quarrel / Atlatl Dart (900863-900865; Greater and Deadly 900950-900955),
 -- the Gold Phials (900712-900720) and the ACX slayer stones (900870-900879). None is bonded.
 -- Still tradable for now: the Eternal Pack, the Salvage Barrel, the Foolproof gems, retail's slayer and skull gems, the
 -- rabbit's foot and the dyes. Attuned = PropertyInt 114, Bonded = 33. Applies after 10-mark-specials.sql. Re-runnable.
@@ -38,10 +38,10 @@ INSERT INTO weenie_properties_spell_book (object_Id, spell, probability) SELECT 
 INSERT INTO weenie_properties_int (object_Id, type, value) SELECT class_Id, 19, price FROM acx_attuned_copy;   -- Value = price in ACX Marks
 
 -- attuned, not bonded: the copies and ACX's own goods
-DELETE FROM weenie_properties_int WHERE type IN (33, 114) AND (object_Id BETWEEN 900880 AND 900886 OR object_Id BETWEEN 900860 AND 900865
+DELETE FROM weenie_properties_int WHERE type IN (33, 114) AND (object_Id BETWEEN 900880 AND 900886 OR object_Id BETWEEN 900860 AND 900865 OR object_Id BETWEEN 900950 AND 900955
     OR object_Id BETWEEN 900712 AND 900720 OR object_Id BETWEEN 900870 AND 900879);
 INSERT INTO weenie_properties_int (object_Id, type, value)
-SELECT class_Id, 114, 1 FROM weenie WHERE class_Id BETWEEN 900880 AND 900886 OR class_Id BETWEEN 900860 AND 900865
+SELECT class_Id, 114, 1 FROM weenie WHERE class_Id BETWEEN 900880 AND 900886 OR class_Id BETWEEN 900860 AND 900865 OR class_Id BETWEEN 900950 AND 900955
     OR class_Id BETWEEN 900712 AND 900720 OR class_Id BETWEEN 900870 AND 900879;
 
 -- the Mark Trader sells the copies instead of the retail rares

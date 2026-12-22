@@ -17,6 +17,9 @@
 --                never used up, 10 s cooldown                                                                    20
 --   900861-2     Rune of Primary / Secondary Portal Recall: the Rune of Portal Recall for the tied portals        10
 --   900863-5     Eternal Arrow / Quarrel / Atlatl Dart: Prismatic ammo (tier 5-6), one item, never used up      20
+--   900950-5     Greater / Deadly Eternal Arrow, Quarrel, Atlatl Dart: the same from Greater and Deadly Prismatic ammo,
+--                with retail's requirements (Deadly: Fletching specialized). JJ 2026-12-22: Prismatic 50, Greater 150,
+--                Deadly 300 (30-mark-prices.sql)
 --   900866       Salvage Barrel: a 120-slot pouch for salvage only, safe on death (Container_AcxPouch): JJ asked for
 --                double a main pack (204), but AC:Unreal handles about 20 rows of 6 (JJ: "6x20 I think is the max")    30
 --   900870-9     Slayer stones: Olthoi, Undead, Tumerok, Golem, Lugian, Virindi, Banderling, Drudge, Mosswart,
@@ -37,7 +40,7 @@ FROM weenie w WHERE w.class_Id BETWEEN 30082 AND 30091 AND w.class_Id <> 30084
   AND NOT EXISTS (SELECT 1 FROM weenie_properties_int p WHERE p.object_Id = w.class_Id AND p.type = 19);
 
 -- new items: copies of a retail weenie
-DELETE FROM weenie WHERE class_Id BETWEEN 900860 AND 900879;
+DELETE FROM weenie WHERE class_Id BETWEEN 900860 AND 900879 OR class_Id BETWEEN 900950 AND 900955;
 DROP TEMPORARY TABLE IF EXISTS acx_special;
 CREATE TEMPORARY TABLE acx_special (class_Id INT UNSIGNED PRIMARY KEY, original INT UNSIGNED, class_Name VARCHAR(100), name VARCHAR(100), price INT, descr TEXT);
 INSERT INTO acx_special VALUES
@@ -47,6 +50,12 @@ INSERT INTO acx_special VALUES
     (900863, 43952, 'acx-eternal-arrow', 'Eternal Arrow', 20, 'An arrow that returns to your quiver: as strong as a Prismatic Arrow, and never used up. Traded for ACX Marks.'),
     (900864, 43958, 'acx-eternal-quarrel', 'Eternal Quarrel', 20, 'A quarrel that returns to your quiver: as strong as a Prismatic Quarrel, and never used up. Traded for ACX Marks.'),
     (900865, 43955, 'acx-eternal-atlatl-dart', 'Eternal Atlatl Dart', 20, 'A dart that returns to your quiver: as strong as a Prismatic Atlatl Dart, and never used up. Traded for ACX Marks.'),
+    (900950, 43942, 'acx-greater-eternal-arrow', 'Greater Eternal Arrow', 150, 'An arrow that returns to your quiver: as strong as a Greater Prismatic Arrow, and never used up. Traded for ACX Marks.'),
+    (900951, 43957, 'acx-greater-eternal-quarrel', 'Greater Eternal Quarrel', 150, 'A quarrel that returns to your quiver: as strong as a Greater Prismatic Quarrel, and never used up. Traded for ACX Marks.'),
+    (900952, 43954, 'acx-greater-eternal-atlatl-dart', 'Greater Eternal Atlatl Dart', 150, 'A dart that returns to your quiver: as strong as a Greater Prismatic Atlatl Dart, and never used up. Traded for ACX Marks.'),
+    (900953, 43951, 'acx-deadly-eternal-arrow', 'Deadly Eternal Arrow', 300, 'An arrow that returns to your quiver: as strong as a Deadly Prismatic Arrow, and never used up. Traded for ACX Marks.'),
+    (900954, 43956, 'acx-deadly-eternal-quarrel', 'Deadly Eternal Quarrel', 300, 'A quarrel that returns to your quiver: as strong as a Deadly Prismatic Quarrel, and never used up. Traded for ACX Marks.'),
+    (900955, 43953, 'acx-deadly-eternal-atlatl-dart', 'Deadly Eternal Atlatl Dart', 300, 'A dart that returns to your quiver: as strong as a Deadly Prismatic Atlatl Dart, and never used up. Traded for ACX Marks.'),
     (900870, 33688, 'acx-slayer-stone-olthoi', 'Olthoi Slayer Stone', 10, NULL),
     (900871, 33688, 'acx-slayer-stone-undead', 'Undead Slayer Stone', 10, NULL),
     (900872, 33688, 'acx-slayer-stone-tumerok', 'Tumerok Slayer Stone', 10, NULL),
@@ -72,9 +81,9 @@ INSERT INTO weenie_properties_spell_book (object_Id, spell, probability) SELECT 
 INSERT INTO weenie_properties_string (object_Id, type, value) SELECT class_Id, 1, name FROM acx_special;
 INSERT INTO weenie_properties_string (object_Id, type, value) SELECT class_Id, 16, descr FROM acx_special WHERE descr IS NOT NULL;
 INSERT INTO weenie_properties_int (object_Id, type, value) SELECT class_Id, 19, price FROM acx_special;              -- Value = price in ACX Marks
-INSERT INTO weenie_properties_int (object_Id, type, value) SELECT class_Id, 11, 1 FROM acx_special WHERE class_Id <= 900865;   -- MaxStackSize: one item, not a stack
-INSERT INTO weenie_properties_int (object_Id, type, value) SELECT class_Id, 12, 1 FROM acx_special WHERE class_Id <= 900865;   -- StackSize
-INSERT INTO weenie_properties_bool (object_Id, type, value) SELECT class_Id, 63, 1 FROM acx_special WHERE class_Id <= 900865;  -- UnlimitedUse: never used up
+INSERT INTO weenie_properties_int (object_Id, type, value) SELECT class_Id, 11, 1 FROM acx_special WHERE class_Id <= 900865 OR class_Id >= 900950;   -- MaxStackSize: one item, not a stack
+INSERT INTO weenie_properties_int (object_Id, type, value) SELECT class_Id, 12, 1 FROM acx_special WHERE class_Id <= 900865 OR class_Id >= 900950;   -- StackSize
+INSERT INTO weenie_properties_bool (object_Id, type, value) SELECT class_Id, 63, 1 FROM acx_special WHERE class_Id <= 900865 OR class_Id >= 900950;  -- UnlimitedUse: never used up
 INSERT INTO weenie_properties_float (object_Id, type, value) VALUES (900860, 167, 10);                                         -- CooldownDuration: 10 s (cooldown group 1000, the Concordia gem's)
 INSERT INTO weenie_properties_d_i_d (object_Id, type, value) VALUES (900861, 28, 48), (900862, 28, 2647);                     -- SpellDID: Primary / Secondary Portal Recall
 INSERT INTO weenie_properties_bool (object_Id, type, value) VALUES (900860, 30014, 1);                                         -- AcxConcordiaRecall: a recall, not retail's portal summon
@@ -148,12 +157,12 @@ INSERT INTO weenie_properties_string (object_Id, type, value)
 SELECT s.stone, 16, 'The stone is used up, and a weapon takes only one slayer. Traded for ACX Marks.' FROM acx_slayer s;
 
 -- the Mark Trader sells them all
-DELETE FROM weenie_properties_create_list WHERE object_Id = 45501 AND (weenie_Class_Id BETWEEN 900860 AND 900879
+DELETE FROM weenie_properties_create_list WHERE object_Id = 45501 AND (weenie_Class_Id BETWEEN 900860 AND 900879 OR weenie_Class_Id BETWEEN 900950 AND 900955
     OR weenie_Class_Id IN (30247, 30248, 30249, 30254, 30253, 30151, 30165) OR weenie_Class_Id BETWEEN 30082 AND 30091);
 INSERT INTO weenie_properties_create_list (object_Id, destination_Type, weenie_Class_Id, stack_Size, palette, shade, try_To_Bond)
-SELECT 45501, 4, class_Id, -1, 0, 0, 0 FROM weenie WHERE class_Id BETWEEN 900860 AND 900879
+SELECT 45501, 4, class_Id, -1, 0, 0, 0 FROM weenie WHERE class_Id BETWEEN 900860 AND 900879 OR class_Id BETWEEN 900950 AND 900955
     OR class_Id IN (30247, 30248, 30249, 30254, 30253, 30151, 30165) OR (class_Id BETWEEN 30082 AND 30091 AND class_Id <> 30084)
-ORDER BY class_Id;
+ORDER BY IF(class_Id BETWEEN 900950 AND 900955, 900865, class_Id), class_Id;   -- the Greater / Deadly ammo right after the Eternal Arrow ones
 
 DROP TEMPORARY TABLE acx_special;
 DROP TEMPORARY TABLE acx_slayer;
