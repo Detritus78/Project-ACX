@@ -1,7 +1,7 @@
 -- Project ACX: salvage that retail left without a use (or used for heritage requirements, which are gone) gets a job.
 --   Yellow Garnet / White Quartz / Green Jade / Amethyst: a weapon's or caster's element becomes fire / cold / acid / lightning
---   (Onyx / Tourmaline / White Jade changed a weapon's damage type to piercing / slashing / bludgeoning until 2026-12-22,
---   when JJ removed them: unused again; their recipes 9305-9307 are deleted below and not made)
+--   Onyx / Tourmaline / White Jade: no use (recipes 9305-9307 are deleted below and not made; the bags read "This item has
+--   no apparent use.", like Satin)
 --   Turquoise: Arcane Lore requirement -5;  Serpentine: Arcane Lore requirement -10, and the item's mana cost doubles
 --   Tiger Eye: imbues a caster with Elemental Rending (fire, cold, acid and lightning rending; no nether)
 --   Teak / Ebony: a melee weapon's missile / magic defense bonus +1%
@@ -133,4 +133,17 @@ ON DUPLICATE KEY UPDATE value = VALUES(value);
 
 INSERT INTO weenie_properties_string (object_Id, type, value)
 SELECT wcid, 14, description FROM acx_remap_bags
+ON DUPLICATE KEY UPDATE value = VALUES(value);
+
+-- Onyx (32), Tourmaline (43) and White Jade (45) bags have no use: retail's unused state, as Satin's (no TargetType, not
+-- usable, "This item has no apparent use."). Bags already in the world: acx/shard-migrations/2026-12-22-unused-salvage-bags.sql
+DROP TEMPORARY TABLE IF EXISTS acx_unused_bags;
+CREATE TEMPORARY TABLE acx_unused_bags AS
+SELECT m.object_Id AS wcid FROM weenie_properties_int m
+JOIN weenie_properties_int it ON it.object_Id = m.object_Id AND it.type = 1 AND it.value = 0x40000000   -- TinkeringMaterial
+WHERE m.type = 131 AND m.value IN (32, 43, 45);
+DELETE FROM weenie_properties_int WHERE type = 94 AND object_Id IN (SELECT wcid FROM acx_unused_bags);
+INSERT INTO weenie_properties_int (object_Id, type, value) SELECT wcid, 16, 1 FROM acx_unused_bags
+ON DUPLICATE KEY UPDATE value = VALUES(value);
+INSERT INTO weenie_properties_string (object_Id, type, value) SELECT wcid, 14, 'This item has no apparent use.' FROM acx_unused_bags
 ON DUPLICATE KEY UPDATE value = VALUES(value);

@@ -3,8 +3,9 @@
 --   4 grey = no tinkering use.
 -- The salvage ACX gave a job (30-salvage-remap.sql, 10-silk-and-protections-on-underclothes.sql) still had its retail
 -- colour (JJ 2026-11-27: "Can make sure we have the right bag colors on the new salvages?"):
---   Yellow Garnet, White Quartz, Green Jade, Amethyst (element; Weapon, or Magic Item on casters), Onyx, Tourmaline,
---   White Jade (damage type), Teak, Ebony (melee defense bonuses), Obsidian (bomb Potency): Weapon, red
+--   Yellow Garnet, White Quartz, Green Jade, Amethyst (element; Weapon, or Magic Item on casters), Teak, Ebony (melee
+--   defense bonuses), Obsidian (bomb Potency): Weapon, red
+--   Onyx, Tourmaline, White Jade (no use): grey
 --   Turquoise, Serpentine (Arcane Lore requirement): Item, yellow
 --   Tiger Eye (Elemental Rending imbue): Magic Item, purple
 --   Silk (armor on underclothes): Armor, blue
@@ -13,8 +14,8 @@
 UPDATE weenie_properties_int p JOIN weenie_properties_string n ON n.object_Id = p.object_Id AND n.type = 1
 SET p.value = CASE n.value
     WHEN 'Salvaged Yellow Garnet' THEN 14 WHEN 'Salvaged White Quartz' THEN 14 WHEN 'Salvaged Green Jade' THEN 14
-    WHEN 'Salvaged Amethyst' THEN 14 WHEN 'Salvaged Onyx' THEN 14 WHEN 'Salvaged Tourmaline' THEN 14
-    WHEN 'Salvaged White Jade' THEN 14 WHEN 'Salvaged Teak' THEN 14 WHEN 'Salvaged Ebony' THEN 14 WHEN 'Salvaged Obsidian' THEN 14
+    WHEN 'Salvaged Amethyst' THEN 14 WHEN 'Salvaged Onyx' THEN 4 WHEN 'Salvaged Tourmaline' THEN 4
+    WHEN 'Salvaged White Jade' THEN 4 WHEN 'Salvaged Teak' THEN 14 WHEN 'Salvaged Ebony' THEN 14 WHEN 'Salvaged Obsidian' THEN 14
     WHEN 'Salvaged Turquoise' THEN 8 WHEN 'Salvaged Serpentine' THEN 8
     WHEN 'Salvaged Tiger Eye' THEN 2
     WHEN 'Salvaged Silk' THEN 13
