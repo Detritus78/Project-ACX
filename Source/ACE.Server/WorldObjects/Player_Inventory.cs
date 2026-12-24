@@ -3466,6 +3466,12 @@ namespace ACE.Server.WorldObjects
                 return;
             }
 
+            if (item.WeenieClassId == ACE.Server.Managers.AcxContracts.GemWcid && target.Name == "Town Crier")   // Project ACX: a contract gem turned in (Lockpick swap)
+            {
+                ACE.Server.Managers.AcxContracts.OnCrierGive(target, this, item);
+                return;
+            }
+
             if (item is PetDevice petDevice && petDevice.Pet is not null)
             {
                 Session.Network.EnqueueSend(new GameEventCommunicationTransientString(Session, "You must unsummon your pet before you can transfer this item!"));
