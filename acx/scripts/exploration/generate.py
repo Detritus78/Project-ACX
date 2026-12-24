@@ -210,6 +210,7 @@ json.dump(dungeons, open(os.path.join(out_dir, "markers.json"), "w"), indent=1)
 # in front of the portal by hand (cells from ~/Work/ac/tools/havencells `locate`)
 MOVED = {
     "6149": (0x61490119, 132.0, -170.0, -53.9),   # Crystal Mine: was 7 m behind the exit portal (JJ 2026-11-20)
+    "01A1": (0x01A1010B, 75.0, -35.0, 0.17),      # Tumerok Base: was behind a Lockpick 242 door (2026-12-24, player report)
 }
 for d in ok:
     if d["landblock"].upper() in MOVED:
