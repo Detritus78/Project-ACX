@@ -4601,7 +4601,7 @@
   "landblock": "01A1",
   "name": "Tumerok Base",
   "level": 60,
-  "distance": 305,
+  "distance": 150,
   "entrance": {
    "cell": 27328878,
    "x": 120.0,
@@ -6806,10 +6806,10 @@
   "level": 60,
   "distance": 213,
   "entrance": {
-   "cell": 42270986,
+   "cell": 42271718,
    "x": 100.0,
-   "y": -70.0,
-   "z": -30.0
+   "y": -80.0,
+   "z": 12.2
   },
   "monsters": [
    {
