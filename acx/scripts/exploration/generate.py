@@ -204,13 +204,16 @@ for d in ok:
     dungeons.append({"landblock": d["landblock"], "name": d["name"], "level": d["level"], "distance": round(d["distance"]),
                      "entrance": kept.get(d["landblock"]) or {"cell": e["cell"], "x": e["x"], "y": e["y"], "z": e["z"]},
                      "monsters": monsters(d["landblock"], d["level"])})
+# goals behind locked doors: Lockpick labels, quest-key and other-wing goals taken out (locks.json, 2026-12-24)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import apply_locks
+dungeons = apply_locks.apply(dungeons)
 json.dump(dungeons, open(os.path.join(out_dir, "markers.json"), "w"), indent=1)
 
 # markers the plan put past a dungeon's exit portal (the dead end behind it), so walking to them ports you out: moved
 # in front of the portal by hand (cells from ~/Work/ac/tools/havencells `locate`)
 MOVED = {
     "6149": (0x61490119, 132.0, -170.0, -53.9),   # Crystal Mine: was 7 m behind the exit portal (JJ 2026-11-20)
-    "01A1": (0x01A1010B, 75.0, -35.0, 0.17),      # Tumerok Base: was behind a Lockpick 242 door (2026-12-24, player report)
 }
 for d in ok:
     if d["landblock"].upper() in MOVED:

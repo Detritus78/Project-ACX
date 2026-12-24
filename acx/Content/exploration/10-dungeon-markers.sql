@@ -192,7 +192,7 @@ INSERT INTO landblock_instance (guid, weenie_Class_Id, obj_Cell_Id, origin_X, or
     (0x7019EF30, 900500, 0x019E0114, 22.859, -43.585, 6.150, 1, 0, 0, 0, 0),   -- Drudge Hideout (level 8, 107 m in)
     (0x7019FF30, 900500, 0x019F0133, 33.188, -84.150, -11.856, 1, 0, 0, 0, 0),   -- Tumerok Post (level 30, 105 m in)
     (0x701A0F30, 900500, 0x01A0013A, 65.576, -81.952, 12.148, 1, 0, 0, 0, 0),   -- Tumerok Dungeon (level 100, 405 m in)
-    (0x701A1F30, 900500, 0x01A1010B, 75.000, -35.000, 0.220, 1, 0, 0, 0, 0),   -- Tumerok Base (level 30, ~150 m in; moved in front of its locked doors 2026-12-24)
+    (0x701A1F30, 900500, 0x01A1016E, 13.541, -23.506, 30.168, 1, 0, 0, 0, 0),   -- Tumerok Base (level 30, 305 m in)
     (0x701A4F30, 900500, 0x01A401E6, 22.222, -57.144, -35.885, 1, 0, 0, 0, 0),   -- Mite Tunnels (level 8, 253 m in)
     (0x701A5F30, 900500, 0x01A5019D, 45.784, -86.332, -47.798, 1, 0, 0, 0, 0),   -- Inner Dungeon (level 80, 476 m in)
     (0x701A6F30, 900500, 0x01A60214, 35.885, -87.085, -11.851, 1, 0, 0, 0, 0),   -- Disaster Maze (level 40, 304 m in)
