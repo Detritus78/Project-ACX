@@ -111,7 +111,7 @@ namespace ACE.Server.Managers
         private const int Slots = 3;
         private const double SlotCooldown = 72000;   // 20 hours, like ACX's daily quests (JJ 2026-11-14)
         private const double Lifetime = 86400;   // a contract and its gem last 24 hours from receipt (JJ), like Legendary Keys
-        private const uint GemWcid = 900550;
+        internal const uint GemWcid = 900550;
 
         /// <summary>
         /// Salvage bags a contract can pay out (the retail "Salvaged ..." materials)
@@ -765,7 +765,7 @@ namespace ACE.Server.Managers
 
             // a contract behind a lock, for a character who hasn't trained Lockpick: swapped at once, no rest (JJ
             // 2026-12-24: "if you don't have lockpick you can switch. If you do you can't switch it")
-            if (contract.Lockpick > 0 && player.GetCreatureSkill(Skill.Lockpick).AdvancementClass < SkillAdvancementClass.Trained)
+            if (contract.Lockpick > 0 && !HasLockpick(player))
             {
                 var swap = MakeContracts(player, state, 1, noLockpick: true).FirstOrDefault();
                 var error = swap != null ? GiveGem(player, swap) : null;
@@ -783,6 +783,34 @@ namespace ACE.Server.Managers
             RestSlot(state);   // a dropped contract's slot rests like a finished one, so dropping can't reroll contracts
             Save(player, state);
             return $"Contract dropped: {contract.Task}. That slot takes a new contract in 20 hours.";
+        }
+
+        private static bool HasLockpick(Player player) => player.GetCreatureSkill(Skill.Lockpick).AdvancementClass >= SkillAdvancementClass.Trained;
+
+        /// <summary>
+        /// Called from Player.GiveObjectToNPC: a contract gem handed to a Town Crier. A Lockpick contract is swapped, as
+        /// /contract drop does, when the character hasn't trained Lockpick (JJ 2026-12-24: "allow a turn in and swap on
+        /// those"; a player handed his gem over and nothing happened); any other gem he hands back.
+        /// </summary>
+        public static void OnCrierGive(WorldObject crier, Player player, WorldObject gem)
+        {
+            player.Session.Network.EnqueueSend(new GameEventInventoryServerSaveFailed(player.Session, gem.Guid.Full, WeenieError.TradeAiRefuseEmote));
+            var state = Load(player);
+            var id = gem.GetProperty(PropertyString.AcxContractId);
+            var i = state.Active.FindIndex(c => c.Id == id);
+            if (i < 0)
+            {
+                Tell(crier, player, "That's no contract of yours I can trade.");
+                return;
+            }
+            var contract = state.Active[i];
+            if (contract.Lockpick > 0 && !HasLockpick(player))
+            {
+                Tell(crier, player, "Locked up tight, is it? Try this one.");
+                player.Session.Network.EnqueueSend(new GameMessageSystemChat(Drop(player, i + 1), ChatMessageType.Broadcast));
+                return;
+            }
+            Tell(crier, player, contract.Lockpick > 0 ? "You've the hands to pick that lock. Finish the job." : "Finish the job, or tear it up yourself (/contract drop).");
         }
 
         private static void RemoveGem(Player player, Contract contract)
