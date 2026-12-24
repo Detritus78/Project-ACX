@@ -49,6 +49,7 @@ namespace ACE.Server.Managers
             public uint Wcid { get; set; }
             public string Name { get; set; }
             public int Count { get; set; }
+            public int Lockpick { get; set; }   // Lockpick its spawns need from the gem drop (locks.json; 0 = none)
         }
 
         public class Entrance
@@ -67,6 +68,11 @@ namespace ACE.Server.Managers
             public int Distance { get; set; }
             public Entrance Entrance { get; set; }
             public List<Monster> Monsters { get; set; } = new();
+            public int Lockpick { get; set; }   // Lockpick its marker needs from the gem drop (0 = none)
+            public bool NoExplore { get; set; }   // its marker is behind a quest key: no exploration contracts or leads
+
+            /// <summary>The Lockpick a contract here needs: its kill target's, or the marker's</summary>
+            public int LockpickFor(uint targetWcid) => targetWcid != 0 ? Monsters.FirstOrDefault(m => m.Wcid == targetWcid)?.Lockpick ?? 0 : Lockpick;
         }
 
         public class Contract
@@ -84,6 +90,7 @@ namespace ACE.Server.Managers
             public bool Started { get; set; }   // used its gem or walked into its dungeon
             public uint EscortOf { get; set; }   // an escort: the character whose contract this is
             public string EscortFor { get; set; }   // and their name
+            public int Lockpick { get; set; }   // Lockpick it needs (JJ 2026-12-24: shown on the contract; free swap without the skill)
 
             public bool IsKill => TargetWcid != 0;
             // a shared contract may replace one with no kills yet, even if its gem was used or its dungeon entered (JJ
@@ -201,6 +208,24 @@ namespace ACE.Server.Managers
                 player.Session.Network.EnqueueSend(new GameMessageSystemChat($"Your contract changed: {was} is now {c.Task}.", ChatMessageType.Broadcast));
             }
 
+            // an exploration contract whose marker is now known to be behind a quest key (locks.json, 2026-12-24) can't be
+            // done: withdrawn, its slot free at once
+            var withdrawn = state.Active.Where(c => !c.IsKill && Dungeons.FirstOrDefault(d => d.Landblock == c.Landblock)?.NoExplore == true).ToList();
+            foreach (var c in withdrawn)
+            {
+                state.Active.Remove(c);
+                RemoveGem(player, c);
+                retargeted = true;
+                player.Session.Network.EnqueueSend(new GameMessageSystemChat($"Your contract was withdrawn (its way needs a quest key): {c.Task}. Talk to a Town Crier for another.", ChatMessageType.Broadcast));
+            }
+
+            // the Lockpick each one needs, from the current data (contracts from before 2026-12-24 have none recorded)
+            foreach (var c in state.Active.Concat(state.Escorts).Append(state.Lead).Where(c => c != null))
+            {
+                var need = Dungeons.FirstOrDefault(d => d.Landblock == c.Landblock)?.LockpickFor(c.TargetWcid) ?? c.Lockpick;
+                if (need != c.Lockpick) { c.Lockpick = need; retargeted = true; }
+            }
+
             if (state.Cooldowns.RemoveAll(t => t <= now) > 0 || expired.Count > 0 || retargeted || escortsOver.Count > 0 || leadOver)
                 Save(player, state);
             return state;
@@ -224,13 +249,17 @@ namespace ACE.Server.Managers
         /// New contracts: dungeons matched to the player's level, unexplored ones first (JJ 2026-12-12; until then unexplored
         /// were only three times as likely); explored ones fill in when too few unexplored are in range
         /// </summary>
-        private static List<Contract> MakeContracts(Player player, State state, int count)
+        private static List<Contract> MakeContracts(Player player, State state, int count, bool noLockpick = false)
         {
             var level = player.Level ?? 1;
             var busy = state.Active.Select(c => c.Landblock).ToHashSet();
             if (state.Lead != null)
                 busy.Add(state.Lead.Landblock);
-            var pool = Dungeons.Where(d => !busy.Contains(d.Landblock)).ToList();
+            // a goal it can offer: its marker (not behind a quest key) or a kill target; noLockpick (a swap for a character
+            // without the skill): only goals no lock stands in front of
+            bool MarkerOk(Dungeon d) => !d.NoExplore && (!noLockpick || d.Lockpick == 0);
+            List<Monster> Targets(Dungeon d) => d.Monsters.Where(m => !noLockpick || m.Lockpick == 0).ToList();
+            var pool = Dungeons.Where(d => !busy.Contains(d.Landblock) && (MarkerOk(d) || Targets(d).Count > 0)).ToList();
 
             // Project ACX: down to 20 levels under the player, so contracts keep sending people to dungeons they haven't
             // explored (JJ 2026-11-16: "lets open that up to some to places that are 10 or 20 levels below.. So they can
@@ -251,13 +280,15 @@ namespace ACE.Server.Managers
                 matched.RemoveAt(i);
 
                 var contract = new Contract { Id = Guid.NewGuid().ToString("N")[..8], Landblock = d.Landblock, Name = d.Name, Level = d.Level, Distance = d.Distance };
-                if (d.Monsters.Count > 0 && ThreadSafeRandom.Next(0, 1) == 1)
+                var targets = Targets(d);
+                if (targets.Count > 0 && (!MarkerOk(d) || ThreadSafeRandom.Next(0, 1) == 1))
                 {
-                    var m = d.Monsters[ThreadSafeRandom.Next(0, d.Monsters.Count - 1)];
+                    var m = targets[ThreadSafeRandom.Next(0, targets.Count - 1)];
                     contract.TargetWcid = m.Wcid;
                     contract.TargetName = m.Name;
                     contract.Needed = Math.Clamp(m.Count, 5, 10);
                 }
+                contract.Lockpick = d.LockpickFor(contract.TargetWcid);
                 offers.Add(contract);
             }
             return offers;
@@ -271,11 +302,11 @@ namespace ACE.Server.Managers
         {
             var level = player.Level ?? 1;
             var busy = state.Active.Select(c => c.Landblock).ToHashSet();
-            var open = Dungeons.Where(d => !busy.Contains(d.Landblock) && d.Level >= level - 40 && d.Level <= level + 5 && !HasExplored(player, d)).ToList();
+            var open = Dungeons.Where(d => !busy.Contains(d.Landblock) && !d.NoExplore && d.Level >= level - 40 && d.Level <= level + 5 && !HasExplored(player, d)).ToList();
             if (open.Count == 0)
                 return null;
             var d = open[ThreadSafeRandom.Next(0, open.Count - 1)];
-            return new Contract { Id = Guid.NewGuid().ToString("N")[..8], Landblock = d.Landblock, Name = d.Name, Level = d.Level, Distance = d.Distance };
+            return new Contract { Id = Guid.NewGuid().ToString("N")[..8], Landblock = d.Landblock, Name = d.Name, Level = d.Level, Distance = d.Distance, Lockpick = d.Lockpick };
         }
 
         public static string List(Player player)
@@ -523,7 +554,7 @@ namespace ACE.Server.Managers
                 return;
             var copy = new Contract
             {
-                Id = Guid.NewGuid().ToString("N")[..8], Landblock = shared.Landblock, Name = shared.Name, Level = shared.Level, Distance = shared.Distance,
+                Id = Guid.NewGuid().ToString("N")[..8], Landblock = shared.Landblock, Name = shared.Name, Level = shared.Level, Distance = shared.Distance, Lockpick = shared.Lockpick,
                 TargetWcid = shared.TargetWcid, TargetName = shared.TargetName, Needed = shared.Needed, Received = Time.GetUnixTime()
             };
             var error = GiveGem(fellow, copy);
@@ -570,7 +601,7 @@ namespace ACE.Server.Managers
 
             var copy = new Contract
             {
-                Id = Guid.NewGuid().ToString("N")[..8], Landblock = shared.Landblock, Name = shared.Name, Level = shared.Level, Distance = shared.Distance,
+                Id = Guid.NewGuid().ToString("N")[..8], Landblock = shared.Landblock, Name = shared.Name, Level = shared.Level, Distance = shared.Distance, Lockpick = shared.Lockpick,
                 TargetWcid = shared.TargetWcid, TargetName = shared.TargetName, Needed = shared.Needed, Received = Time.GetUnixTime(),
                 EscortOf = ownerGuid, EscortFor = owner.Name
             };
@@ -682,7 +713,7 @@ namespace ACE.Server.Managers
             var state = Load(player);
             var copy = new Contract
             {
-                Id = Guid.NewGuid().ToString("N")[..8], Landblock = shared.Landblock, Name = shared.Name, Level = shared.Level, Distance = shared.Distance,
+                Id = Guid.NewGuid().ToString("N")[..8], Landblock = shared.Landblock, Name = shared.Name, Level = shared.Level, Distance = shared.Distance, Lockpick = shared.Lockpick,
                 TargetWcid = shared.TargetWcid, TargetName = shared.TargetName, Needed = shared.Needed, Received = Time.GetUnixTime()
             };
 
@@ -711,7 +742,7 @@ namespace ACE.Server.Managers
             player.Session.Network.EnqueueSend(new GameEventTell(crier, text, player, ChatMessageType.Tell));
         }
 
-        private static string Describe(Contract c) => $"{char.ToUpper(c.Task[0])}{c.Task[1..]} (level {c.Level}{(c.IsKill ? "" : $", {c.Distance} m in")})";
+        private static string Describe(Contract c) => $"{char.ToUpper(c.Task[0])}{c.Task[1..]} (level {c.Level}{(c.IsKill ? "" : $", {c.Distance} m in")}{(c.Lockpick > 0 ? $", needs Lockpick {c.Lockpick}" : "")})";
 
         public static string Drop(Player player, int number)
         {
@@ -730,9 +761,27 @@ namespace ACE.Server.Managers
 
             var contract = state.Active[number - 1];
             state.Active.RemoveAt(number - 1);
+            RemoveGem(player, contract);
+
+            // a contract behind a lock, for a character who hasn't trained Lockpick: swapped at once, no rest (JJ
+            // 2026-12-24: "if you don't have lockpick you can switch. If you do you can't switch it")
+            if (contract.Lockpick > 0 && player.GetCreatureSkill(Skill.Lockpick).AdvancementClass < SkillAdvancementClass.Trained)
+            {
+                var swap = MakeContracts(player, state, 1, noLockpick: true).FirstOrDefault();
+                var error = swap != null ? GiveGem(player, swap) : null;
+                if (swap != null && error == null)
+                {
+                    swap.Received = Time.GetUnixTime();
+                    state.Active.Insert(number - 1, swap);
+                }
+                Save(player, state);
+                return swap == null ? $"Contract dropped: {contract.Task}. You haven't trained Lockpick, so that slot is free now: talk to a Town Crier."
+                    : error != null ? $"Contract dropped: {contract.Task}. {error} Then talk to a Town Crier for a new one."
+                    : $"Swapped (you haven't trained Lockpick): {Describe(swap)}.";
+            }
+
             RestSlot(state);   // a dropped contract's slot rests like a finished one, so dropping can't reroll contracts
             Save(player, state);
-            RemoveGem(player, contract);
             return $"Contract dropped: {contract.Task}. That slot takes a new contract in 20 hours.";
         }
 

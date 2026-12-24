@@ -1,0 +1,711 @@
+{
+ "_about": "Contract goals behind locked doors, from acx/scripts/exploration/lockcheck.py (2026-12-24). A number is the Lockpick a goal needs (no key for its doors drops or lies in the dungeon); \"quest key\": only a key from elsewhere opens the way (no explore contract / no kill contract for it); \"other wing\": not reachable from the gem drop at all (no kill contract). generate.py applies this to markers.json; doors a lever opens and doors whose key is found inside count as open; a locked door counts as shut from both sides (a player met one from the front where a one-way check said behind).",
+ "dungeons": {
+  "0048": {
+   "name": "Viamontian Direlands Mine",
+   "monsters": {
+    "28641": {
+     "name": "Abhorrent Eater",
+     "need": "other wing"
+    }
+   }
+  },
+  "004D": {
+   "name": "Eastern Temple Catacombs",
+   "monsters": {
+    "25345": {
+     "name": "Falatacot Abbess",
+     "need": "other wing"
+    },
+    "24867": {
+     "name": "Sishalti Eye Stalk",
+     "need": "other wing"
+    },
+    "24868": {
+     "name": "Sishalti Tendril",
+     "need": "other wing"
+    },
+    "24869": {
+     "name": "Sishalti Tentacle",
+     "need": "other wing"
+    }
+   }
+  },
+  "00C9": {
+   "name": "Chamber of Scrolls",
+   "monsters": {
+    "87710": {
+     "name": "Guardian of Stasis",
+     "need": "other wing"
+    }
+   }
+  },
+  "00CB": {
+   "name": "Entrance to the pyramid",
+   "monsters": {
+    "40254": {
+     "name": "Falatacot Patrol",
+     "need": "other wing"
+    },
+    "39193": {
+     "name": "Patriarch's Executioner",
+     "need": "other wing"
+    }
+   }
+  },
+  "00CD": {
+   "name": "Tanada Temple of Black Water",
+   "monsters": {
+    "35315": {
+     "name": "Acolyte of Decay",
+     "need": "other wing"
+    },
+    "87689": {
+     "name": "Fist of the Depths",
+     "need": "other wing"
+    }
+   }
+  },
+  "00EE": {
+   "name": "Cave",
+   "monsters": {
+    "23480": {
+     "name": "Drudge Bloodletter",
+     "need": "other wing"
+    },
+    "24281": {
+     "name": "Drudge Mystic",
+     "need": "other wing"
+    }
+   }
+  },
+  "0100": {
+   "name": "Murk Warrens",
+   "monsters": {
+    "937": {
+     "name": "Banderling Guard",
+     "need": 124
+    },
+    "938": {
+     "name": "Banderling Raider",
+     "need": 124
+    }
+   },
+   "marker": 124
+  },
+  "0101": {
+   "name": "Murk Warrens",
+   "monsters": {
+    "937": {
+     "name": "Banderling Guard",
+     "need": 124
+    },
+    "938": {
+     "name": "Banderling Raider",
+     "need": 124
+    }
+   },
+   "marker": 124
+  },
+  "0102": {
+   "name": "Murk Warrens",
+   "monsters": {
+    "937": {
+     "name": "Banderling Guard",
+     "need": 124
+    },
+    "938": {
+     "name": "Banderling Raider",
+     "need": 124
+    }
+   },
+   "marker": 124
+  },
+  "010A": {
+   "name": "Black Dominion",
+   "monsters": {
+    "10787": {
+     "name": "Terebrous Hollow Minion",
+     "need": 40
+    },
+    "7340": {
+     "name": "Virindi Observer",
+     "need": 40
+    }
+   }
+  },
+  "0116": {
+   "name": "Tenkarrdun Foundry",
+   "marker": 402
+  },
+  "0118": {
+   "name": "Drudge Hovel",
+   "monsters": {
+    "192": {
+     "name": "Drudge Prowler",
+     "need": "quest key"
+    },
+    "1631": {
+     "name": "Drudge Servant",
+     "need": "quest key"
+    },
+    "1632": {
+     "name": "Drudge Slave",
+     "need": "quest key"
+    },
+    "949": {
+     "name": "Red Rat",
+     "need": "quest key"
+    }
+   },
+   "marker": "quest key"
+  },
+  "011C": {
+   "name": "Mountain Fortress",
+   "marker": "quest key"
+  },
+  "0136": {
+   "name": "Empyrean Foundry",
+   "monsters": {
+    "27423": {
+     "name": "Enthralled Zealot",
+     "need": "quest key"
+    },
+    "34045": {
+     "name": "Siessa Sclavus",
+     "need": "quest key"
+    }
+   },
+   "marker": "quest key"
+  },
+  "013B": {
+   "name": "Folthid Cellar",
+   "monsters": {
+    "947": {
+     "name": "Barker Mosswart",
+     "need": "quest key"
+    },
+    "204": {
+     "name": "Lich",
+     "need": "quest key"
+    },
+    "211": {
+     "name": "Mudlurk Mosswart",
+     "need": "quest key"
+    }
+   },
+   "marker": "quest key"
+  },
+  "013D": {
+   "name": "Forbidden Crypts",
+   "monsters": {
+    "1608": {
+     "name": "Drudge Lurker",
+     "need": 82
+    },
+    "1609": {
+     "name": "Drudge Stalker",
+     "need": 82
+    }
+   },
+   "marker": 82
+  },
+  "0146": {
+   "name": "Mount Lethe Magma Tubes",
+   "monsters": {
+    "7090": {
+     "name": "Augmented Drudge",
+     "need": 40
+    },
+    "22052": {
+     "name": "Seared Guard",
+     "need": 40
+    }
+   },
+   "marker": 40
+  },
+  "0155": {
+   "name": "Musansayn's Vaults",
+   "marker": 100
+  },
+  "0159": {
+   "name": "Abandoned Shops",
+   "monsters": {
+    "7117": {
+     "name": "Guardian Mu-miyah",
+     "need": 82
+    }
+   },
+   "marker": 82
+  },
+  "0164": {
+   "name": "Lost Distillery",
+   "monsters": {
+    "29312": {
+     "name": "K'nath K'ram",
+     "need": 140
+    }
+   },
+   "marker": 140
+  },
+  "0182": {
+   "name": "Desert Mine",
+   "monsters": {
+    "1760": {
+     "name": "Skeleton Warrior",
+     "need": 162
+    }
+   },
+   "marker": 162
+  },
+  "0190": {
+   "name": "Old Mine",
+   "monsters": {
+    "619": {
+     "name": "Revenant",
+     "need": 242
+    }
+   },
+   "marker": 242
+  },
+  "019B": {
+   "name": "Lightless Catacombs",
+   "monsters": {
+    "22910": {
+     "name": "Pandemonium Shadow",
+     "need": 122
+    }
+   }
+  },
+  "019C": {
+   "name": "Swamp Temple",
+   "monsters": {
+    "2585": {
+     "name": "Essa Sclavus",
+     "need": 500
+    }
+   },
+   "marker": 500
+  },
+  "019F": {
+   "name": "Tumerok Post",
+   "marker": 124
+  },
+  "01A0": {
+   "name": "Tumerok Dungeon",
+   "monsters": {
+    "10806": {
+     "name": "Ascendant Tumerok",
+     "need": 40
+    },
+    "7090": {
+     "name": "Augmented Drudge",
+     "need": 40
+    },
+    "10807": {
+     "name": "Augmented Tumerok",
+     "need": 40
+    },
+    "7107": {
+     "name": "Wasteland Rat",
+     "need": 40
+    }
+   },
+   "marker": 40
+  },
+  "01A1": {
+   "name": "Tumerok Base",
+   "marker": 242
+  },
+  "01A5": {
+   "name": "Inner Dungeon",
+   "monsters": {
+    "8431": {
+     "name": "Nomad Mu-miyah",
+     "need": 350
+    },
+    "24293": {
+     "name": "Terrible Monouga",
+     "need": 350
+    },
+    "24294": {
+     "name": "Unruly Monouga",
+     "need": 350
+    }
+   },
+   "marker": 350
+  },
+  "01AE": {
+   "name": "Colier Mine",
+   "monsters": {
+    "937": {
+     "name": "Banderling Guard",
+     "need": 400
+    },
+    "1524": {
+     "name": "Undead Miner",
+     "need": 400
+    }
+   },
+   "marker": 400
+  },
+  "01BD": {
+   "name": "Cave",
+   "marker": 550
+  },
+  "01CA": {
+   "name": "Hebian-to Sewers",
+   "monsters": {
+    "177": {
+     "name": "Spiny Armoredillo",
+     "need": 82
+    }
+   }
+  },
+  "01CF": {
+   "name": "Eastham Sewer",
+   "monsters": {
+    "1610": {
+     "name": "Drudge Ravener",
+     "need": 82
+    }
+   },
+   "marker": 82
+  },
+  "01D6": {
+   "name": "Alfreth Dungeon",
+   "monsters": {
+    "937": {
+     "name": "Banderling Guard",
+     "need": 364
+    }
+   },
+   "marker": 364
+  },
+  "01D7": {
+   "name": "Sylsfear Dungeon",
+   "monsters": {
+    "22809": {
+     "name": "Banderling Bandit",
+     "need": 583
+    }
+   }
+  },
+  "01E1": {
+   "name": "Thieves' Den",
+   "monsters": {
+    "7106": {
+     "name": "Sewer Rat",
+     "need": 50
+    }
+   }
+  },
+  "01E4": {
+   "name": "North Glenden Prison",
+   "monsters": {
+    "31019": {
+     "name": "Bloated Eater",
+     "need": "other wing"
+    },
+    "32295": {
+     "name": "Royal Inquisitor",
+     "need": "other wing"
+    }
+   }
+  },
+  "01E8": {
+   "name": "Dungeon Manor",
+   "monsters": {
+    "4111": {
+     "name": "Hunter Shreth",
+     "need": 40
+    }
+   }
+  },
+  "01EF": {
+   "name": "Arwic Mines",
+   "monsters": {
+    "22809": {
+     "name": "Banderling Bandit",
+     "need": 40
+    }
+   }
+  },
+  "01F6": {
+   "name": "Holtburg Dungeon",
+   "marker": 82
+  },
+  "01F7": {
+   "name": "Shoushi Grotto",
+   "monsters": {
+    "1624": {
+     "name": "Swamp Rat",
+     "need": 82
+    }
+   }
+  },
+  "01FD": {
+   "name": "Trothyr's Rest",
+   "monsters": {
+    "204": {
+     "name": "Lich",
+     "need": 125
+    }
+   },
+   "marker": 125
+  },
+  "027F": {
+   "name": "East Fork Dam Hive",
+   "monsters": {
+    "4216": {
+     "name": "Diamond Golem",
+     "need": 322
+    }
+   }
+  },
+  "02D5": {
+   "name": "Waterfall Cave",
+   "marker": 122
+  },
+  "02F6": {
+   "name": "Sclavus Cathedral",
+   "monsters": {
+    "2585": {
+     "name": "Essa Sclavus",
+     "need": 124
+    }
+   },
+   "marker": 124
+  },
+  "02F7": {
+   "name": "Sclavus Cathedral",
+   "monsters": {
+    "2585": {
+     "name": "Essa Sclavus",
+     "need": 124
+    }
+   },
+   "marker": 124
+  },
+  "02F8": {
+   "name": "Burun Cathedral",
+   "monsters": {
+    "26015": {
+     "name": "Burun Ruuk Lout",
+     "need": 124
+    },
+    "26019": {
+     "name": "Burun Ruuk Seer",
+     "need": 124
+    }
+   },
+   "marker": 124
+  },
+  "03A6": {
+   "name": "North Fork Dam Hive",
+   "monsters": {
+    "11478": {
+     "name": "Olthoi Eviscerator",
+     "need": 402
+    },
+    "11695": {
+     "name": "Olthoi Legionary",
+     "need": 402
+    }
+   }
+  },
+  "2842": {
+   "name": "Apostate Citadel Mines",
+   "monsters": {
+    "40499": {
+     "name": "Apostate Servant",
+     "need": "other wing"
+    },
+    "40495": {
+     "name": "Hea Apostate Shock Trooper",
+     "need": "other wing"
+    }
+   }
+  },
+  "472D": {
+   "name": "Massilor's Crypt",
+   "monsters": {
+    "35091": {
+     "name": "Wight",
+     "need": "other wing"
+    }
+   }
+  },
+  "545E": {
+   "name": "Fathomless Chasm",
+   "monsters": {
+    "194": {
+     "name": "Copper Golem",
+     "need": "other wing"
+    },
+    "14521": {
+     "name": "Glacial Golem",
+     "need": "other wing"
+    }
+   }
+  },
+  "5646": {
+   "name": "An Archive",
+   "monsters": {
+    "20632": {
+     "name": "Champion of the Blood",
+     "need": "quest key"
+    },
+    "20633": {
+     "name": "Warlock of the Blood",
+     "need": "quest key"
+    }
+   },
+   "marker": "quest key"
+  },
+  "5774": {
+   "name": "Secret Putiputi Place",
+   "monsters": {
+    "24270": {
+     "name": "Olthoi Drone",
+     "need": "other wing"
+    },
+    "24271": {
+     "name": "Olthoi Gardener",
+     "need": "other wing"
+    }
+   }
+  },
+  "5878": {
+   "name": "Spirited Halls",
+   "monsters": {
+    "51711": {
+     "name": "Spirit Minion",
+     "need": "other wing"
+    },
+    "51712": {
+     "name": "Spirit Rager",
+     "need": "other wing"
+    },
+    "51713": {
+     "name": "Spirit Slayer",
+     "need": "other wing"
+    },
+    "51714": {
+     "name": "Spirit Sorcerer",
+     "need": "other wing"
+    }
+   }
+  },
+  "5879": {
+   "name": "Path of Sorrows",
+   "monsters": {
+    "51730": {
+     "name": "Discorporate Rynthid of Rage",
+     "need": "other wing"
+    },
+    "51738": {
+     "name": "Discorporate Rynthid of Torment",
+     "need": "other wing"
+    },
+    "51877": {
+     "name": "Enraged Shadow",
+     "need": "other wing"
+    },
+    "51876": {
+     "name": "Tormented Shadow",
+     "need": "other wing"
+    }
+   }
+  },
+  "594D": {
+   "name": "Ancient Temple",
+   "monsters": {
+    "25346": {
+     "name": "Falatacot Consort",
+     "need": 525
+    },
+    "25347": {
+     "name": "Falatacot Matriarch",
+     "need": 525
+    },
+    "25348": {
+     "name": "Falatacot Patrician",
+     "need": 525
+    }
+   },
+   "marker": 525
+  },
+  "5952": {
+   "name": "Bah'Ktar's Tower",
+   "monsters": {
+    "72887": {
+     "name": "Tormented Spark",
+     "need": "other wing"
+    }
+   }
+  },
+  "595E": {
+   "name": "Frozen Recess",
+   "monsters": {
+    "44032": {
+     "name": "Dust Golem",
+     "need": "other wing"
+    },
+    "49586": {
+     "name": "Infectious Rat",
+     "need": "other wing"
+    }
+   }
+  },
+  "6045": {
+   "name": "Caul Asylum",
+   "monsters": {
+    "7091": {
+     "name": "Ascendant Drudge",
+     "need": 402
+    },
+    "23566": {
+     "name": "Tumerok Trooper",
+     "need": 402
+    },
+    "10776": {
+     "name": "Unconquered Drudge",
+     "need": 402
+    },
+    "23569": {
+     "name": "Virindi Adjudicator",
+     "need": 402
+    }
+   },
+   "marker": 402
+  },
+  "604A": {
+   "name": "Sclavus Temple",
+   "monsters": {
+    "23484": {
+     "name": "Chomu Sclavus Lord",
+     "need": 525
+    }
+   },
+   "marker": 600
+  },
+  "8B03": {
+   "name": "Mysterious",
+   "monsters": {
+    "43223": {
+     "name": "Apostate Virindi Inquisitor",
+     "need": "other wing"
+    },
+    "42607": {
+     "name": "Gear Hunter",
+     "need": "other wing"
+    },
+    "43219": {
+     "name": "Subverted Silver Scope Knight",
+     "need": "other wing"
+    }
+   }
+  }
+ }
+}

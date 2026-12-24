@@ -1055,11 +1055,6 @@
   },
   "monsters": [
    {
-    "wcid": 28641,
-    "name": "Abhorrent Eater",
-    "count": 82
-   },
-   {
     "wcid": 28652,
     "name": "Viamontian Tribune",
     "count": 47
@@ -1174,28 +1169,7 @@
    "y": -247.809,
    "z": 0.05
   },
-  "monsters": [
-   {
-    "wcid": 24869,
-    "name": "Sishalti Tentacle",
-    "count": 63
-   },
-   {
-    "wcid": 24868,
-    "name": "Sishalti Tendril",
-    "count": 63
-   },
-   {
-    "wcid": 24867,
-    "name": "Sishalti Eye Stalk",
-    "count": 21
-   },
-   {
-    "wcid": 25345,
-    "name": "Falatacot Abbess",
-    "count": 13
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "004E",
@@ -2198,11 +2172,6 @@
     "wcid": 23555,
     "name": "Telumiat Hollow Minion",
     "count": 8
-   },
-   {
-    "wcid": 87710,
-    "name": "Guardian of Stasis",
-    "count": 6
    }
   ]
  },
@@ -2217,18 +2186,7 @@
    "y": -210.0,
    "z": -29.995
   },
-  "monsters": [
-   {
-    "wcid": 40254,
-    "name": "Falatacot Patrol",
-    "count": 124
-   },
-   {
-    "wcid": 39193,
-    "name": "Patriarch's Executioner",
-    "count": 5
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "00CC",
@@ -2270,18 +2228,7 @@
    "y": -240.0,
    "z": -17.995
   },
-  "monsters": [
-   {
-    "wcid": 87689,
-    "name": "Fist of the Depths",
-    "count": 12
-   },
-   {
-    "wcid": 35315,
-    "name": "Acolyte of Decay",
-    "count": 12
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "00CF",
@@ -2523,18 +2470,7 @@
    "y": -294.414,
    "z": 0.005
   },
-  "monsters": [
-   {
-    "wcid": 24281,
-    "name": "Drudge Mystic",
-    "count": 34
-   },
-   {
-    "wcid": 23480,
-    "name": "Drudge Bloodletter",
-    "count": 33
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "00EF",
@@ -2614,7 +2550,8 @@
    {
     "wcid": 937,
     "name": "Banderling Guard",
-    "count": 64
+    "count": 64,
+    "lockpick": 124
    },
    {
     "wcid": 947,
@@ -2629,9 +2566,11 @@
    {
     "wcid": 938,
     "name": "Banderling Raider",
-    "count": 24
+    "count": 24,
+    "lockpick": 124
    }
-  ]
+  ],
+  "lockpick": 124
  },
  {
   "landblock": "0101",
@@ -2648,7 +2587,8 @@
    {
     "wcid": 937,
     "name": "Banderling Guard",
-    "count": 64
+    "count": 64,
+    "lockpick": 124
    },
    {
     "wcid": 947,
@@ -2663,9 +2603,11 @@
    {
     "wcid": 938,
     "name": "Banderling Raider",
-    "count": 24
+    "count": 24,
+    "lockpick": 124
    }
-  ]
+  ],
+  "lockpick": 124
  },
  {
   "landblock": "0102",
@@ -2682,7 +2624,8 @@
    {
     "wcid": 937,
     "name": "Banderling Guard",
-    "count": 64
+    "count": 64,
+    "lockpick": 124
    },
    {
     "wcid": 947,
@@ -2697,9 +2640,11 @@
    {
     "wcid": 938,
     "name": "Banderling Raider",
-    "count": 24
+    "count": 24,
+    "lockpick": 124
    }
-  ]
+  ],
+  "lockpick": 124
  },
  {
   "landblock": "0103",
@@ -2895,12 +2840,14 @@
    {
     "wcid": 10787,
     "name": "Terebrous Hollow Minion",
-    "count": 25
+    "count": 25,
+    "lockpick": 40
    },
    {
     "wcid": 7340,
     "name": "Virindi Observer",
-    "count": 24
+    "count": 24,
+    "lockpick": 40
    },
    {
     "wcid": 7089,
@@ -3008,7 +2955,8 @@
     "name": "Nubilous Golem",
     "count": 13
    }
-  ]
+  ],
+  "lockpick": 402
  },
  {
   "landblock": "0117",
@@ -3055,28 +3003,8 @@
    "y": -290.037,
    "z": 6.005
   },
-  "monsters": [
-   {
-    "wcid": 192,
-    "name": "Drudge Prowler",
-    "count": 10
-   },
-   {
-    "wcid": 1631,
-    "name": "Drudge Servant",
-    "count": 8
-   },
-   {
-    "wcid": 949,
-    "name": "Red Rat",
-    "count": 6
-   },
-   {
-    "wcid": 1632,
-    "name": "Drudge Slave",
-    "count": 6
-   }
-  ]
+  "monsters": [],
+  "noExplore": true
  },
  {
   "landblock": "0119",
@@ -3153,7 +3081,8 @@
     "name": "Enku Zefir",
     "count": 31
    }
-  ]
+  ],
+  "noExplore": true
  },
  {
   "landblock": "0136",
@@ -3166,18 +3095,8 @@
    "y": -130.0,
    "z": 0.0
   },
-  "monsters": [
-   {
-    "wcid": 34045,
-    "name": "Siessa Sclavus",
-    "count": 54
-   },
-   {
-    "wcid": 27423,
-    "name": "Enthralled Zealot",
-    "count": 52
-   }
-  ]
+  "monsters": [],
+  "noExplore": true
  },
  {
   "landblock": "0137",
@@ -3214,23 +3133,8 @@
    "y": -80.0,
    "z": 0.0
   },
-  "monsters": [
-   {
-    "wcid": 211,
-    "name": "Mudlurk Mosswart",
-    "count": 21
-   },
-   {
-    "wcid": 204,
-    "name": "Lich",
-    "count": 9
-   },
-   {
-    "wcid": 947,
-    "name": "Barker Mosswart",
-    "count": 8
-   }
-  ]
+  "monsters": [],
+  "noExplore": true
  },
  {
   "landblock": "013C",
@@ -3276,14 +3180,17 @@
    {
     "wcid": 1608,
     "name": "Drudge Lurker",
-    "count": 12
+    "count": 12,
+    "lockpick": 82
    },
    {
     "wcid": 1609,
     "name": "Drudge Stalker",
-    "count": 11
+    "count": 11,
+    "lockpick": 82
    }
-  ]
+  ],
+  "lockpick": 82
  },
  {
   "landblock": "013F",
@@ -3391,14 +3298,17 @@
    {
     "wcid": 22052,
     "name": "Seared Guard",
-    "count": 9
+    "count": 9,
+    "lockpick": 40
    },
    {
     "wcid": 7090,
     "name": "Augmented Drudge",
-    "count": 5
+    "count": 5,
+    "lockpick": 40
    }
-  ]
+  ],
+  "lockpick": 40
  },
  {
   "landblock": "0147",
@@ -3643,7 +3553,8 @@
    "y": -10.0,
    "z": 12.0
   },
-  "monsters": []
+  "monsters": [],
+  "lockpick": 100
  },
  {
   "landblock": "0157",
@@ -4020,9 +3931,11 @@
    {
     "wcid": 1760,
     "name": "Skeleton Warrior",
-    "count": 29
+    "count": 29,
+    "lockpick": 162
    }
-  ]
+  ],
+  "lockpick": 162
  },
  {
   "landblock": "0183",
@@ -4347,9 +4260,11 @@
    {
     "wcid": 619,
     "name": "Revenant",
-    "count": 25
+    "count": 25,
+    "lockpick": 242
    }
-  ]
+  ],
+  "lockpick": 242
  },
  {
   "landblock": "0192",
@@ -4485,7 +4400,8 @@
    {
     "wcid": 22910,
     "name": "Pandemonium Shadow",
-    "count": 14
+    "count": 14,
+    "lockpick": 122
    },
    {
     "wcid": 7981,
@@ -4509,9 +4425,11 @@
    {
     "wcid": 2585,
     "name": "Essa Sclavus",
-    "count": 10
+    "count": 10,
+    "lockpick": 500
    }
-  ]
+  ],
+  "lockpick": 500
  },
  {
   "landblock": "019D",
@@ -4561,7 +4479,8 @@
    "y": -10.0,
    "z": 0.0
   },
-  "monsters": []
+  "monsters": [],
+  "lockpick": 124
  },
  {
   "landblock": "01A0",
@@ -4578,37 +4497,43 @@
    {
     "wcid": 10806,
     "name": "Ascendant Tumerok",
-    "count": 22
+    "count": 22,
+    "lockpick": 40
    },
    {
     "wcid": 10807,
     "name": "Augmented Tumerok",
-    "count": 20
+    "count": 20,
+    "lockpick": 40
    },
    {
     "wcid": 7107,
     "name": "Wasteland Rat",
-    "count": 16
+    "count": 16,
+    "lockpick": 40
    },
    {
     "wcid": 7090,
     "name": "Augmented Drudge",
-    "count": 9
+    "count": 9,
+    "lockpick": 40
    }
-  ]
+  ],
+  "lockpick": 40
  },
  {
   "landblock": "01A1",
   "name": "Tumerok Base",
   "level": 60,
-  "distance": 150,
+  "distance": 305,
   "entrance": {
    "cell": 27328878,
    "x": 120.0,
    "y": -10.0,
    "z": 30.0
   },
-  "monsters": []
+  "monsters": [],
+  "lockpick": 242
  },
  {
   "landblock": "01A4",
@@ -4659,19 +4584,23 @@
    {
     "wcid": 24294,
     "name": "Unruly Monouga",
-    "count": 26
+    "count": 26,
+    "lockpick": 350
    },
    {
     "wcid": 24293,
     "name": "Terrible Monouga",
-    "count": 7
+    "count": 7,
+    "lockpick": 350
    },
    {
     "wcid": 8431,
     "name": "Nomad Mu-miyah",
-    "count": 6
+    "count": 6,
+    "lockpick": 350
    }
-  ]
+  ],
+  "lockpick": 350
  },
  {
   "landblock": "01A6",
@@ -4831,14 +4760,17 @@
    {
     "wcid": 1524,
     "name": "Undead Miner",
-    "count": 29
+    "count": 29,
+    "lockpick": 400
    },
    {
     "wcid": 937,
     "name": "Banderling Guard",
-    "count": 15
+    "count": 15,
+    "lockpick": 400
    }
-  ]
+  ],
+  "lockpick": 400
  },
  {
   "landblock": "01AF",
@@ -5114,7 +5046,8 @@
     "name": "Wasteland Rat",
     "count": 7
    }
-  ]
+  ],
+  "lockpick": 550
  },
  {
   "landblock": "01BE",
@@ -5371,7 +5304,8 @@
    {
     "wcid": 177,
     "name": "Spiny Armoredillo",
-    "count": 8
+    "count": 8,
+    "lockpick": 82
    },
    {
     "wcid": 218,
@@ -5477,14 +5411,16 @@
    {
     "wcid": 1610,
     "name": "Drudge Ravener",
-    "count": 49
+    "count": 49,
+    "lockpick": 82
    },
    {
     "wcid": 4255,
     "name": "Malus Shreth",
     "count": 13
    }
-  ]
+  ],
+  "lockpick": 82
  },
  {
   "landblock": "01D0",
@@ -5612,9 +5548,11 @@
    {
     "wcid": 937,
     "name": "Banderling Guard",
-    "count": 5
+    "count": 5,
+    "lockpick": 364
    }
-  ]
+  ],
+  "lockpick": 364
  },
  {
   "landblock": "01D7",
@@ -5631,7 +5569,8 @@
    {
     "wcid": 22809,
     "name": "Banderling Bandit",
-    "count": 16
+    "count": 16,
+    "lockpick": 583
    }
   ]
  },
@@ -5826,7 +5765,8 @@
    {
     "wcid": 7106,
     "name": "Sewer Rat",
-    "count": 12
+    "count": 12,
+    "lockpick": 50
    }
   ]
  },
@@ -5919,16 +5859,6 @@
     "wcid": 30297,
     "name": "Royal Thaumaturge",
     "count": 13
-   },
-   {
-    "wcid": 32295,
-    "name": "Royal Inquisitor",
-    "count": 8
-   },
-   {
-    "wcid": 31019,
-    "name": "Bloated Eater",
-    "count": 8
    }
   ]
  },
@@ -6038,7 +5968,8 @@
    {
     "wcid": 4111,
     "name": "Hunter Shreth",
-    "count": 7
+    "count": 7,
+    "lockpick": 40
    }
   ]
  },
@@ -6212,7 +6143,8 @@
    {
     "wcid": 22809,
     "name": "Banderling Bandit",
-    "count": 9
+    "count": 9,
+    "lockpick": 40
    }
   ]
  },
@@ -6238,7 +6170,8 @@
     "name": "Drudge Servant",
     "count": 11
    }
-  ]
+  ],
+  "lockpick": 82
  },
  {
   "landblock": "01F7",
@@ -6270,7 +6203,8 @@
    {
     "wcid": 1624,
     "name": "Swamp Rat",
-    "count": 6
+    "count": 6,
+    "lockpick": 82
    }
   ]
  },
@@ -6449,14 +6383,16 @@
    {
     "wcid": 204,
     "name": "Lich",
-    "count": 26
+    "count": 26,
+    "lockpick": 125
    },
    {
     "wcid": 1612,
     "name": "Azure Gromnie",
     "count": 9
    }
-  ]
+  ],
+  "lockpick": 125
  },
  {
   "landblock": "01FE",
@@ -6705,7 +6641,8 @@
    {
     "wcid": 4216,
     "name": "Diamond Golem",
-    "count": 6
+    "count": 6,
+    "lockpick": 322
    }
   ]
  },
@@ -7991,7 +7928,8 @@
     "name": "Banderling Rogue",
     "count": 7
    }
-  ]
+  ],
+  "lockpick": 122
  },
  {
   "landblock": "02D6",
@@ -8621,9 +8559,11 @@
    {
     "wcid": 2585,
     "name": "Essa Sclavus",
-    "count": 82
+    "count": 82,
+    "lockpick": 124
    }
-  ]
+  ],
+  "lockpick": 124
  },
  {
   "landblock": "02F7",
@@ -8640,9 +8580,11 @@
    {
     "wcid": 2585,
     "name": "Essa Sclavus",
-    "count": 82
+    "count": 82,
+    "lockpick": 124
    }
-  ]
+  ],
+  "lockpick": 124
  },
  {
   "landblock": "02F8",
@@ -8659,19 +8601,22 @@
    {
     "wcid": 26015,
     "name": "Burun Ruuk Lout",
-    "count": 82
+    "count": 82,
+    "lockpick": 124
    },
    {
     "wcid": 26019,
     "name": "Burun Ruuk Seer",
-    "count": 54
+    "count": 54,
+    "lockpick": 124
    },
    {
     "wcid": 26014,
     "name": "Burun Ruuk Fiend",
     "count": 27
    }
-  ]
+  ],
+  "lockpick": 124
  },
  {
   "landblock": "02FB",
@@ -9065,12 +9010,14 @@
    {
     "wcid": 11478,
     "name": "Olthoi Eviscerator",
-    "count": 5
+    "count": 5,
+    "lockpick": 402
    },
    {
     "wcid": 11695,
     "name": "Olthoi Legionary",
-    "count": 5
+    "count": 5,
+    "lockpick": 402
    }
   ]
  },
@@ -9111,19 +9058,9 @@
   },
   "monsters": [
    {
-    "wcid": 40495,
-    "name": "Hea Apostate Shock Trooper",
-    "count": 19
-   },
-   {
     "wcid": 40492,
     "name": "Gotrok Aetherium Miner",
     "count": 16
-   },
-   {
-    "wcid": 40499,
-    "name": "Apostate Servant",
-    "count": 13
    }
   ]
  },
@@ -9143,11 +9080,6 @@
     "wcid": 35100,
     "name": "Grave Rat",
     "count": 19
-   },
-   {
-    "wcid": 35091,
-    "name": "Wight",
-    "count": 6
    }
   ]
  },
@@ -9580,18 +9512,7 @@
    "y": -80.0,
    "z": 0.0
   },
-  "monsters": [
-   {
-    "wcid": 194,
-    "name": "Copper Golem",
-    "count": 11
-   },
-   {
-    "wcid": 14521,
-    "name": "Glacial Golem",
-    "count": 10
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "5645",
@@ -9638,18 +9559,8 @@
    "y": -251.507,
    "z": 0.005
   },
-  "monsters": [
-   {
-    "wcid": 20633,
-    "name": "Warlock of the Blood",
-    "count": 30
-   },
-   {
-    "wcid": 20632,
-    "name": "Champion of the Blood",
-    "count": 26
-   }
-  ]
+  "monsters": [],
+  "noExplore": true
  },
  {
   "landblock": "5647",
@@ -10302,19 +10213,9 @@
   },
   "monsters": [
    {
-    "wcid": 24270,
-    "name": "Olthoi Drone",
-    "count": 43
-   },
-   {
     "wcid": 24273,
     "name": "Olthoi Nymph",
     "count": 31
-   },
-   {
-    "wcid": 24271,
-    "name": "Olthoi Gardener",
-    "count": 14
    }
   ]
  },
@@ -11246,28 +11147,7 @@
    "y": -500.0,
    "z": 0.05
   },
-  "monsters": [
-   {
-    "wcid": 51714,
-    "name": "Spirit Sorcerer",
-    "count": 26
-   },
-   {
-    "wcid": 51711,
-    "name": "Spirit Minion",
-    "count": 17
-   },
-   {
-    "wcid": 51713,
-    "name": "Spirit Slayer",
-    "count": 11
-   },
-   {
-    "wcid": 51712,
-    "name": "Spirit Rager",
-    "count": 7
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "5879",
@@ -11280,28 +11160,7 @@
    "y": -220.0,
    "z": -29.895
   },
-  "monsters": [
-   {
-    "wcid": 51738,
-    "name": "Discorporate Rynthid of Torment",
-    "count": 16
-   },
-   {
-    "wcid": 51730,
-    "name": "Discorporate Rynthid of Rage",
-    "count": 14
-   },
-   {
-    "wcid": 51877,
-    "name": "Enraged Shadow",
-    "count": 12
-   },
-   {
-    "wcid": 51876,
-    "name": "Tormented Shadow",
-    "count": 12
-   }
-  ]
+  "monsters": []
  },
  {
   "landblock": "5943",
@@ -11521,19 +11380,23 @@
    {
     "wcid": 25346,
     "name": "Falatacot Consort",
-    "count": 97
+    "count": 97,
+    "lockpick": 525
    },
    {
     "wcid": 25348,
     "name": "Falatacot Patrician",
-    "count": 35
+    "count": 35,
+    "lockpick": 525
    },
    {
     "wcid": 25347,
     "name": "Falatacot Matriarch",
-    "count": 32
+    "count": 32,
+    "lockpick": 525
    }
-  ]
+  ],
+  "lockpick": 525
  },
  {
   "landblock": "594E",
@@ -11595,11 +11458,6 @@
     "count": 21
    },
    {
-    "wcid": 72887,
-    "name": "Tormented Spark",
-    "count": 8
-   },
-   {
     "wcid": 52028,
     "name": "Corrupted Warrior",
     "count": 7
@@ -11619,19 +11477,9 @@
   },
   "monsters": [
    {
-    "wcid": 49586,
-    "name": "Infectious Rat",
-    "count": 29
-   },
-   {
     "wcid": 44040,
     "name": "Mu-miyah Lord",
     "count": 21
-   },
-   {
-    "wcid": 44032,
-    "name": "Dust Golem",
-    "count": 15
    }
   ]
  },
@@ -12538,24 +12386,29 @@
    {
     "wcid": 23569,
     "name": "Virindi Adjudicator",
-    "count": 13
+    "count": 13,
+    "lockpick": 402
    },
    {
     "wcid": 23566,
     "name": "Tumerok Trooper",
-    "count": 10
+    "count": 10,
+    "lockpick": 402
    },
    {
     "wcid": 7091,
     "name": "Ascendant Drudge",
-    "count": 10
+    "count": 10,
+    "lockpick": 402
    },
    {
     "wcid": 10776,
     "name": "Unconquered Drudge",
-    "count": 9
+    "count": 9,
+    "lockpick": 402
    }
-  ]
+  ],
+  "lockpick": 402
  },
  {
   "landblock": "6049",
@@ -12621,9 +12474,11 @@
    {
     "wcid": 23484,
     "name": "Chomu Sclavus Lord",
-    "count": 18
+    "count": 18,
+    "lockpick": 525
    }
-  ]
+  ],
+  "lockpick": 600
  },
  {
   "landblock": "6143",
@@ -13092,21 +12947,6 @@
     "wcid": 42605,
     "name": "Gear Hunter",
     "count": 21
-   },
-   {
-    "wcid": 42607,
-    "name": "Gear Hunter",
-    "count": 13
-   },
-   {
-    "wcid": 43223,
-    "name": "Apostate Virindi Inquisitor",
-    "count": 12
-   },
-   {
-    "wcid": 43219,
-    "name": "Subverted Silver Scope Knight",
-    "count": 11
    }
   ]
  },
@@ -13508,9 +13348,11 @@
    {
     "wcid": 7117,
     "name": "Guardian Mu-miyah",
-    "count": 12
+    "count": 12,
+    "lockpick": 82
    }
-  ]
+  ],
+  "lockpick": 82
  },
  {
   "landblock": "0164",
@@ -13527,14 +13369,16 @@
    {
     "wcid": 29312,
     "name": "K'nath K'ram",
-    "count": 9
+    "count": 9,
+    "lockpick": 140
    },
    {
     "wcid": 29315,
     "name": "K'nath Di'vda",
     "count": 8
    }
-  ]
+  ],
+  "lockpick": 140
  },
  {
   "landblock": "0165",
