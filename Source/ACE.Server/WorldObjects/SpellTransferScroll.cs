@@ -51,6 +51,26 @@ namespace ACE.Server.WorldObjects
         private void SetEphemeralValues()
         {
         }
+        /// <summary>
+        /// Project ACX: a cantrip's tier for an extraction scroll: 1 minor (the minor scrolls, levels 3 and 10), 2 any other
+        /// (Major, Epic, Legendary: levels 6 and 11), 0 not a cantrip. From the name when it carries the tier, else
+        /// ClassicACE's IsCantrip and formula scarab level, which called Major Hermetic Link a minor one, so a VI scroll
+        /// found nothing on a staff that had it (JJ 2026-12-23: "The Fire Opal Electric Baton does not have any valid spells
+        /// to extract.").
+        /// </summary>
+        private static int AcxCantripTier(Spell spell)
+        {
+            var name = spell.Name ?? "";
+            if (name.StartsWith("Minor ", StringComparison.Ordinal))
+                return 1;
+            if (name.StartsWith("Major ", StringComparison.Ordinal) || name.StartsWith("Epic ", StringComparison.Ordinal)
+                || name.StartsWith("Legendary ", StringComparison.Ordinal))
+                return 2;
+            if (!spell.IsCantrip)
+                return 0;
+            return spell.Formula.Level == 1 ? 1 : 2;
+        }
+
         /// <summary>Project ACX: the first word of a transfer scroll's name</summary>
         public static string SchoolWord(MagicSchool school) => school switch
         {
@@ -219,11 +239,15 @@ namespace ACE.Server.WorldObjects
                     foreach (var spellId in allSpells)
                     {
                         Spell spell = new Spell(spellId);
-                        if(spell.IsCantrip)
+                        var tier = AcxCantripTier(spell);
+                        if (tier == 1)
                         {
-                            if(spell.Formula.Level == 1 && (source.Level == 3 || source.Level == 10)) // Minor Cantrips
+                            if (source.Level == 3 || source.Level == 10) // Minor Cantrips
                                 spells.Add(spellId);
-                            else if (spell.Formula.Level > 1 && (source.Level == 6 || source.Level == 11)) // Other Cantrips
+                        }
+                        else if (tier == 2)
+                        {
+                            if (source.Level == 6 || source.Level == 11) // Other Cantrips
                                 spells.Add(spellId);
                         }
                         else if (spell.Level == source.Level)

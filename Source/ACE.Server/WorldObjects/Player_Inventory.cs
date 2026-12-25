@@ -701,6 +701,14 @@ namespace ACE.Server.WorldObjects
         }
 
         /// <summary>
+        /// Project ACX (JJ 2026-12-23: "remove the animation for placing objects in chests"): a move into or out of house
+        /// storage or a vault (Storage) has no reach animation and no wait for it, both ways; corpses, the ground and other
+        /// chests keep retail's. acx_storage_instant_moves (on by default) turns it off.
+        /// </summary>
+        private static bool AcxInstantStorageMove(WorldObject moveTarget) =>
+            moveTarget is Storage && PropertyManager.GetBool("acx_storage_instant_moves").Item;
+
+        /// <summary>
         /// This would be used if your pickup action first requires a MoveTo action
         /// It will add a chain to broadcast the pickup motion and then add a delay for the animation length
         /// </summary>
@@ -1045,7 +1053,7 @@ namespace ACE.Server.WorldObjects
 
                     StartPickup();
 
-                    var pickupMotion = GetPickupMotion(moveToTarget);
+                    var pickupMotion = AcxInstantStorageMove(moveToTarget) ? MotionCommand.Invalid : GetPickupMotion(moveToTarget);
                     var pickupChain = AddPickupChainToMoveToChain(pickupMotion);
 
                     pickupChain.AddAction(this, () =>
@@ -1615,7 +1623,7 @@ namespace ACE.Server.WorldObjects
 
                     StartPickup();
 
-                    var pickupMotion = GetPickupMotion(rootOwner ?? item);
+                    var pickupMotion = AcxInstantStorageMove(rootOwner ?? item) ? MotionCommand.Invalid : GetPickupMotion(rootOwner ?? item);
                     var pickupChain = AddPickupChainToMoveToChain(pickupMotion);
 
                     pickupChain.AddAction(this, () =>
@@ -2410,7 +2418,7 @@ namespace ACE.Server.WorldObjects
 
                     StartPickup();
 
-                    var pickupMotion = GetPickupMotion(moveToObject);
+                    var pickupMotion = AcxInstantStorageMove(moveToObject) ? MotionCommand.Invalid : GetPickupMotion(moveToObject);
                     var pickupChain = AddPickupChainToMoveToChain(pickupMotion);
 
                     pickupChain.AddAction(this, () =>
@@ -2763,7 +2771,7 @@ namespace ACE.Server.WorldObjects
 
                     StartPickup();
 
-                    var pickupMotion = GetPickupMotion(moveToObject);
+                    var pickupMotion = AcxInstantStorageMove(moveToObject) ? MotionCommand.Invalid : GetPickupMotion(moveToObject);
                     var pickupChain = AddPickupChainToMoveToChain(pickupMotion);
 
                     pickupChain.AddAction(this, () =>
@@ -3075,7 +3083,7 @@ namespace ACE.Server.WorldObjects
 
                     StartPickup();
 
-                    var pickupMotion = GetPickupMotion(moveToObject);
+                    var pickupMotion = AcxInstantStorageMove(moveToObject) ? MotionCommand.Invalid : GetPickupMotion(moveToObject);
                     var pickupChain = AddPickupChainToMoveToChain(pickupMotion);
 
                     pickupChain.AddAction(this, () =>
