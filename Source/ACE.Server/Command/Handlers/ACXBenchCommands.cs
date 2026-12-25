@@ -356,8 +356,10 @@ namespace ACE.Server.Command.Handlers
             var debuff = parameters.Any(p => p.Equals("debuff=1", StringComparison.OrdinalIgnoreCase));
             var lootWield = parameters.Select(p => p.StartsWith("wield=", StringComparison.OrdinalIgnoreCase) && int.TryParse(p.Substring(6), out var w) ? w : 0).Max();
             var single = parameters.Any(p => p.Equals("single=1", StringComparison.OrdinalIgnoreCase));
+            var proc = parameters.Any(p => p.Equals("proc=1", StringComparison.OrdinalIgnoreCase));   // the quest weapon's cast on hit on every monster
+            var nocrit = parameters.Any(p => p.Equals("nocrit=1", StringComparison.OrdinalIgnoreCase));   // the quest weapon without its own crit chance/damage
 
-            CommandHandlerHelper.WriteOutputInfo(session, AcxBench.StartGear(wcid, level, allKinds, check, debuff, lootWield, single, text => CommandHandlerHelper.WriteOutputInfo(session, text)));
+            CommandHandlerHelper.WriteOutputInfo(session, AcxBench.StartGear(wcid, level, allKinds, check, debuff, lootWield, single, text => CommandHandlerHelper.WriteOutputInfo(session, text), proc, nocrit));
         }
     }
 }
