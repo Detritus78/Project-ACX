@@ -193,7 +193,7 @@ namespace ACE.Server.Managers
             public double Variance, Hits, OneHit, TwoHits, AvgHit, Seconds, FailPct;
         }
 
-        public static string StartGear(uint questWcid, int level, bool allKinds, bool check, bool debuff, int lootWield, bool single, Action<string> reply)
+        public static string StartGear(uint questWcid, int level, bool allKinds, bool check, bool debuff, int lootWield, bool single, Action<string> reply, bool proc = false, bool nocrit = false)
         {
             if (running)
                 return "A bench is already running.";
@@ -203,7 +203,7 @@ namespace ACE.Server.Managers
             {
                 try
                 {
-                    reply(check ? RunGearCheck(questWcid, level) : RunGear(questWcid, level, allKinds, debuff, lootWield, single));
+                    reply(check ? RunGearCheck(questWcid, level) : RunGear(questWcid, level, allKinds, debuff, lootWield, single, proc, nocrit));
                 }
                 catch (Exception e)
                 {
@@ -218,7 +218,7 @@ namespace ACE.Server.Managers
             return $"Gear bench started for {questWcid}. Results go to Logs/acxbench/.";
         }
 
-        private static string RunGear(uint questWcid, int level, bool allKinds, bool debuff, int lootWield = 0, bool single = false)
+        private static string RunGear(uint questWcid, int level, bool allKinds, bool debuff, int lootWield = 0, bool single = false, bool proc = false, bool nocrit = false)
         {
             var started = DateTime.Now;
             countMisses = false;
@@ -229,6 +229,10 @@ namespace ACE.Server.Managers
             if (questWeenie == null)
                 return $"No weenie {questWcid}.";
             var quest = WorldObjectFactory.CreateWorldObject(questWeenie, new ObjectGuid(WeaponGuid));
+            // nocrit=1: the quest weapon without its own crit chance and crit damage (JJ 2026-12-24, on the Runed weapons'
+            // Biting Strike and Crushing Blow: "what if we remove the BS and CB bench it that way")
+            void Strip(WorldObject w) { if (!nocrit) return; w.CriticalFrequency = null; w.RemoveProperty(PropertyFloat.CriticalMultiplier); }
+            Strip(quest);
             var wield = quest.WieldDifficulty ?? 0;
             // the loot to compare against: at the quest weapon's wield requirement, or a given one (a low-wield weapon against
             // the loot a player of a higher level carries); the player's base skill is the higher of the two
@@ -243,13 +247,15 @@ namespace ACE.Server.Managers
             // picks the element for the area), and loot in the same elements
             // single: just this one weapon, not its element siblings (JJ 2026-11-15: "bench a single atlan element against phantom")
             var questVersions = (single ? new List<uint> { quest.WeenieClassId } : ElementVersions(quest)).Select(w => WorldObjectFactory.CreateWorldObject(DatabaseManager.World.GetCachedWeenie(w), new ObjectGuid(WeaponGuid))).ToList();
+            questVersions.ForEach(Strip);
             var elements = questVersions.Select(v => v.W_DamageType).ToList();
 
             var rows = new List<GearRow>();
             List<uint> QuestSpells(WorldObject w) => w.Biota.GetKnownSpellsIds(w.BiotaDatabaseLock).Select(id => (uint)id).ToList();
 
             // the quest weapon as it comes, and tinked if it takes tinkering (Stormwood: workmanship, no imbue)
-            var row = BenchGear(questVersions.Select(v => (v, QuestSpells(v))).ToList(), level, false, skill, monsters, scale, debuff: debuff);
+            var questProc = proc ? quest.GetProperty(PropertyDataId.ProcSpell) ?? 0u : 0u;
+            var row = BenchGear(questVersions.Select(v => (v, QuestSpells(v))).ToList(), level, false, skill, monsters, scale, debuff: debuff, procSpell: questProc);
             Describe(row, "Quest", quest, "as is", elements);
             rows.Add(row);
             if ((quest.ItemWorkmanship ?? 0) > 0)
@@ -259,6 +265,7 @@ namespace ACE.Server.Managers
                 foreach (var version in questVersions)
                 {
                     var weapon = WorldObjectFactory.CreateWorldObject(DatabaseManager.World.GetCachedWeenie(version.WeenieClassId), new ObjectGuid(WeaponGuid));
+                    Strip(weapon);
                     var spells = QuestSpells(weapon);
                     tink = Tink(weapon, buff, spells);
                     versions.Add((weapon, spells.Concat(tink.Transfers).ToList()));
@@ -283,13 +290,14 @@ namespace ACE.Server.Managers
                         foreach (var version in questVersions)
                         {
                             var weapon = WorldObjectFactory.CreateWorldObject(DatabaseManager.World.GetCachedWeenie(version.WeenieClassId), new ObjectGuid(WeaponGuid));
+                            Strip(weapon);
                             var spells = QuestSpells(weapon);
                             if (imbue != null)
                                 weapon.ImbuedEffect |= imbue == ImbuedEffectType.Undef ? RendImbue(weapon) : imbue.Value;
                             transfers = DamageTransfers(weapon, spells, transferCount);
                             versions.Add((weapon, spells.Concat(transfers).ToList()));
                         }
-                        row = BenchGear(versions, level, false, skill, monsters, scale, debuff: debuff);
+                        row = BenchGear(versions, level, false, skill, monsters, scale, debuff: debuff, procSpell: questProc);
                         Describe(row, "Quest", quest, $"{imbueName} + {transferCount} transfer{(transferCount > 1 ? "s" : "")}", elements, transfers);
                         if (best == null || row.Hits < best.Hits)
                             best = row;
@@ -1017,7 +1025,7 @@ namespace ACE.Server.Managers
             return BenchDamageTypes.All(type => creature.GetResistanceMod(Creature.GetResistanceType(type)) <= own + 0.0001);
         }
 
-        private static GearRow BenchGear(List<(WorldObject Weapon, List<uint> Spells)> versions, int level, bool slayer, int skillBase, List<MonsterInfo> monsters, double scale, bool real = false, int swings = 10, bool debuff = false, DamageType weakTo = DamageType.Undef)
+        private static GearRow BenchGear(List<(WorldObject Weapon, List<uint> Spells)> versions, int level, bool slayer, int skillBase, List<MonsterInfo> monsters, double scale, bool real = false, int swings = 10, bool debuff = false, DamageType weakTo = DamageType.Undef, uint procSpell = 0)
         {
             var buff = BuffLevelFor(level);
             var row = new GearRow { Damage = versions[0].Weapon.Damage ?? 0, Variance = versions[0].Weapon.DamageVariance ?? 0 };
@@ -1097,6 +1105,11 @@ namespace ACE.Server.Managers
                     foreach (var type in setups.Select(st => st.Ammo != null ? MissileDamageType(st.Weapon, st.Ammo) : AttackDamageType(st.Weapon)).Distinct())
                         creature.EnchantmentManager.Add(new ACE.Server.Entity.Spell(VulnSpells[type][buff]), caster, null);
                 }
+
+                // proc=1: the weapon's own cast on hit, on the monster all fight (its best case: a Runed weapon's Gossamer
+                // Flesh, 7.5-10% a strike, two strikes a swing, is up most of a fight; JJ 2026-12-24 "that might be OP")
+                if (procSpell != 0)
+                    creature.EnchantmentManager.Add(new ACE.Server.Entity.Spell(procSpell), setups[0].Attacker, null);
 
                 var bestHit = 0.0;
                 var bestDps = 0.0;
