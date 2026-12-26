@@ -217,6 +217,11 @@ namespace ACE.Server.Factories.Tables
         /// Rolls for a TreasureItemType for a TreasureItemCategory.MagicItem
         /// </summary>
         /// <param name="magicItemProfile">From TreasureDeath.MagicItemTreasureTypeSelectionChances</param>
+        /// <summary>Project ACX: whether this magic item mix can roll that type (LootGenerationFactory.AcxRollMissingEssence)</summary>
+        public static bool CanRoll(int magicItemProfile, TreasureItemType type) =>
+            magicItemProfile >= 1 && magicItemProfile <= magicItemProfiles.Count
+            && magicItemProfiles[magicItemProfile - 1].Exists(e => e.result == type && e.chance > 0);
+
         public static TreasureItemType Roll(int magicItemProfile)
         {
             if (magicItemProfile < 1 || magicItemProfile > magicItemProfiles.Count)

@@ -361,5 +361,40 @@ namespace ACE.Server.Command.Handlers
 
             CommandHandlerHelper.WriteOutputInfo(session, AcxBench.StartGear(wcid, level, allKinds, check, debuff, lootWield, single, text => CommandHandlerHelper.WriteOutputInfo(session, text), proc, nocrit));
         }
+            [CommandHandler("acxessences", AccessLevel.Admin, CommandHandlerFlag.ConsoleInvoke, 1,
+            "Essence drop check: the creature loot of a death treasure table, many corpses, counting pet essences (acx_essence_fill).",
+            "<death treasure id, e.g. 464 for Desolation Moarsmen> [corpses, default 3000]")]
+        public static void HandleAcxEssences(Session session, params string[] parameters)
+        {
+            if (!uint.TryParse(parameters[0], out var id) || ACE.Database.DatabaseManager.World.GetCachedDeathTreasure(id) is not { } profile)
+            {
+                CommandHandlerHelper.WriteOutputInfo(session, "No death treasure table " + parameters[0] + ".");
+                return;
+            }
+            var corpses = parameters.Length > 1 && int.TryParse(parameters[1], out var n) ? Math.Clamp(n, 1, 20000) : 3000;
+            int withEssence = 0, essences = 0;
+            var byName = new System.Collections.Generic.Dictionary<string, int>();
+            for (var i = 0; i < corpses; i++)
+            {
+                var loot = ACE.Server.Factories.LootGenerationFactory.CreateAcxCreatureLoot(profile);
+                var found = 0;
+                foreach (var wo in loot)
+                {
+                    if (wo is ACE.Server.WorldObjects.PetDevice)
+                    {
+                        found++;
+                        var level = System.Text.RegularExpressions.Regex.Match(wo.Name ?? "", @"\((\d+)\)$") is { Success: true } m ? m.Groups[1].Value : "top";
+                        byName[level] = (byName.TryGetValue(level, out var had) ? had : 0) + 1;
+                    }
+                    wo.Destroy();
+                }
+                essences += found;
+                if (found > 0) withEssence++;
+            }
+            var levels = string.Join(", ", byName.OrderBy(kv => kv.Key).Select(kv => $"({kv.Key}) {kv.Value}"));
+            CommandHandlerHelper.WriteOutputInfo(session,
+                $"Table {id} (tier {profile.Tier}): {essences} essences in {corpses} corpses, {withEssence} corpses had one ({100.0 * withEssence / corpses:0.0}%); "
+                + $"table rolls essences itself: {ACE.Server.Factories.LootGenerationFactory.AcxTableRollsEssences(profile)}; levels: {levels}");
+        }
     }
 }
