@@ -112,6 +112,10 @@ namespace ACE.Server.Factories.Tables
         /// Rolls for a TreasureItemType for a non-magical TreasureItemCategory.Item
         /// </summary>
         /// <param name="itemProfile">From TreasureDeath.ItemTreasureTypeSelectionChances</param>
+        /// <summary>Project ACX: whether this item mix can roll that type (LootGenerationFactory.AcxRollMissingEssence)</summary>
+        public static bool CanRoll(int itemProfile, TreasureItemType type) =>
+            itemProfile >= 1 && itemProfile <= itemProfiles.Count && itemProfiles[itemProfile - 1].Exists(e => e.result == type && e.chance > 0);
+
         public static TreasureItemType Roll(int itemProfile)
         {
             if (itemProfile < 1 || itemProfile > itemProfiles.Count)

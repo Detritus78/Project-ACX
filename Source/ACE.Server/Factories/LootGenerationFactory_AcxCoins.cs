@@ -41,6 +41,10 @@ namespace ACE.Server.Factories
                     loot.Insert(i, replacement);
             }
 
+            var essence = AcxRollMissingEssence(profile);   // Project ACX: the essence roll an older loot table lacks
+            if (essence != null)
+                loot.Add(essence);
+
             return loot;
         }
     }
