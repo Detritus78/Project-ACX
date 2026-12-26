@@ -56,9 +56,12 @@ namespace ACE.Server.WorldObjects
 
             if (AttackTarget == null && MonsterState != State.Return)
             {
+                if (this is CombatPet idlePet && idlePet.AcxFollowOwner())   // Project ACX: an idle combat pet follows its owner
+                    return;
                 Sleep();
                 return;
             }
+            (this as CombatPet)?.AcxStopFollow();   // Project ACX: a target found while following: the chase takes over
 
             if (MonsterState == State.Return)
             {

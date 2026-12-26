@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using ACE.Entity;
 using ACE.Entity.Enum;
 using ACE.Entity.Models;
+using ACE.Server.Managers;
+using ACE.Server.Physics.Animation;
 
 namespace ACE.Server.WorldObjects
 {
@@ -123,6 +125,58 @@ namespace ACE.Server.WorldObjects
             }
 
             return monsters;
+        }
+
+        // Project ACX (JJ 2026-12-26): a combat pet with nothing to fight follows its owner, as a passive pet does, so it keeps
+        // up when the owner walks on (a patrol, the next room) instead of standing where it was summoned until it expires. The
+        // monster tick still looks for a target first (HandleFindTarget), so it takes the first monster it sees on the way, and
+        // a target ends the follow. It stays behind, as before, from a dead, teleporting or far-off owner (a portal, the
+        // lifestone). acx_pet_follow turns it off. Arrival is judged by distance: a combat pet's OnMoveComplete is the empty base.
+        private const float AcxFollowStart = 4.0f, AcxFollowStop = 2.0f, AcxFollowMaxRange = 96.0f;
+        private bool acxFollowing;
+
+        /// <summary>Monster_Tick with no target: walks after the owner. True when it did (the tick is done).</summary>
+        internal bool AcxFollowOwner()
+        {
+            var owner = P_PetOwner;
+            if (!PropertyManager.GetBool("acx_pet_follow").Item || owner?.PhysicsObj == null || owner.IsDead
+                || owner.Teleporting || owner.IsAcxGhost || GetCylinderDistance(owner) > AcxFollowMaxRange)
+            {
+                AcxStopFollow();
+                return false;
+            }
+            var dist = GetCylinderDistance(owner);
+            if (acxFollowing)
+            {
+                UpdatePosition();   // the server's move-to walks it; clients get where it is
+                if (dist <= AcxFollowStop)
+                    AcxStopFollow();
+                return true;
+            }
+            if (dist > AcxFollowStart)
+                AcxStartFollow(owner);
+            return true;
+        }
+
+        private void AcxStartFollow(Player owner)
+        {
+            if (MoveSpeed == 0.0f)
+                GetMovementSpeed();   // RunRate, as the passive pet's move does
+            acxFollowing = true;
+            IsMoving = true;
+            MoveTo(owner, RunRate);   // broadcast
+            var mvp = new MovementParameters { DistanceToObject = AcxFollowStop, WalkRunThreshold = 0.0f };
+            PhysicsObj.MoveToObject(owner.PhysicsObj, mvp);
+            PhysicsObj.UpdateTime = Physics.Common.PhysicsTimer.CurrentTime;   // no snap forward
+        }
+
+        /// <summary>Ends a follow (arrived, a target found, the owner gone): the next move is the monster code's own.</summary>
+        internal void AcxStopFollow()
+        {
+            if (!acxFollowing)
+                return;
+            acxFollowing = false;
+            CancelMoveTo();
         }
 
         public override void Sleep()
