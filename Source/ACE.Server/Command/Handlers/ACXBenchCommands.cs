@@ -358,8 +358,18 @@ namespace ACE.Server.Command.Handlers
             var single = parameters.Any(p => p.Equals("single=1", StringComparison.OrdinalIgnoreCase));
             var proc = parameters.Any(p => p.Equals("proc=1", StringComparison.OrdinalIgnoreCase));   // the quest weapon's cast on hit on every monster
             var nocrit = parameters.Any(p => p.Equals("nocrit=1", StringComparison.OrdinalIgnoreCase));   // the quest weapon without its own crit chance/damage
+            var trims = parameters.Any(p => p.Equals("trims=1", StringComparison.OrdinalIgnoreCase));   // also without each built-in special, and each pair
+            // bs=0.2 cb=1.8 ac=0.5 rc=0: the quest weapon's built-in specials set to these values (0 removes one)
+            var set = new System.Collections.Generic.Dictionary<string, double>();
+            foreach (var p in parameters)
+            {
+                var kv = p.Split('=');
+                if (kv.Length == 2 && new[] { "bs", "cb", "ac", "rc", "rctype", "power", "swings", "dummy", "rolls", "dmgmod", "dmg" }.Contains(kv[0].ToLowerInvariant())
+                    && double.TryParse(kv[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v))
+                    set[kv[0].ToLowerInvariant()] = v;
+            }
 
-            CommandHandlerHelper.WriteOutputInfo(session, AcxBench.StartGear(wcid, level, allKinds, check, debuff, lootWield, single, text => CommandHandlerHelper.WriteOutputInfo(session, text), proc, nocrit));
+            CommandHandlerHelper.WriteOutputInfo(session, AcxBench.StartGear(wcid, level, allKinds, check, debuff, lootWield, single, text => CommandHandlerHelper.WriteOutputInfo(session, text), proc, nocrit, trims, set.Count > 0 ? set : null));
         }
             [CommandHandler("acxessences", AccessLevel.Admin, CommandHandlerFlag.ConsoleInvoke, 1,
             "Essence drop check: the creature loot of a death treasure table, many corpses, counting pet essences (acx_essence_fill).",
