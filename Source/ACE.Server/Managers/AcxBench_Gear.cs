@@ -55,6 +55,28 @@ namespace ACE.Server.Managers
             { 430, (new[] { 8 }, 260) },
         };
 
+        // bows, crossbows and atlatls (JJ 2026-12-27: "lets finish our benches and make our new benches"): the loot tiers that
+        // roll each missile wield requirement (Entity/Mutations/MissileWeapons: plain launchers 250-290, elemental ones 315-385),
+        // at the character level of the melee tier they share
+        private static readonly Dictionary<int, (int[] Tiers, int Level)> MissileWieldGear = new Dictionary<int, (int[] Tiers, int Level)>()
+        {
+            { 250, (new[] { 2, 3 }, 50) },
+            { 270, (new[] { 3, 4 }, 80) },
+            { 290, (new[] { 4, 5 }, 115) },
+            { 315, (new[] { 5, 6 }, 155) },
+            { 335, (new[] { 6 }, 175) },
+            { 360, (new[] { 6, 7, 8 }, 200) },
+            { 375, (new[] { 7, 8 }, 240) },
+            { 385, (new[] { 8 }, 260) },
+        };
+
+        /// <summary>The wield map the running gear bench uses (missile for a launcher), and its loot tier for ammo</summary>
+        private static Dictionary<int, (int[] Tiers, int Level)> gearTableNow = WieldGear;
+        private static int gearTierNow = 1;
+
+        private static bool IsLauncher(WorldObject w) =>
+            w.DefaultCombatStyle == CombatStyle.Bow || w.DefaultCombatStyle == CombatStyle.Crossbow || w.DefaultCombatStyle == CombatStyle.Atlatl;
+
         private static readonly (string Name, Skill Skill, Type Table)[] LootClasses =
         {
             ("Heavy", Skill.HeavyWeapons, typeof(HeavyWeaponWcids)),
@@ -116,7 +138,7 @@ namespace ACE.Server.Managers
         {
             var types = weapon.W_DamageType;
             return (types & Elements) != 0 ? types & Elements
-                : types.HasFlag(DamageType.Slash) ? DamageType.Slash
+                : types.HasFlag(DamageType.Slash) && (gearPower >= WorldObject.ThrustThreshold || !types.HasFlag(DamageType.Pierce)) ? DamageType.Slash
                 : types.HasFlag(DamageType.Pierce) ? DamageType.Pierce
                 : DamageType.Bludgeon;
         }
@@ -168,7 +190,7 @@ namespace ACE.Server.Managers
             ImbueReal(weapon, ImbuedEffectType.Undef);
 
             var tinks = Math.Max(0, MaxTinks - weapon.NumTimesTinkered);
-            var iron = BestIron(weapon, BloodDrinkerBuff[buff] + (planned.Contains(LegendaryBloodThirst) || owned.Contains(LegendaryBloodThirst) ? BandBloodThirst : 0), tinks);
+            var iron = BestIron(weapon, BloodDrinkerBuff[buff] + BloodThirstIn(planned.Concat(owned)), tinks);
             for (var i = 0; i < iron; i++)
                 MutationCache.GetMutation(IronMutation).TryMutate(weapon);
             for (var i = 0; i < tinks - iron; i++)
@@ -190,10 +212,11 @@ namespace ACE.Server.Managers
         {
             public string Class, Kind, Weapon, Elements, State, Transfers = "", SlayerVs = "";
             public int Damage, Workmanship, Iron, Granite;
-            public double Variance, Hits, OneHit, TwoHits, AvgHit, Seconds, FailPct;
+            public double Variance, Hits, OneHit, TwoHits, AvgHit, Seconds, FailPct, DummyHealth;
+            public int DummyArmor;
         }
 
-        public static string StartGear(uint questWcid, int level, bool allKinds, bool check, bool debuff, int lootWield, bool single, Action<string> reply, bool proc = false, bool nocrit = false)
+        public static string StartGear(uint questWcid, int level, bool allKinds, bool check, bool debuff, int lootWield, bool single, Action<string> reply, bool proc = false, bool nocrit = false, bool trims = false, Dictionary<string, double> set = null)
         {
             if (running)
                 return "A bench is already running.";
@@ -203,7 +226,7 @@ namespace ACE.Server.Managers
             {
                 try
                 {
-                    reply(check ? RunGearCheck(questWcid, level) : RunGear(questWcid, level, allKinds, debuff, lootWield, single, proc, nocrit));
+                    reply(check ? RunGearCheck(questWcid, level) : RunGear(questWcid, level, allKinds, debuff, lootWield, single, proc, nocrit, trims, set));
                 }
                 catch (Exception e)
                 {
@@ -212,14 +235,36 @@ namespace ACE.Server.Managers
                 }
                 finally
                 {
+                    classBandLevel = 0;   // a pool thread: the next bench on it has no band
+                    gearTableNow = WieldGear;
                     running = false;
                 }
             });
             return $"Gear bench started for {questWcid}. Results go to Logs/acxbench/.";
         }
 
-        private static string RunGear(uint questWcid, int level, bool allKinds, bool debuff, int lootWield = 0, bool single = false, bool proc = false, bool nocrit = false)
+        /// <summary>power= (JJ 2026-12-27: "katar users and knife users usually attack at full speed"): the power bar every
+        /// melee swing goes at, quest and loot alike; below a third a slash/pierce weapon thrusts, so pierce rends and cleaves
+        /// count. 1 (full power) unless set.</summary>
+        private static float gearPower = 1.0f;
+        /// <summary>swings= (JJ 2026-12-27: the 10-swing default moved ~10 points run to run, more on crit weapons): swings per
+        /// monster per weapon row.</summary>
+        private static int gearSwings = 10;
+        /// <summary>dummy=1: one target at the band's median armor and health, 1.0 to everything (see BenchGear); its default
+        /// swings 2000 and loot rolls 401 per kind, so the numbers hold still from run to run.</summary>
+        private static bool gearDummy;
+        /// <summary>Thrown loot: each stat's average, not its median (JJ 2026-12-28 thrown review): a thrown weapon's own damage
+        /// comes from its tier, and a wield requirement two tiers roll (250: tiers 2 and 3, darts about 12 and 26) put the median on
+        /// either side from run to run, moving results by 30 points</summary>
+        private static bool gearMeanRolls;
+        private static int gearRolls = 41;
+
+        private static string RunGear(uint questWcid, int level, bool allKinds, bool debuff, int lootWield = 0, bool single = false, bool proc = false, bool nocrit = false, bool trims = false, Dictionary<string, double> set = null)
         {
+            gearPower = set != null && set.TryGetValue("power", out var pw) ? (float)Math.Clamp(pw, 0.0, 1.0) : 1.0f;
+            gearDummy = set != null && set.TryGetValue("dummy", out var dm) && dm > 0;
+            gearSwings = set != null && set.TryGetValue("swings", out var sw) ? Math.Clamp((int)sw, 1, 100000) : gearDummy ? 20000 : 10;
+            gearRolls = set != null && set.TryGetValue("rolls", out var rl) ? Math.Clamp((int)rl, 1, 5001) : gearDummy ? 2001 : 41;
             var started = DateTime.Now;
             countMisses = false;
             var monsters = SpawnedMonsters();
@@ -231,15 +276,40 @@ namespace ACE.Server.Managers
             var quest = WorldObjectFactory.CreateWorldObject(questWeenie, new ObjectGuid(WeaponGuid));
             // nocrit=1: the quest weapon without its own crit chance and crit damage (JJ 2026-12-24, on the Runed weapons'
             // Biting Strike and Crushing Blow: "what if we remove the BS and CB bench it that way")
-            void Strip(WorldObject w) { if (!nocrit) return; w.CriticalFrequency = null; w.RemoveProperty(PropertyFloat.CriticalMultiplier); }
+            void Strip(WorldObject w)
+            {
+                if (nocrit) { w.CriticalFrequency = null; w.RemoveProperty(PropertyFloat.CriticalMultiplier); }
+                // bs= cb= ac= rc= (JJ 2026-12-27, tuning quest weapons to the +10% cap): set a built-in special to a value; 0 removes it
+                if (set == null) return;
+                void Float(string key, PropertyFloat prop) { if (set.TryGetValue(key, out var v)) { if (v <= 0) w.RemoveProperty(prop); else w.SetProperty(prop, v); } }
+                Float("bs", PropertyFloat.CriticalFrequency);
+                Float("cb", PropertyFloat.CriticalMultiplier);
+                Float("ac", PropertyFloat.IgnoreArmor);
+                // dmgmod= (a launcher's or thrown weapon's damage multiplier) and dmg= (its own damage), for tuning (JJ 2026-12-28)
+                if (set.TryGetValue("dmgmod", out var dm) && dm > 0) w.SetProperty(PropertyFloat.DamageMod, dm);
+                if (set.TryGetValue("dmg", out var dg) && dg > 0) w.SetProperty(PropertyInt.Damage, (int)dg);
+                if (set.TryGetValue("rc", out var rc) && rc <= 0) { w.RemoveProperty(PropertyInt.ResistanceModifierType); w.RemoveProperty(PropertyFloat.ResistanceModifier); }
+                // rctype=1 slash, 2 pierce, 4 bludgeon...: the damage type its Resistance Cleaving works on (JJ 2026-12-27, the
+                // Paradox-touched Spear/Dagger/Katar cleave pierce but slash above a third of the power bar)
+                if (set.TryGetValue("rctype", out var rcType) && rcType > 0) w.SetProperty(PropertyInt.ResistanceModifierType, (int)rcType);
+            }
             Strip(quest);
             var wield = quest.WieldDifficulty ?? 0;
             // the loot to compare against: at the quest weapon's wield requirement, or a given one (a low-wield weapon against
             // the loot a player of a higher level carries); the player's base skill is the higher of the two
-            var gearWield = lootWield > 0 ? WieldGear.Keys.OrderBy(w => Math.Abs(w - lootWield)).First() : WieldGear.Keys.OrderBy(w => Math.Abs(w - wield)).First();
+            var launcher = IsLauncher(quest);
+            var thrown = quest.DefaultCombatStyle == CombatStyle.ThrownWeapon;
+            gearMeanRolls = thrown;
+            gearTableNow = launcher || thrown ? MissileWieldGear : WieldGear;
+            var gearWield = lootWield > 0 ? gearTableNow.Keys.OrderBy(w => Math.Abs(w - lootWield)).First() : gearTableNow.Keys.OrderBy(w => Math.Abs(w - wield)).First();
             var skill = Math.Max(wield, lootWield > 0 ? gearWield : 0);
             if (level <= 0)
-                level = WieldGear[gearWield].Level;
+                level = gearTableNow[gearWield].Level;
+            gearTierNow = TierFor(level);
+            // transfers of the grade loot of this level carries, quest and loot alike (JJ 2026-11-19 for the class bench, again
+            // 2026-12-27: "if it doesnt drop in the normal loot then it isnt available"): none below 50, Minor to 114, Major to
+            // 125, Epic to 180, Legendary from 181 (BandCantrip)
+            classBandLevel = level;
             var kind = WeaponKind(quest, null);
             var buff = BuffLevelFor(level);
 
@@ -249,6 +319,17 @@ namespace ACE.Server.Managers
             var questVersions = (single ? new List<uint> { quest.WeenieClassId } : ElementVersions(quest)).Select(w => WorldObjectFactory.CreateWorldObject(DatabaseManager.World.GetCachedWeenie(w), new ObjectGuid(WeaponGuid))).ToList();
             questVersions.ForEach(Strip);
             var elements = questVersions.Select(v => v.W_DamageType).ToList();
+
+            // like for like is the same attack (JJ 2026-12-27: "You run it based on the cleave ... you run a pierce rend knife at
+            // a 1/3 of the bar to make use of the pierce rend"): a slash/pierce weapon whose own cleave is pierce swings just under
+            // the thrust threshold, the most power that still thrusts, and its loot rows swing the same way with a pierce rend.
+            // Everything else at full power. power= overrides.
+            if (set == null || !set.ContainsKey("power"))
+            {
+                var dt = quest.W_DamageType;
+                var pierceCleave = (quest.GetProperty(PropertyInt.ResistanceModifierType) ?? 0) == (int)DamageType.Pierce;
+                gearPower = pierceCleave && dt.HasFlag(DamageType.Slash) && dt.HasFlag(DamageType.Pierce) ? WorldObject.ThrustThreshold - 0.01f : 1.0f;
+            }
 
             var rows = new List<GearRow>();
             List<uint> QuestSpells(WorldObject w) => w.Biota.GetKnownSpellsIds(w.BiotaDatabaseLock).Select(id => (uint)id).ToList();
@@ -304,16 +385,170 @@ namespace ACE.Server.Managers
                     }
                     rows.Add(best);
                 }
+
+                // trims=1 (JJ 2026-12-27, quest weapons at most 10% faster than like-for-like loot): the quest weapon without each
+                // of its built-in specials, and without each pair, each with the best imbue it may then take (the pair rule lets
+                // Critical Strike back in once Biting Strike is gone) and one or two transfers, against the same loot rows
+                if (trims)
+                {
+                    var specials = new List<(string Tag, Action<WorldObject> Remove)>();
+                    if (quest.CriticalFrequency != null) specials.Add(("BS", w => w.RemoveProperty(PropertyFloat.CriticalFrequency)));
+                    if (quest.GetProperty(PropertyFloat.CriticalMultiplier) != null) specials.Add(("CB", w => w.RemoveProperty(PropertyFloat.CriticalMultiplier)));
+                    if (quest.GetProperty(PropertyFloat.IgnoreArmor) != null) specials.Add(("AC", w => w.RemoveProperty(PropertyFloat.IgnoreArmor)));
+                    if (quest.GetProperty(PropertyInt.ResistanceModifierType) != null || quest.GetProperty(PropertyFloat.ResistanceModifier) != null)
+                        specials.Add(("RC", w => { w.RemoveProperty(PropertyInt.ResistanceModifierType); w.RemoveProperty(PropertyFloat.ResistanceModifier); }));
+                    var sets = specials.Select(s => new[] { s }).ToList();
+                    for (var i = 0; i < specials.Count; i++)
+                        for (var j = i + 1; j < specials.Count; j++)
+                            sets.Add(new[] { specials[i], specials[j] });
+                    foreach (var trim in sets)
+                    {
+                        var tag = "-" + string.Join("-", trim.Select(s => s.Tag));
+                        var probe = WorldObjectFactory.CreateWorldObject(DatabaseManager.World.GetCachedWeenie(quest.WeenieClassId), new ObjectGuid(WeaponGuid));
+                        foreach (var s in trim) s.Remove(probe);
+                        GearRow best = null;
+                        foreach (var transferCount in new[] { 1, 2 })
+                            foreach (var (imbueName, imbue) in QuestImbues(probe))
+                            {
+                                var versions = new List<(WorldObject, List<uint>)>();
+                                var transfers = new List<uint>();
+                                foreach (var version in questVersions)
+                                {
+                                    var weapon = WorldObjectFactory.CreateWorldObject(DatabaseManager.World.GetCachedWeenie(version.WeenieClassId), new ObjectGuid(WeaponGuid));
+                                    Strip(weapon);
+                                    foreach (var s in trim) s.Remove(weapon);
+                                    var spells = QuestSpells(weapon);
+                                    if (imbue != null)
+                                        weapon.ImbuedEffect |= imbue == ImbuedEffectType.Undef ? RendImbue(weapon) : imbue.Value;
+                                    transfers = DamageTransfers(weapon, spells, transferCount);
+                                    versions.Add((weapon, spells.Concat(transfers).ToList()));
+                                }
+                                row = BenchGear(versions, level, false, skill, monsters, scale, debuff: debuff, procSpell: questProc);
+                                Describe(row, "Quest", quest, $"{tag}: {imbueName} + {transferCount} transfer{(transferCount > 1 ? "s" : "")}", elements, transfers);
+                                if (best == null || row.Hits < best.Hits)
+                                    best = row;
+                            }
+                        if (best != null)
+                            rows.Add(best);
+                    }
+                }
             }
 
             // loot of the same weapon type in every class, in the same elements, at the same wield requirement: a sample of
             // one kind per class (its first of the type; JJ: "we already know how most will bench. what we don't know is how
             // the quest weapons bench. So do a proper sampling without overdoing it"; kinds in a class came within about 15%
             // of each other untinked, multi-strike ones on top), or every kind
+            // like for like is the same strikes too (JJ 2026-12-27): a multi-strike quest weapon samples a multi-strike loot kind first
+            // (the Royal Runed Poniard, triple strike, had been set against a one-strike Dirk, not the Jambiya), one-strike a one-strike
+            // the loot rows for one loot weapon kind: untinked, tinked, tinked + two extras, tinked + one extra
+            void AddLootRows(string className, WorldObject plain, List<LootRoll> rolls)
+            {
+                GearRow Bench(string state, bool tinked, Action<WorldObject> extras = null)
+                {
+                    var versions = new List<(WorldObject, List<uint>)>();
+                    (List<uint> Transfers, int Iron, int Granite) tink = (new List<uint>(), 0, 0);
+                    foreach (var roll in rolls)
+                    {
+                        var weapon = MakeWeapon(roll);
+                        extras?.Invoke(weapon);
+                        if (tinked)
+                            tink = Tink(weapon, buff, new List<uint>());
+                        versions.Add((weapon, tink.Transfers));
+                    }
+                    var result = BenchGear(versions, level, tinked, skill, monsters, scale, debuff: debuff);
+                    Describe(result, className, plain, state, elements, tinked ? tink.Transfers : null, tink.Iron, tink.Granite);
+                    return result;
+                }
+
+                rows.Add(Bench("untinked", false));
+                rows.Add(Bench("tinked", true));
+
+                // the same, on a roll that also came with two extra mutations: the better of Armor Cleaving + Crushing Blow and
+                // Biting Strike + Crushing Blow (Armor Cleaving + Biting Strike never came out on top)
+                GearRow best = null;
+                foreach (var (first, second) in new[] { (ExtraMutations[0], ExtraMutations[2]), (ExtraMutations[1], ExtraMutations[2]) })
+                {
+                    row = Bench($"tinked +{first.Tag}+{second.Tag}", true, w => { first.Apply(w); second.Apply(w); });
+                    if (best == null || row.Hits < best.Hits)
+                        best = row;
+                }
+                rows.Add(best);
+
+                // JJ 2026-12-26, like for like with a quest weapon that has two specials and takes its rend: a loot roll of the
+                // same damage type with ONE extra, Armor Cleaving or Crushing Blow (the better), plus its rend, fully tinked
+                GearRow bestOne = null;
+                foreach (var extra in new[] { ExtraMutations[0], ExtraMutations[2] })
+                {
+                    row = Bench($"tinked & {extra.Tag}", true, extra.Apply);
+                    if (bestOne == null || row.Hits < bestOne.Hits)
+                        bestOne = row;
+                }
+                rows.Add(bestOne);
+            }
+
+            var questMulti = quest.W_AttackType.IsMultiStrike();
+            bool SameStrikes(System.Reflection.FieldInfo f)
+            {
+                var first = ((Factories.Entity.ChanceTable<Factories.Enum.WeenieClassName>)f.GetValue(null)).Select(e => (uint)e.result).FirstOrDefault();
+                var weenie = first == 0 ? null : DatabaseManager.World.GetCachedWeenie(first);
+                var attack = weenie?.GetProperty(PropertyInt.AttackType);
+                return attack != null && ((AttackType)attack.Value).IsMultiStrike() == questMulti;
+            }
+            if (thrown)
+            {
+                // thrown weapons (JJ 2026-12-27: "dont forget thrown weapon"): ACX's Eternal thrown loot (AcxThrownWcids, 900810-900844:
+                // seven families, plain and acid/fire/frost/electric) of the family the name says, in the quest weapon's element where
+                // it rolls; a name with no family (Discus, Thorn) is set against every family, and the best counts
+                var familyWords = new (string Word, string Family)[] { ("Axe", "Axe"), ("Hatchet", "Axe"), ("Dagger", "Dagger"), ("Djarid", "Djarid"),
+                    ("Club", "Club"), ("Dart", "Dart"), ("Spiketail", "Dart"), ("Javelin", "Javelin"), ("Harpoon", "Javelin"), ("Shouken", "Shouken") };
+                var family = familyWords.FirstOrDefault(f => (quest.Name ?? "").Contains(f.Word, StringComparison.OrdinalIgnoreCase)).Family;
+                var eternal = Enumerable.Range(900810, 35).Select(i => (uint)i).Where(w => DatabaseManager.World.GetCachedWeenie(w) != null).ToList();
+                string NameOf(uint w) => DatabaseManager.World.GetCachedWeenie(w)?.GetProperty(PropertyString.Name) ?? "";
+                var families = family != null ? new[] { family } : new[] { "Dart", "Shouken", "Dagger", "Club", "Djarid", "Javelin", "Axe" };
+                foreach (var fam in families)
+                {
+                    var inFamily = eternal.Where(w => NameOf(w).Contains(fam, StringComparison.OrdinalIgnoreCase)).ToList();
+                    var thrownRolls = new List<LootRoll>();
+                    foreach (var element in elements.Distinct())
+                        foreach (var w in inFamily.Where(w => MatchesElement(DatabaseManager.World.GetCachedWeenie(w), element)).Concat(inFamily).Distinct())
+                        {
+                            var roll = RollLoot(w, gearWield);
+                            if (roll != null) { thrownRolls.Add(roll); break; }
+                        }
+                    if (thrownRolls.Count > 0)
+                        AddLootRows("Thrown", WorldObjectFactory.CreateWorldObject(DatabaseManager.World.GetCachedWeenie(thrownRolls[0].Wcid), new ObjectGuid(WeaponGuid)), thrownRolls);
+                }
+            }
+            else if (launcher)
+            {
+                // bows, crossbows and atlatls: loot of the same kind from its tier tables at the missile wield requirement, in the
+                // quest weapon's element if loot rolls that element there (elemental launchers from 315, plain ones to 290), else
+                // the kind that does: on the even dummy (resistances 1.0) the element only matters through its bonus
+                var table = quest.DefaultCombatStyle == CombatStyle.Crossbow ? typeof(CrossbowWcids) : quest.DefaultCombatStyle == CombatStyle.Atlatl ? typeof(AtlatlWcids) : typeof(BowWcids_Aluvian);
+                var tierLists = (List<Factories.Entity.ChanceTable<Factories.Enum.WeenieClassName>>)table.GetFields(BindingFlags.NonPublic | BindingFlags.Static)
+                    .First(f => f.FieldType == typeof(List<Factories.Entity.ChanceTable<Factories.Enum.WeenieClassName>>)).GetValue(null);
+                var candidates = gearTableNow[gearWield].Tiers.SelectMany(t => tierLists[t - 1].Select(e => (uint)e.result)).Distinct().ToList();
+                bool Elemental(uint w) => ((DamageType)(DatabaseManager.World.GetCachedWeenie(w)?.GetProperty(PropertyInt.DamageType) ?? 0) & Elements) != 0;
+                var rollable = candidates.Where(w => gearWield >= 315 ? Elemental(w) : !Elemental(w)).ToList();
+                var launcherRolls = new List<LootRoll>();
+                foreach (var element in elements.Distinct())
+                {
+                    var pick = rollable.Where(w => MatchesElement(DatabaseManager.World.GetCachedWeenie(w), element)).Concat(rollable).Distinct();
+                    foreach (var w in pick)
+                    {
+                        var roll = RollLoot(w, gearWield);
+                        if (roll != null) { launcherRolls.Add(roll); break; }
+                    }
+                }
+                if (launcherRolls.Count > 0)
+                    AddLootRows("Missile", WorldObjectFactory.CreateWorldObject(DatabaseManager.World.GetCachedWeenie(launcherRolls[0].Wcid), new ObjectGuid(WeaponGuid)), launcherRolls);
+            }
+            else
             foreach (var (className, _, table) in LootClasses)
             {
                 var sampled = false;
-                foreach (var field in table.GetFields(BindingFlags.NonPublic | BindingFlags.Static).Where(f => f.FieldType == typeof(Factories.Entity.ChanceTable<Factories.Enum.WeenieClassName>)))
+                foreach (var field in table.GetFields(BindingFlags.NonPublic | BindingFlags.Static).Where(f => f.FieldType == typeof(Factories.Entity.ChanceTable<Factories.Enum.WeenieClassName>))
+                    .OrderBy(f => SameStrikes(f) ? 0 : 1))
                 {
                     var wcids = ((Factories.Entity.ChanceTable<Factories.Enum.WeenieClassName>)field.GetValue(null)).Select(e => (uint)e.result).ToList();
                     var plain = WorldObjectFactory.CreateWorldObject(DatabaseManager.World.GetCachedWeenie(wcids[0]), new ObjectGuid(WeaponGuid));
@@ -325,36 +560,7 @@ namespace ACE.Server.Managers
                         continue;
                     sampled = true;
 
-                    GearRow Bench(string state, bool tinked, Action<WorldObject> extras = null)
-                    {
-                        var versions = new List<(WorldObject, List<uint>)>();
-                        (List<uint> Transfers, int Iron, int Granite) tink = (new List<uint>(), 0, 0);
-                        foreach (var roll in rolls)
-                        {
-                            var weapon = MakeWeapon(roll);
-                            extras?.Invoke(weapon);
-                            if (tinked)
-                                tink = Tink(weapon, buff, new List<uint>());
-                            versions.Add((weapon, tink.Transfers));
-                        }
-                        var result = BenchGear(versions, level, tinked, skill, monsters, scale, debuff: debuff);
-                        Describe(result, className, plain, state, elements, tinked ? tink.Transfers : null, tink.Iron, tink.Granite);
-                        return result;
-                    }
-
-                    rows.Add(Bench("untinked", false));
-                    rows.Add(Bench("tinked", true));
-
-                    // the same, on a roll that also came with two extra mutations: the better of Armor Cleaving + Crushing Blow and
-                    // Biting Strike + Crushing Blow (Armor Cleaving + Biting Strike never came out on top)
-                    GearRow best = null;
-                    foreach (var (first, second) in new[] { (ExtraMutations[0], ExtraMutations[2]), (ExtraMutations[1], ExtraMutations[2]) })
-                    {
-                        row = Bench($"tinked +{first.Tag}+{second.Tag}", true, w => { first.Apply(w); second.Apply(w); });
-                        if (best == null || row.Hits < best.Hits)
-                            best = row;
-                    }
-                    rows.Add(best);
+                    AddLootRows(className, plain, rolls);
                 }
             }
 
@@ -362,7 +568,7 @@ namespace ACE.Server.Managers
             sb.AppendLine("Quest,QuestWcid,Level,Wield,Class,Kind,Weapon,Elements,State,Damage,Variance,Workmanship,Iron,Granite,Transfers,HitsToKill,OneHitPct,TwoHitPct,AvgHit,SecondsToKill,FailedStrikePct,SlayerStoneVs");
             foreach (var r in rows)
                 sb.AppendLine(string.Join(",", Csv(quest.Name), questWcid, level, wield, r.Class, r.Kind, Csv(r.Weapon), r.Elements, r.State, r.Damage, F(r.Variance, "0.###"), r.Workmanship, r.Iron, r.Granite,
-                    r.Transfers, F(r.Hits, "0.##"), F(r.OneHit, "0"), F(r.TwoHits, "0"), F(r.AvgHit, "0.#"), F(r.Seconds, "0.#"), F(r.FailPct, "0.#"), r.SlayerVs));
+                    r.Transfers, F(r.Hits, "0.##"), F(r.OneHit, "0"), F(r.TwoHits, "0"), F(r.AvgHit, "0.##"), F(r.Seconds, "0.###"), F(r.FailPct, "0.#"), r.SlayerVs));
             var dir = Path.Combine("Logs", "acxbench");
             Directory.CreateDirectory(dir);
             var file = Path.Combine(dir, $"acxgear-{questWcid}-L{level}{(lootWield > 0 ? $"-w{gearWield}" : "")}{(single ? "-single" : "")}{(debuff ? "-debuff" : "")}-{started:yyyyMMdd-HHmmss}.csv");
@@ -372,7 +578,7 @@ namespace ACE.Server.Managers
             summary.AppendLine($"Gear bench done in {(DateTime.Now - started).TotalSeconds:0}s: {quest.Name} (wield {wield}) at L{level}{(debuff ? " with Imperil and vulns" : "")}, written to {file}.");
             foreach (var r in rows.Where(r => r.Class == "Quest"))
                 summary.AppendLine($"  {r.Weapon} {r.State}: {r.Hits:0.#} hits, one hit {r.OneHit:0}%");
-            foreach (var group in rows.Where(r => r.Class != "Quest").GroupBy(r => (r.Class, r.State.StartsWith("tinked +") ? "tinked + 2 extras" : r.State)))
+            foreach (var group in rows.Where(r => r.Class != "Quest").GroupBy(r => (r.Class, r.State.StartsWith("tinked +") ? "tinked + 2 extras" : r.State.StartsWith("tinked & ") ? "tinked + 1 extra" : r.State)))
             {
                 var top = group.OrderBy(r => r.Hits).First();
                 summary.AppendLine($"  best {group.Key.Class} {group.Key.Item2}: {top.Weapon} {top.Hits:0.#} hits, one hit {top.OneHit:0}%");
@@ -521,8 +727,10 @@ namespace ACE.Server.Managers
             if (type != WeaponType.TwoHanded && type != WeaponType.Undef)
                 return type;
             var name = weapon.Name ?? "";
-            return name.Contains("Sword") ? WeaponType.Sword : name.Contains("Axe") ? WeaponType.Axe : name.Contains("Mace") ? WeaponType.Mace
-                : name.Contains("Spear") ? WeaponType.Spear : WeaponType.Undef;
+            // any case: "Greatsword" and "Greatspear" (Singularity, Rynthid) went unmatched (JJ 2026-12-27: "isnt a greatsword basically a spadone?")
+            bool Has(string word) => name.Contains(word, StringComparison.OrdinalIgnoreCase);
+            return Has("Sword") ? WeaponType.Sword : Has("Axe") ? WeaponType.Axe : Has("Mace") ? WeaponType.Mace
+                : Has("Spear") ? WeaponType.Spear : WeaponType.Undef;
         }
 
         /// <summary>
@@ -541,17 +749,36 @@ namespace ACE.Server.Managers
         private static LootRoll RollLoot(uint wcid, int wield)
         {
             var weenie = DatabaseManager.World.GetCachedWeenie(wcid);
-            var tiers = WieldGear[wield].Tiers;
+            var tiers = gearTableNow[wield].Tiers;
             var rolls = new List<LootRoll>();
-            for (var attempt = 0; attempt < 20000 && rolls.Count < LootRollsPerKind; attempt++)
+            for (var attempt = 0; attempt < 20000 && rolls.Count < gearRolls; attempt++)
             {
+                if (attempt == 3000 && rolls.Count == 0)
+                    break;   // this weenie doesn't roll this wield requirement
                 var wo = WorldObjectFactory.CreateWorldObject(weenie, new ObjectGuid(WeaponGuid));
                 LootGenerationFactory.MutateItem(wo, new TreasureDeath { Tier = tiers[attempt % tiers.Length], LootQualityMod = 0 }, false);
                 if (wo.WieldDifficulty != wield || wo.IgnoreArmor != null || wo.CriticalFrequency != null || wo.GetProperty(PropertyFloat.CriticalMultiplier) != null || wo.SlayerCreatureType != null)
                     continue;
-                rolls.Add(new LootRoll { Wcid = wcid, Damage = wo.Damage ?? 0, Variance = wo.DamageVariance ?? 0, WeaponTime = wo.WeaponTime ?? 0, Workmanship = wo.ItemWorkmanship ?? 0, Wield = wield });
+                rolls.Add(new LootRoll { Wcid = wcid, Damage = wo.Damage ?? 0, Variance = wo.DamageVariance ?? 0, WeaponTime = wo.WeaponTime ?? 0, Workmanship = wo.ItemWorkmanship ?? 0, Wield = wield,
+                    DamageMod = wo.DamageMod, ElementalDamageBonus = wo.ElementalDamageBonus });
             }
-            return rolls.Count == 0 ? null : rolls.OrderBy(r => r.Damage * (1 - r.Variance / 2)).ElementAt(rolls.Count / 2);
+            if (rolls.Count == 0)
+                return null;
+            // each stat's own median (JJ 2026-12-27, numbers that hold still): the one roll in the middle by damage came with any
+            // speed, which moved a loot row by up to 16% from run to run
+            T Med<T>(Func<LootRoll, T> pick) => rolls.Select(pick).OrderBy(x => x).ElementAt(rolls.Count / 2);
+            if (gearMeanRolls)
+            {
+                double? MeanMod() { var v = rolls.Where(r => r.DamageMod != null).Select(r => r.DamageMod.Value).ToList(); return v.Count == 0 ? null : v.Average(); }
+                int? MeanBonus() { var v = rolls.Where(r => r.ElementalDamageBonus != null).Select(r => (double)r.ElementalDamageBonus.Value).ToList(); return v.Count == 0 ? null : (int)Math.Round(v.Average()); }
+                return new LootRoll { Wcid = wcid, Damage = (int)Math.Round(rolls.Average(r => r.Damage)), Variance = rolls.Average(r => r.Variance),
+                    WeaponTime = (int)Math.Round(rolls.Average(r => r.WeaponTime)), Workmanship = (int)Math.Round(rolls.Average(r => r.Workmanship)), Wield = wield,
+                    DamageMod = MeanMod(), ElementalDamageBonus = MeanBonus() };
+            }
+            double? MedMod() { var v = rolls.Where(r => r.DamageMod != null).Select(r => r.DamageMod.Value).OrderBy(x => x).ToList(); return v.Count == 0 ? null : v[v.Count / 2]; }
+            int? MedBonus() { var v = rolls.Where(r => r.ElementalDamageBonus != null).Select(r => r.ElementalDamageBonus.Value).OrderBy(x => x).ToList(); return v.Count == 0 ? null : v[v.Count / 2]; }
+            return new LootRoll { Wcid = wcid, Damage = Med(r => r.Damage), Variance = Med(r => r.Variance), WeaponTime = Med(r => r.WeaponTime), Workmanship = Med(r => r.Workmanship), Wield = wield,
+                DamageMod = MedMod(), ElementalDamageBonus = MedBonus() };
         }
 
         private static WorldObject MakeWeapon(LootRoll roll)
@@ -580,9 +807,18 @@ namespace ACE.Server.Managers
         {
             weapon.ImbuedEffect |= RendImbue(weapon);
             var transfers = DamageTransfers(weapon, owned, weapon.MaxExtraSpellsCount);
+            if (IsLauncher(weapon) || weapon.DefaultCombatStyle == CombatStyle.ThrownWeapon)
+            {
+                // a launcher's (and a thrown weapon's, its own ammunition) tinks are all Mahogany (+0.04 damage multiplier each; JJ: "Unless you are bow then it's all mahog")
+                var mahogany = Math.Max(0, MaxTinks - weapon.NumTimesTinkered - 1);
+                for (var i = 0; i < mahogany; i++)
+                    MutationCache.GetMutation(MahoganyMutation).TryMutate(weapon);
+                weapon.NumTimesTinkered += mahogany + 1;
+                return (transfers, 0, 0);
+            }
 
             var tinks = Math.Max(0, MaxTinks - weapon.NumTimesTinkered - 1);
-            var iron = BestIron(weapon, BloodDrinkerBuff[buff] + (transfers.Contains(LegendaryBloodThirst) || owned.Contains(LegendaryBloodThirst) ? 10 : 0), tinks);
+            var iron = BestIron(weapon, BloodDrinkerBuff[buff] + BloodThirstIn(transfers.Concat(owned)), tinks);
             var variance = weapon.DamageVariance ?? 0;
             weapon.Damage = (weapon.Damage ?? 0) + iron;
             weapon.DamageVariance = variance * Math.Pow(0.8, tinks - iron);
@@ -613,7 +849,16 @@ namespace ACE.Server.Managers
         /// element, else slash for a slash/thrust weapon (it slashes at the bench's full power, ThrustThreshold), else its
         /// one physical type
         /// </summary>
-        private static ImbuedEffectType RendImbue(WorldObject weapon) => WorldObject.GetRendDamageType(AttackDamageType(weapon));
+        private static ImbuedEffectType RendImbue(WorldObject weapon) =>
+            WorldObject.GetRendDamageType(IsLauncher(weapon) ? MissileDamageType(weapon, AmmoObject(weapon, gearTierNow)) : AttackDamageType(weapon));
+
+        /// <summary>The tier's arrows, quarrels or darts for a launcher, not equipped (for its damage type)</summary>
+        private static WorldObject AmmoObject(WorldObject weapon, int tier)
+        {
+            var style = weapon.DefaultCombatStyle;
+            var ammoWcid = style == CombatStyle.Crossbow ? QuarrelsByTier[tier - 1] : style == CombatStyle.Atlatl ? DartsByTier[tier - 1] : ArrowsByTier[tier - 1];
+            return WorldObjectFactory.CreateWorldObject(DatabaseManager.World.GetCachedWeenie(ammoWcid), new ObjectGuid(AmmoGuid));
+        }
 
         /// <summary>
         /// The damage spells a weapon lacks, best first, for its transfer slots: Legendary Blood Thirst, the damage
@@ -622,9 +867,24 @@ namespace ACE.Server.Managers
         private static List<uint> DamageTransfers(WorldObject weapon, List<uint> owned, int slots)
         {
             // the attribute the damage reads (Creature.GetAttributeMod): Coordination for bows, crossbows and finesse
-            var attribute = weapon.IsBow || weapon.WeaponSkill == Skill.FinesseWeapons ? LegendaryCoordination : LegendaryStrength;
-            return new[] { LegendaryBloodThirst, attribute, LegendaryQuickness }.Where(id => !owned.Contains(id)).Take(Math.Max(0, slots)).ToList();
+            var attribute = IsLauncher(weapon) || weapon.DefaultCombatStyle == CombatStyle.ThrownWeapon || weapon.IsBow || weapon.WeaponSkill == Skill.FinesseWeapons
+                ? LegendaryCoordination : LegendaryStrength;
+            // at the band's grade (BandCantrip: 0 = none at this level), and not one the weapon already has at any grade
+            return new[] { LegendaryBloodThirst, attribute, LegendaryQuickness }.Where(id => !CantripFamily(id).Any(owned.Contains))
+                .Select(BandCantrip).Where(id => id != 0).Take(Math.Max(0, slots)).ToList();
         }
+
+        /// <summary>A Legendary damage cantrip and its Epic, Major and Minor grades</summary>
+        private static IEnumerable<uint> CantripFamily(uint legendary)
+        {
+            yield return legendary;
+            if (CantripGrades.TryGetValue(legendary, out var grade)) { yield return grade.Epic; yield return grade.Major; }
+            if (MinorGrades.TryGetValue(legendary, out var minor)) yield return minor;
+        }
+
+        /// <summary>Blood Thirst's damage among these spells, the best grade: Legendary 10, Epic 7, Major 4, Minor 2</summary>
+        private static int BloodThirstIn(IEnumerable<uint> spells) =>
+            spells.Select(id => id switch { 6089u => 10, 4661u => 7, 2586u => 4, 2598u => 2, _ => 0 }).DefaultIfEmpty(0).Max();
 
         /// <summary>
         /// The imbues a quest weapon could take (JJ 2026-11-15: "Maybe allow one imbue on quest weapons and two spell
@@ -770,7 +1030,7 @@ namespace ACE.Server.Managers
         {
             var weenie = DatabaseManager.World.GetCachedWeenie(wcid);
             var rolls = new List<LootRoll>();
-            for (var attempt = 0; attempt < 2000 && rolls.Count < LootRollsPerKind; attempt++)
+            for (var attempt = 0; attempt < 2000 && rolls.Count < gearRolls; attempt++)
             {
                 var wo = WorldObjectFactory.CreateWorldObject(weenie, new ObjectGuid(WeaponGuid));
                 LootGenerationFactory.MutateItem(wo, new TreasureDeath { Tier = tier, LootQualityMod = 0 }, false);
@@ -1025,8 +1285,9 @@ namespace ACE.Server.Managers
             return BenchDamageTypes.All(type => creature.GetResistanceMod(Creature.GetResistanceType(type)) <= own + 0.0001);
         }
 
-        private static GearRow BenchGear(List<(WorldObject Weapon, List<uint> Spells)> versions, int level, bool slayer, int skillBase, List<MonsterInfo> monsters, double scale, bool real = false, int swings = 10, bool debuff = false, DamageType weakTo = DamageType.Undef, uint procSpell = 0)
+        private static GearRow BenchGear(List<(WorldObject Weapon, List<uint> Spells)> versions, int level, bool slayer, int skillBase, List<MonsterInfo> monsters, double scale, bool real = false, int swings = 0, bool debuff = false, DamageType weakTo = DamageType.Undef, uint procSpell = 0)
         {
+            if (swings <= 0) swings = gearSwings;
             var buff = BuffLevelFor(level);
             var row = new GearRow { Damage = versions[0].Weapon.Damage ?? 0, Variance = versions[0].Weapon.DamageVariance ?? 0 };
 
@@ -1069,25 +1330,68 @@ namespace ACE.Server.Managers
 
             // no slayer stone on tinked loot (JJ 2026-11-15: "Slayers are rarity. Most people will not have a slayer on every
             // weapon. So leave slayer out of the benching"); a weapon's own slayer still counts, on its own creature type
+            var targets = new List<(Creature Creature, double Health, int Spots)>();
             foreach (var monster in monsters.Where(m => m.Level >= low && m.Level <= high))
             {
-                Creature creature;
+                Creature made;
                 try
                 {
-                    creature = WorldObjectFactory.CreateWorldObject(DatabaseManager.World.GetCachedWeenie(monster.Wcid), new ObjectGuid(MonsterGuid)) as Creature;
+                    made = WorldObjectFactory.CreateWorldObject(DatabaseManager.World.GetCachedWeenie(monster.Wcid), new ObjectGuid(MonsterGuid)) as Creature;
                 }
                 catch
                 {
                     continue;
                 }
-                if (creature == null || creature.Invincible)
+                if (made == null || made.Invincible)
                     continue;
-                if (weakTo != DamageType.Undef && !IsWeakTo(creature, weakTo))
+                if (weakTo != DamageType.Undef && !IsWeakTo(made, weakTo))
                     continue;
-                creature.Location = new Position(BenchCell, 50.0f, 51.0f, 0.0f, 0, 0, 1, 0);
-                var health = (double)creature.Health.MaxValue;
-                if (health <= 0)
+                made.Location = new Position(BenchCell, 50.0f, 51.0f, 0.0f, 0, 0, 1, 0);
+                if (made.Health.MaxValue <= 0)
                     continue;
+                targets.Add((made, made.Health.MaxValue, monster.Spots));
+            }
+
+            // dummy=1 (JJ 2026-12-27: "bench them against the target dummy at 1.0 defense to everything ... with the armor for that
+            // level"): one target in place of the spawn mix, its body armor the spawn-weighted median of the band's monsters (the mean
+            // over each one's body parts), every armor-vs-type and resistance 1.0, health the band's median; the median monster
+            // changed from run to run, which moved results ~10 points
+            if (gearDummy && targets.Count > 0)
+            {
+                double WeightedMedian(Func<(Creature Creature, double Health, int Spots), double> pick)
+                {
+                    var total = targets.Sum(t => t.Spots);
+                    var acc = 0.0;
+                    foreach (var t in targets.OrderBy(pick))
+                    {
+                        acc += t.Spots;
+                        if (acc * 2 >= total)
+                            return pick(t);
+                    }
+                    return pick(targets[^1]);
+                }
+                double MeanArmor((Creature Creature, double Health, int Spots) t) =>
+                    t.Creature.Biota.PropertiesBodyPart?.Count > 0 ? t.Creature.Biota.PropertiesBodyPart.Values.Average(b => b.BaseArmor) : 0;
+                var armor = (int)Math.Round(WeightedMedian(MeanArmor));
+                var dummyHealth = WeightedMedian(t => t.Health);
+                var dummy = targets.OrderBy(t => Math.Abs(t.Health - dummyHealth)).First().Creature;
+                // its own copy of the body parts: a creature can share its weenie's (WeenieConverter), and those are the world's
+                dummy.Biota.PropertiesBodyPart = dummy.Biota.PropertiesBodyPart?.ToDictionary(kv => kv.Key, kv => { var part = kv.Value.Clone(); part.BaseArmor = armor; return part; });
+                // every armor-vs-type multiplier and resistance 1.0, an even playing field (JJ 2026-12-27: "once you change the
+                // resistances then you might as well use the mob.. Don't change that I want a even playing field"); only the base
+                // armor comes from the level
+                foreach (var prop in new[] { PropertyFloat.ArmorModVsSlash, PropertyFloat.ArmorModVsPierce, PropertyFloat.ArmorModVsBludgeon, PropertyFloat.ArmorModVsFire,
+                    PropertyFloat.ArmorModVsCold, PropertyFloat.ArmorModVsAcid, PropertyFloat.ArmorModVsElectric, PropertyFloat.ArmorModVsNether,
+                    PropertyFloat.ResistSlash, PropertyFloat.ResistPierce, PropertyFloat.ResistBludgeon, PropertyFloat.ResistFire, PropertyFloat.ResistCold,
+                    PropertyFloat.ResistAcid, PropertyFloat.ResistElectric, PropertyFloat.ResistNether })
+                    dummy.SetProperty(prop, 1.0);
+                targets = new List<(Creature Creature, double Health, int Spots)> { (dummy, dummyHealth, 1) };
+                row.DummyArmor = armor;
+                row.DummyHealth = dummyHealth;
+            }
+
+            foreach (var (creature, health, spots) in targets)
+            {
 
                 // the attack skill sits at the wield requirement (for rending), so the monster's melee defense goes to its
                 // attribute part only: defense never enters damage, and every swing must land
@@ -1108,8 +1412,7 @@ namespace ACE.Server.Managers
 
                 // proc=1: the weapon's own cast on hit, on the monster all fight (its best case: a Runed weapon's Gossamer
                 // Flesh, 7.5-10% a strike, two strikes a swing, is up most of a fight; JJ 2026-12-24 "that might be OP")
-                if (procSpell != 0)
-                    creature.EnchantmentManager.Add(new ACE.Server.Entity.Spell(procSpell), setups[0].Attacker, null);
+                // (since 2026-12-27 it is rolled per strike in BenchSwings, JJ: "the vuln is a random hit")
 
                 var bestHit = 0.0;
                 var bestDps = 0.0;
@@ -1127,7 +1430,7 @@ namespace ACE.Server.Managers
                     if (ammo != null)
                         BenchShots(attacker, weapon, ammo, creature, sums, swings);
                     else
-                        BenchSwings(attacker, weapon, creature, sums, 1.0f, swings, scale);
+                        BenchSwings(attacker, weapon, creature, sums, gearPower, swings, scale, procSpell, weapon.ProcSpellRate ?? 0, health);
                     attacker.TryDequipObject(weapon.Guid, out _, out _);
                     strikes += sums.Swings;
                     failures += sums.Failures;
@@ -1142,7 +1445,7 @@ namespace ACE.Server.Managers
                     }
                 }
                 if (bestHit > 0)
-                    results.Add((health / bestHit, bestHit, health / bestDps, monster.Spots));
+                    results.Add((health / bestHit, bestHit, health / bestDps, spots));
             }
 
             row.FailPct = strikes > 0 ? failures * 100 / strikes : 0;   // attacks that never landed (should be 0)

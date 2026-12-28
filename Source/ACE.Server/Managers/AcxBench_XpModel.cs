@@ -361,8 +361,28 @@ namespace ACE.Server.Managers
         /// <summary>
         /// Full-power melee swings at medium height, as BenchMelee (swing animation + bar refill, strikes, bleed)
         /// </summary>
-        private static void BenchSwings(Player attacker, WorldObject weapon, Creature target, Sums sums, float power, int swings, double bleedScale)
+        private static void BenchSwings(Player attacker, WorldObject weapon, Creature target, Sums sums, float power, int swings, double bleedScale,
+            uint procSpell = 0, double procRate = 0, double killHealth = 0)
         {
+            // a cast-on-strike, as the game rolls it (JJ 2026-12-27: "the vuln is a random hit. So sometimes it should land and
+            // sometimes it shouldnt"): each landed strike rolls the weapon's ProcSpellRate (WorldObject.TryProcItem); a landed proc
+            // puts the spell on the target for its duration; every killHealth of damage is a kill, and the next target starts
+            // without it. The target's resist roll is left out.
+            var proc = procSpell != 0 && procRate > 0 && killHealth > 0 ? new ACE.Server.Entity.Spell(procSpell) : null;
+            var procUntil = -1.0;
+            var procOn = false;
+            var killDamage = 0.0;
+            void SetProc(bool on)
+            {
+                if (proc == null || on == procOn)
+                    return;
+                procOn = on;
+                if (on)
+                    target.EnchantmentManager.Add(proc, attacker, null);
+                else if (target.EnchantmentManager.GetEnchantment(proc.Id) is PropertiesEnchantmentRegistry entry)
+                    target.EnchantmentManager.Remove(entry, false);
+            }
+
             var stance = attacker.GetCombatStance();
             attacker.CurrentMotionState = new Motion(stance);
             attacker.PowerLevel = power;
@@ -382,19 +402,38 @@ namespace ACE.Server.Managers
                 if (strikes != frames.Count)
                     strikes = frames.Count;
 
+                SetProc(sums.Time < procUntil);
                 var swingDamage = 0.0f;
                 for (var s = 0; s < strikes; s++)
                 {
                     var damageEvent = Hit(attacker, target, weapon, sums);
                     if (damageEvent != null)
+                    {
                         swingDamage += damageEvent.Damage;
+                        if (proc != null && damageEvent.Damage > 0)
+                        {
+                            killDamage += damageEvent.Damage;
+                            if (ACE.Common.ThreadSafeRandom.Next(0.0f, 1.0f) < procRate)
+                            {
+                                procUntil = sums.Time + proc.Duration;
+                                SetProc(true);
+                            }
+                        }
+                    }
                 }
                 if (bleeds && swingDamage > 0)
                     sums.Bleed += 0.9 * Math.Round((5 + (int)Math.Round(swingDamage)) * bleedScale);
                 sums.Direct += swingDamage;
                 sums.Time += animLength + power * attacker.GetAcxSingleWeaponRefillMod();
                 sums.Swings++;
+                if (proc != null && killDamage >= killHealth)
+                {
+                    killDamage = 0;
+                    procUntil = -1;
+                    SetProc(false);
+                }
             }
+            SetProc(false);
         }
     }
 }
