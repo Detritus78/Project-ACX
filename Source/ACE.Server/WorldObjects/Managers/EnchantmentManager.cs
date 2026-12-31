@@ -1207,6 +1207,15 @@ namespace ACE.Server.WorldObjects.Managers
         }
 
         /// <summary>
+        /// Project ACX: ends the cooldown this item started, for a use that came to nothing
+        /// </summary>
+        public void AcxCancelCooldown(WorldObject item)
+        {
+            if (item.CooldownId != null)
+                Remove(GetEnchantment(GetCooldownSpellID(item.CooldownId.Value)), false);
+        }
+
+        /// <summary>
         /// Returns TRUE if this item can be activated at this time
         /// </summary>
         public bool CheckCooldown(int? sharedCooldownID)
