@@ -281,3 +281,8 @@ INSERT INTO landblock_instance (guid, weenie_Class_Id, obj_Cell_Id, origin_X, or
     (0x7F682E00, 901008, 0xF6820033, 145.337, 63.357, 58.198, -0.098031, 0, 0, -0.995183, 0),   -- Refuge: the ruin,
     (0x7F682E01, 901006, 0xF6820033, 144.3610, 58.4530, 58.000, 0.634382, 0, 0, -0.773019, 0),
     (0x7F682E02, 901007, 0xF6820033, 144.3610, 58.4530, 60.290, -0.098031, 0, 0, -0.995183, 0);
+
+-- Concordia's Base of the Timaru Plateau Portal (901053, 95-portal-looks.sql) sets you down in Timaru itself. The base game's
+-- own portal of that name (11959) still goes to the foot of the plateau.
+UPDATE weenie_properties_position SET obj_Cell_Id = 0x1DB60016, origin_X = 63.883301, origin_Y = 135.003601, origin_Z = 90.005005,
+    angles_W = 0.682952, angles_X = 0, angles_Y = 0, angles_Z = -0.730463 WHERE object_Id = 901053 AND position_Type = 2;

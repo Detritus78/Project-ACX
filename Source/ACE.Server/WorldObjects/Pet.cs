@@ -93,11 +93,14 @@ namespace ACE.Server.WorldObjects
             // All pets don't leave corpses, this maybe should have been in data, but isn't so lets make sure its true.
             NoCorpse = true;
 
-            var success = EnterWorld();
+            var success = EnterWorld() || AcxEnterBeside(player, playerRadius + petRadius);
 
             if (!success)
             {
                 player.SendTransientError($"Couldn't spawn {Name}");
+
+                // Project ACX: no pet, no cooldown (it began before the pet was placed: WorldObject.OnActivate)
+                player.EnchantmentManager.AcxCancelCooldown(petDevice);
                 return false;
             }
 
@@ -111,6 +114,33 @@ namespace ACE.Server.WorldObjects
                 nextSlowTickTime = Time.GetUnixTime();
 
             return true;
+        }
+
+        /// <summary>
+        /// Project ACX: a combat pet with no room in front of its owner (a wall, a slope) stands close beside or behind them,
+        /// or where they stand: pets are ethereal (JJ 2026-12-30, Eitri in the Singularity Bore: 21 summons of a day came to
+        /// nothing, each with its 45 second cooldown)
+        /// </summary>
+        private bool AcxEnterBeside(Player player, float touching)
+        {
+            if (IsPassivePet)
+                return false;
+
+            foreach (var degrees in new[] { 0, 45, -45, 90, -90, 135, -135, 180 })
+            {
+                var facing = new Position(player.Location);
+                facing.Rotation *= Quaternion.CreateFromAxisAngle(Vector3.UnitZ, degrees * (float)Math.PI / 180.0f);
+
+                Location = facing.InFrontOf(touching);
+                Location.Rotation = player.Location.Rotation;
+                Location.LandblockId = new LandblockId(Location.GetCell());
+
+                if (EnterWorld())
+                    return true;
+            }
+
+            Location = new Position(player.Location);
+            return EnterWorld();
         }
 
         public bool? HandleCurrentActivePet(Player player)
