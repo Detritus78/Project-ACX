@@ -54,7 +54,7 @@ namespace ACE.Server.WorldObjects
                 delayChain.AddDelaySeconds(0.001f);     // ensuring this message gets sent after player broadcasts above...
                 delayChain.AddAction(this, () =>
                 {
-                    EnqueueBroadcast(new GameMessageParentEvent(this, ammo, ACE.Entity.Enum.ParentLocation.RightHand, ACE.Entity.Enum.Placement.RightHandCombat));
+                    EnqueueBroadcast(new GameMessageParentEvent(this, ammo, ACE.Entity.Enum.ParentLocation.RightHand, ACE.Server.Factories.Tables.Wcids.AcxThrownWcids.HandPlacement(ammo.WeenieClassId)));
                 });
                 delayChain.EnqueueChain();
             });

@@ -364,7 +364,7 @@ namespace ACE.Server.Command.Handlers
             foreach (var p in parameters)
             {
                 var kv = p.Split('=');
-                if (kv.Length == 2 && new[] { "bs", "cb", "ac", "rc", "rctype", "power", "swings", "dummy", "rolls", "dmgmod", "dmg" }.Contains(kv[0].ToLowerInvariant())
+                if (kv.Length == 2 && new[] { "bs", "cb", "ac", "rc", "rctype", "power", "swings", "dummy", "rolls", "dmgmod", "dmg", "cantrips" }.Contains(kv[0].ToLowerInvariant())
                     && double.TryParse(kv[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v))
                     set[kv[0].ToLowerInvariant()] = v;
             }

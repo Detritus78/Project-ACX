@@ -18,7 +18,7 @@ namespace ACE.Server.WorldObjects
             && ((WeenieType == WeenieType.MeleeWeapon || WeenieType == WeenieType.MissileLauncher || WeenieType == WeenieType.Caster)
                     && (WieldDifficulty != null || (Biota.PropertiesSpellBook?.Count ?? 0) > 0)
                 // the quest and boss thrown weapons, by name: a thrown weapon is neither a melee weapon nor a launcher
-                || Factories.Tables.Wcids.AcxThrownWcids.IsQuestThrown(WeenieClassId));
+                || Factories.Tables.Wcids.AcxThrownWcids.IsQuestThrown(WeenieClassId) || Factories.Tables.Wcids.AcxBombWcids.IsRare(WeenieClassId));
 
         public const int AcxQuestWeaponTransfers = 2;
 
