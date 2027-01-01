@@ -298,7 +298,7 @@ namespace ACE.Server.WorldObjects
             {
                 if (CombatMode == CombatMode.Missile)
                 {
-                    EnqueueBroadcast(new GameMessageParentEvent(this, ammo, ACE.Entity.Enum.ParentLocation.RightHand, ACE.Entity.Enum.Placement.RightHandCombat));
+                    EnqueueBroadcast(new GameMessageParentEvent(this, ammo, ACE.Entity.Enum.ParentLocation.RightHand, ACE.Server.Factories.Tables.Wcids.AcxThrownWcids.HandPlacement(ammo.WeenieClassId)));
 
                     if (ammo == weapon)
                         ammo.BroadcastAcxEffects(this);   // Project ACX: a thrown weapon's effects went when it was hidden at the throw

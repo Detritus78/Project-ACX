@@ -65,7 +65,20 @@ namespace ACE.Server.Factories.Tables.Wcids
 
         public static bool IsQuestThrown(uint wcid) => IsUnique(wcid) && (wcid < FirstUnique || wcid >= FirstQuestUnique);
 
-        public static bool IsUnique(uint wcid) => wcid == Discus || wcid >= FirstUnique && wcid <= LastUnique || wcid == StormingPortalAxe || wcid == VortexThorn;
+        // the five rare thrown weapons (acx/Content/thrown/60-rare-thrown-and-bombs.sql; JJ 2027-01-01: "Lets build out the bomb
+        // and TW rares"): fixed numbers, and a quest weapon's imbue and transfers, as retail's rares get
+        private const uint FirstRare = 900960, LastRare = 900964;
+
+        /// <summary>
+        /// How a thrown weapon sits in the hand. Firebird's Talon is a claw's model, whose combat frame wears it on the back of the
+        /// hand; its belt frame goes through the fist, as the sickle and every thrown weapon does (JJ 2027-01-01: "its on the wrong side of the hand
+        /// if you are throwing it")
+        /// </summary>
+        public static ACE.Entity.Enum.Placement HandPlacement(uint wcid) => wcid == 900963 ? ACE.Entity.Enum.Placement.Belt : ACE.Entity.Enum.Placement.RightHandCombat;
+
+        public static bool IsRare(uint wcid) => wcid >= FirstRare && wcid <= LastRare;
+
+        public static bool IsUnique(uint wcid) => IsRare(wcid) || wcid == Discus || wcid >= FirstUnique && wcid <= LastUnique || wcid == StormingPortalAxe || wcid == VortexThorn;
 
         // a retail thrown weapon a monster wields and drops (create list: wield + treasure), and the Eternal copy its
         // corpse gets (Creature_Death): the monster keeps throwing retail's

@@ -557,7 +557,7 @@ namespace ACE.Server.WorldObjects
                     }
                     else
                     {
-                        placement = ACE.Entity.Enum.Placement.RightHandCombat;
+                        placement = ACE.Server.Factories.Tables.Wcids.AcxThrownWcids.HandPlacement(item.WeenieClassId);
                         parentLocation = ACE.Entity.Enum.ParentLocation.RightHand;
                     }
                     break;

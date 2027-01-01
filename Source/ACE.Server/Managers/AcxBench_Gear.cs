@@ -253,6 +253,17 @@ namespace ACE.Server.Managers
         /// <summary>dummy=1: one target at the band's median armor and health, 1.0 to everything (see BenchGear); its default
         /// swings 2000 and loot rolls 401 per kind, so the numbers hold still from run to run.</summary>
         private static bool gearDummy;
+
+        /// <summary>cantrips=0: no cantrips on either side, neither the weapon's own nor transferred ones (JJ 2027-01-01: "Lets just
+        /// remove the additional cantrips all together"): a geared character wears them elsewhere, and the loot had three Legendary
+        /// ones where a rare has the Epics it comes with</summary>
+        private static bool gearNoCantrips;
+
+        private static bool IsCantrip(uint spell)
+        {
+            var name = new ACE.Server.Entity.Spell(spell).Name ?? "";
+            return name.StartsWith("Minor ") || name.StartsWith("Major ") || name.StartsWith("Epic ") || name.StartsWith("Legendary ");
+        }
         /// <summary>Thrown loot: each stat's average, not its median (JJ 2026-12-28 thrown review): a thrown weapon's own damage
         /// comes from its tier, and a wield requirement two tiers roll (250: tiers 2 and 3, darts about 12 and 26) put the median on
         /// either side from run to run, moving results by 30 points</summary>
@@ -263,6 +274,7 @@ namespace ACE.Server.Managers
         {
             gearPower = set != null && set.TryGetValue("power", out var pw) ? (float)Math.Clamp(pw, 0.0, 1.0) : 1.0f;
             gearDummy = set != null && set.TryGetValue("dummy", out var dm) && dm > 0;
+            gearNoCantrips = set != null && set.TryGetValue("cantrips", out var cn) && cn <= 0;
             gearSwings = set != null && set.TryGetValue("swings", out var sw) ? Math.Clamp((int)sw, 1, 100000) : gearDummy ? 20000 : 10;
             gearRolls = set != null && set.TryGetValue("rolls", out var rl) ? Math.Clamp((int)rl, 1, 5001) : gearDummy ? 2001 : 41;
             var started = DateTime.Now;
@@ -332,7 +344,7 @@ namespace ACE.Server.Managers
             }
 
             var rows = new List<GearRow>();
-            List<uint> QuestSpells(WorldObject w) => w.Biota.GetKnownSpellsIds(w.BiotaDatabaseLock).Select(id => (uint)id).ToList();
+            List<uint> QuestSpells(WorldObject w) => w.Biota.GetKnownSpellsIds(w.BiotaDatabaseLock).Select(id => (uint)id).Where(id => !gearNoCantrips || !IsCantrip(id)).ToList();
 
             // the quest weapon as it comes, and tinked if it takes tinkering (Stormwood: workmanship, no imbue)
             var questProc = proc ? quest.GetProperty(PropertyDataId.ProcSpell) ?? 0u : 0u;
@@ -866,6 +878,9 @@ namespace ACE.Server.Managers
         /// </summary>
         private static List<uint> DamageTransfers(WorldObject weapon, List<uint> owned, int slots)
         {
+            if (gearNoCantrips)
+                return new List<uint>();
+
             // the attribute the damage reads (Creature.GetAttributeMod): Coordination for bows, crossbows and finesse
             var attribute = IsLauncher(weapon) || weapon.DefaultCombatStyle == CombatStyle.ThrownWeapon || weapon.IsBow || weapon.WeaponSkill == Skill.FinesseWeapons
                 ? LegendaryCoordination : LegendaryStrength;

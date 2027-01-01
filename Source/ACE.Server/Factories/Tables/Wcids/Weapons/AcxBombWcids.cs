@@ -32,9 +32,14 @@ namespace ACE.Server.Factories.Tables.Wcids
 
         private const uint First = Fire, LastDamage = Nether;
 
-        public static bool IsBomb(uint wcid) => wcid >= First && wcid <= Healing;
+        // the five rare bombs (acx/Content/thrown/60-rare-thrown-and-bombs.sql): fixed numbers, never rolled as loot
+        private const uint FirstRare = 900965, LastRare = 900969;
 
-        public static bool IsDamageBomb(uint wcid) => wcid >= First && wcid <= LastDamage;
+        public static bool IsRare(uint wcid) => wcid >= FirstRare && wcid <= LastRare;
+
+        public static bool IsBomb(uint wcid) => wcid >= First && wcid <= Healing || IsRare(wcid);
+
+        public static bool IsDamageBomb(uint wcid) => wcid >= First && wcid <= LastDamage || IsRare(wcid);
 
         public static bool IsHealingBomb(uint wcid) => wcid == Healing;
 
