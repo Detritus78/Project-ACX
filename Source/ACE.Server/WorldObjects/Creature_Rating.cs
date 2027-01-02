@@ -240,7 +240,7 @@ namespace ACE.Server.WorldObjects
 
             // nether DoTs as negative DRR?
             // TODO: this should be factored in as a separate nether damage rating...
-            var netherDotDamageRating = directDamage ? EnchantmentManager.GetNetherDotDamageRating() : 0;
+            var netherDotDamageRating = directDamage ? (int)System.Math.Round(EnchantmentManager.GetNetherDotDamageRating() * AcxNetherDotMod()) : 0;   // Project ACX: resisted as the ticks are
 
             var augBonus = 0;
             var lumAugBonus = 0;

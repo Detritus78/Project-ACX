@@ -257,6 +257,7 @@ namespace ACE.Server.Managers
             { Skill.HeavyWeapons, new uint[] { 4624 } }, { Skill.MissileWeapons, new uint[] { 4628, 4522, 4534 } }, { Skill.WarMagic, new uint[] { 4638 } },
             { Skill.Shield, new uint[] { 5858 } }, { Skill.Summoning, new uint[] { 6123 } }, { Skill.DualWield, new uint[] { 5810 } },
             { Skill.Alchemy, new uint[] { 4506 } },   // Incantation of Alchemy Mastery Self
+            { Skill.VoidMagic, new uint[] { 5418 } },
         };
         private static readonly uint[] SurvivalLifeBuffs = { 4291, 4460, 4462, 4464, 4466, 4468, 4470, 4472, 4496, 4498, 4494 };   // Armor Self, 7 protections, Regeneration, Rejuvenation, Mana Renewal
         private static readonly uint[] SurvivalArmorBuffs = { 4407, 4391, 4393, 4397, 4401, 4403, 4409, 4412 };                   // Impenetrability, 7 banes
@@ -267,7 +268,7 @@ namespace ACE.Server.Managers
         private static readonly Dictionary<DamageType, uint> SurvivalBolts = new()
         {
             { DamageType.Fire, 4439 }, { DamageType.Cold, 4447 }, { DamageType.Electric, 4451 }, { DamageType.Acid, 4433 },
-            { DamageType.Pierce, 4443 }, { DamageType.Slash, 4457 }, { DamageType.Bludgeon, 4455 },
+            { DamageType.Pierce, 4443 }, { DamageType.Slash, 4457 }, { DamageType.Bludgeon, 4455 }, { DamageType.Nether, 5356 },
         };
 
         // level 200 summons (570 Summoning) and level 180 (530): Skeleton Samurai / Bushi in four elements (pet weenies)
@@ -373,7 +374,7 @@ namespace ACE.Server.Managers
             { 6040, (4683, 2501) }, { 6043, (4686, 2504) }, { 6044, (4687, 2505) }, { 6047, (4691, 2509) }, { 6053, (4694, 2513) }, { 6054, (4695, 2514) },
             { 6055, (4696, 2515) }, { 6063, (4704, 2524) }, { 6064, (4705, 2525) }, { 6069, (5896, 5891) }, { 6072, (4712, 2531) }, { 6073, (5034, 5070) },
             { 6075, (4715, 2534) }, { 6089, (4661, 2586) }, { 6094, (4666, 2591) }, { 6101, (4227, 2577) }, { 6102, (4911, 2571) }, { 6103, (3963, 2572) },
-            { 6104, (4226, 2573) }, { 6105, (3964, 2574) }, { 6106, (4019, 2575) }, { 6107, (3965, 2576) }, { 6125, (6124, 6126) },
+            { 6104, (4226, 2573) }, { 6105, (3964, 2574) }, { 6106, (4019, 2575) }, { 6107, (3965, 2576) }, { 6125, (6124, 6126) }, { LegendarySpiritThirst, (4670, 3250) }, { 6074, (5429, 5428) },
         };
 
         // The class bench's band (JJ 2026-11-19, a level 15 weapon benched with Legendary transfers: "No weapon at that range woudl
@@ -422,6 +423,7 @@ namespace ACE.Server.Managers
             { Skill.HeavyWeapons, 6072 }, { Skill.LightWeapons, 6043 }, { Skill.FinesseWeapons, 6047 }, { Skill.TwoHandedCombat, 6073 },
             { Skill.MissileWeapons, 6044 }, { Skill.WarMagic, 6075 }, { Skill.Shield, 6069 },
             { Skill.Alchemy, 6040 },   // Legendary Alchemical Prowess
+            { Skill.VoidMagic, 6074 },
         };
 
         private static Player CreateSurvivor(SurvivalBuild b, int level, int lumPercent, Sheet sheet)
@@ -862,9 +864,10 @@ namespace ACE.Server.Managers
             else
             {
                 var caster = CloneRolled(gear.Casters[version], WeaponGuid);
-                ImbueReal(caster, ImbuedEffectType.Undef);
+                ImbueReal(caster, classCasterImbue);
                 for (var i = caster.NumTimesTinkered; i < MaxTinks; i++)
                     MutationCache.GetMutation(GreenGarnetMutation).TryMutate(caster);
+                TransferReal(caster, new[] { LegendarySpiritThirst });   // a caster's Blood Thirst (2027-01-01: melee and missile had theirs)
                 loadout.Weapon = caster;
                 loadout.Bolt = new Spell(BuffAt(SurvivalBolts.TryGetValue(caster.W_DamageType, out var bolt) ? bolt : 4439u, buff));   // the bolt of the character's spell level
                 loadout.Name = $"{caster.Name} {caster.ElementalDamageMod:0.###} (tinked) + {loadout.Bolt.Name}";
@@ -957,6 +960,8 @@ namespace ACE.Server.Managers
         {
             if (spellLevel >= 8)
                 return incantation;
+            if (spellLevel == 7 && VoidSevenths.TryGetValue(incantation, out var seventh))
+                return seventh;   // no void family in SpellLevelProgression
             var family = Factories.Tables.SpellLevelProgression.GetSpellLevels((SpellId)incantation);
             return family != null && family.Count >= spellLevel && spellLevel >= 1 ? (uint)family[spellLevel - 1] : incantation;
         }
@@ -1434,6 +1439,7 @@ namespace ACE.Server.Managers
                 {
                     if (double.IsNaN(f.KillTime))
                         f.KillTime = f.T;
+                    f.Over |= classPassive;   // the class bench only times the kill
                     left = 1;
                 }
                 f.M.Health.Current = (uint)left;
@@ -1778,6 +1784,7 @@ namespace ACE.Server.Managers
             {
                 var old = launcher.ItemSpellcraft;
                 sp.IsWeaponSpell = true;
+                sp.AcxBenchPlayerCast = true;   // still the player's own cast (acx_spell_damage_mod)
                 launcher.ItemSpellcraft = 1000000;
                 try { damage = sp.CalculateDamage(caster, target, ref crit, ref critDefended, ref overpower); }
                 finally { launcher.ItemSpellcraft = old; }
@@ -1791,6 +1798,7 @@ namespace ACE.Server.Managers
             }
             if (damage == null)
                 return 0;
+            damage *= SpellRatingMod(caster, target, crit);
             if (spell.MetaSpellType == SpellType.EnchantmentProjectile)
             {
                 target.EnchantmentManager.Add(spell, caster, launcher);
@@ -2164,6 +2172,11 @@ namespace ACE.Server.Managers
             }
 
             // magic
+            if (classRotation != null)
+            {
+                CastRotation(f, side);
+                return;
+            }
             var manaCost = p.CalculateManaUsage(p, f.Gear.Bolt, f.M);
             if (p.Mana.Current < manaCost)
             {
@@ -2232,6 +2245,8 @@ namespace ACE.Server.Managers
             if (m == null)
                 return null;
             var f = new Fight { Heal = heal, Max = maxSeconds, HealAt = healAt, P = p, M = m, Build = b, Gear = loadout };
+            if (classPassive)
+                ClassTarget(p, m);
             if (petWcid != 0)
                 f.Pet = MakePet(petWcid);
 
@@ -2260,7 +2275,8 @@ namespace ACE.Server.Managers
 
             var monsterAi = new MobAi { C = m, Target = p };
             f.At(0, () => Act(f, null));
-            f.At(0, () => MobDecide(f, monsterAi, 0));
+            if (!classPassive)
+                f.At(0, () => MobDecide(f, monsterAi, 0));
             if (f.Pet != null)
             {
                 var petAi = new MobAi { C = f.Pet, Target = m };

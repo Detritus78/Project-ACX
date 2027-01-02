@@ -51,10 +51,11 @@ namespace ACE.Server.Managers
             return false;
         }
 
-        // the rending imbues: Red Garnet, Aquamarine, Emerald, Jet, White Sapphire, Black Garnet, Imperial Topaz, and Tiger Eye on a caster
+        // the rending imbues: Red Garnet, Aquamarine, Emerald, Jet, White Sapphire, Black Garnet, Imperial Topaz, Tiger Eye on a
+        // caster, and Onyx on a nether weapon
         private static readonly System.Collections.Generic.HashSet<uint> AcxRendingImbues = new System.Collections.Generic.HashSet<uint>()
         {
-            0x3800003E, 0x3800003C, 0x3800003A, 0x3800003D, 0x3800003B, 0x3800003F, 0x38000040, AcxDataIdBase + (uint)AcxTinker.ElementalRend,
+            0x3800003E, 0x3800003C, 0x3800003A, 0x3800003D, 0x3800003B, 0x3800003F, 0x38000040, AcxDataIdBase + (uint)AcxTinker.ElementalRend, AcxDataIdBase + (uint)AcxTinker.NetherRend,
         };
 
         // Critical Strike (Black Opal), Crippling Blow (Fire Opal), Armor Rending (Sunstone)
@@ -76,6 +77,7 @@ namespace ACE.Server.Managers
                 0x38000040 => Cleave(DamageType.Slash),      // Imperial Topaz: slash rending
                 AcxDataIdBase + (uint)AcxTinker.ElementalRend =>   // Tiger Eye: all four elemental rends on a caster
                     cleave == DamageType.Fire || cleave == DamageType.Cold || cleave == DamageType.Acid || cleave == DamageType.Electric ? "elemental cleaving" : null,
+                AcxDataIdBase + (uint)AcxTinker.NetherRend => Cleave(DamageType.Nether),   // Onyx: nether rending
                 0x38000023 => target.CriticalFrequency != null ? "Biting Strike" : null,                                  // Black Opal: Critical Strike
                 0x38000024 => target.GetProperty(PropertyFloat.CriticalMultiplier) != null ? "Crushing Blow" : null,      // Fire Opal: Crippling Blow
                 0x38000025 => target.IgnoreArmor != null ? "Armor Cleaving" : null,                                       // Sunstone: Armor Rending
