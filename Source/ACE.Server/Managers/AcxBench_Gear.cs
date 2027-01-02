@@ -158,6 +158,16 @@ namespace ACE.Server.Managers
         /// </summary>
         private static void ImbueReal(WorldObject weapon, ImbuedEffectType imbue)
         {
+            // the class bench's choice for a weapon in place of its rend (AcxBench_Classes)
+            if (imbue == ImbuedEffectType.Undef && classWeaponImbue != ImbuedEffectType.Undef)
+                imbue = classWeaponImbue;
+            if (imbue == ImbuedEffectType.NetherRending)
+            {
+                // Onyx's recipe is code, not a script (RecipeManager_Acx.TryAcxMutate): an imbue's script for the tinker count, then the flag
+                MutationCache.GetMutation(ImbueMutations[ImbuedEffectType.CriticalStrike]).TryMutate(weapon);
+                weapon.ImbuedEffect = ImbuedEffectType.NetherRending;
+                return;
+            }
             MutationCache.GetMutation(ImbueMutations[imbue == ImbuedEffectType.Undef ? RendImbue(weapon) : imbue]).TryMutate(weapon);
         }
 
@@ -1031,7 +1041,14 @@ namespace ACE.Server.Managers
         private static List<uint> TinkLauncherReal(WorldObject launcher, WorldObject ammo)
         {
             var planned = DamageTransfers(launcher, new List<uint>(), launcher.MaxExtraSpellsCount);
-            MutationCache.GetMutation(ImbueMutations[WorldObject.GetRendDamageType(MissileDamageType(launcher, ammo))]).TryMutate(launcher);
+            if (classWeaponImbue == ImbuedEffectType.NetherRending)
+            {
+                // the class bench's nether launcher (AcxBench_Classes), as ImbueReal
+                MutationCache.GetMutation(ImbueMutations[ImbuedEffectType.CriticalStrike]).TryMutate(launcher);
+                launcher.ImbuedEffect = ImbuedEffectType.NetherRending;
+            }
+            else
+                MutationCache.GetMutation(ImbueMutations[classWeaponImbue != ImbuedEffectType.Undef ? classWeaponImbue : WorldObject.GetRendDamageType(MissileDamageType(launcher, ammo))]).TryMutate(launcher);
             for (var i = Math.Max(0, MaxTinks - launcher.NumTimesTinkered); i > 0; i--)
                 MutationCache.GetMutation(MahoganyMutation).TryMutate(launcher);
             return TransferReal(launcher, planned);

@@ -26,7 +26,8 @@ namespace ACE.Server.Managers
             ArcaneLore5, ArcaneLore10,              // lower the Arcane Lore requirement (10 also doubles the mana cost)
             ElementalRend,                          // fire, cold, acid and lightning rending on a caster (an imbue)
             MissileDefense, MagicDefense,           // +1% to a melee weapon's missile / magic defense bonus
-            Potency                                 // +4% to an Alchemist's bomb's Potency (its damage multiplier), as Mahogany on a bow
+            Potency,                                // +4% to an Alchemist's bomb's Potency (its damage multiplier), as Mahogany on a bow
+            NetherRend                              // nether rending on a weapon that deals nether damage (an imbue)
         }
 
         /// <summary>
@@ -38,9 +39,12 @@ namespace ACE.Server.Managers
             { MaterialType.WhiteQuartz,  (AcxTinker.Cold,           9302, 9314) },
             { MaterialType.GreenJade,    (AcxTinker.Acid,           9303, 9315) },
             { MaterialType.Amethyst,     (AcxTinker.Lightning,      9304, 9316) },
-            // Onyx, Tourmaline and White Jade (pierce, slash, bludgeon) are unused again since 2026-12-22 (JJ: "Remove all
+            // Onyx, Tourmaline and White Jade (pierce, slash, bludgeon) lost that job on 2026-12-22 (JJ: "Remove all
             // three"): a slash/pierce weapon made one physical type swung at full power as pierce, or a blade did bludgeon,
             // +18% to +96% against Olthoi (/acxsurvival dtype=). AcxTinker keeps their numbers for the data ids.
+            // Tourmaline and White Jade are still unused. Onyx (JJ 2027-01-02): Nether Rending, the rend nether weapons lacked
+            // (acx/Content/salvage/70-onyx-nether-rending.sql)
+            { MaterialType.Onyx,         (AcxTinker.NetherRend,     9318, 0) },
             { MaterialType.Turquoise,    (AcxTinker.ArcaneLore5,    9308, 0) },
             { MaterialType.Serpentine,   (AcxTinker.ArcaneLore10,   9309, 0) },
             { MaterialType.TigerEye,     (AcxTinker.ElementalRend,  9310, 0) },
@@ -103,6 +107,12 @@ namespace ACE.Server.Managers
                     recipeId = AcxBombWcids.IsDamageBomb(target.WeenieClassId) ? entry.Recipe : 0;
                     break;
 
+                case AcxTinker.NetherRend:
+                    // melee, launchers and thrown weapons, never a caster (void bolts are tuned without a rend); the recipe
+                    // refuses a weapon that doesn't deal nether damage, and a bomb takes no imbue (AcxImbuePairBlocks)
+                    recipeId = target.ItemType == ItemType.MeleeWeapon || target.ItemType == ItemType.MissileWeapon ? entry.Recipe : 0;
+                    break;
+
                 default:
                     recipeId = entry.Recipe;   // Arcane Lore: any looted item; the recipe requires a lore requirement
                     break;
@@ -113,7 +123,7 @@ namespace ACE.Server.Managers
 
         private static bool IsAcxMutation(uint dataId)
         {
-            return dataId > AcxDataIdBase && dataId <= AcxDataIdBase + (uint)AcxTinker.Potency;
+            return dataId > AcxDataIdBase && dataId <= AcxDataIdBase + (uint)AcxTinker.NetherRend;
         }
 
         private static bool TryAcxMutate(uint dataId, WorldObject target)
@@ -152,6 +162,10 @@ namespace ACE.Server.Managers
 
                 case AcxTinker.Potency:
                     target.DamageMod = (target.DamageMod ?? 1.0) + 0.04;   // Mahogany's step (recipe 3855)
+                    break;
+
+                case AcxTinker.NetherRend:
+                    target.ImbuedEffect = ImbuedEffectType.NetherRending;
                     break;
 
                 default:

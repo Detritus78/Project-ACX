@@ -1381,6 +1381,15 @@ namespace ACE.Server.WorldObjects.Managers
                         resistanceMod = (float)PropertyManager.GetDouble("void_pvp_modifier").Item;
                 }
 
+                // Project ACX: on a monster, nether ticks take a share of its weakest element (Creature.AcxNetherDotMod), and a
+                // player's are raised with their spells (acx_spell_damage_mod)
+                if (targetPlayer == null && damageType == DamageType.Nether)
+                {
+                    resistanceMod *= (float)creature.AcxNetherDotMod();
+                    if (sourcePlayer != null)
+                        resistanceMod *= (float)PropertyManager.GetDouble("acx_spell_damage_mod").Item;
+                }
+
                 // with the halvening, this actually seems like the fairest balance currently..
                 var useNetherDotDamageRating = targetPlayer != null;
 

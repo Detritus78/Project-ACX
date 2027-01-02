@@ -1,7 +1,9 @@
 -- Project ACX: salvage that retail left without a use (or used for heritage requirements, which are gone) gets a job.
 --   Yellow Garnet / White Quartz / Green Jade / Amethyst: a weapon's or caster's element becomes fire / cold / acid / lightning
---   Onyx / Tourmaline / White Jade: no use (recipes 9305-9307 are deleted below and not made; the bags read "This item has
+--   Tourmaline / White Jade: no use (recipes 9305-9307 are deleted below and not made; the bags read "This item has
 --   no apparent use.", like Satin)
+--   Onyx: imbues a weapon that deals nether damage with Nether Rending (since 2027-01-02; its recipe 9318 is made in
+--   70-onyx-nether-rending.sql, its bag is set up here)
 --   Turquoise: Arcane Lore requirement -5;  Serpentine: Arcane Lore requirement -10, and the item's mana cost doubles
 --   Tiger Eye: imbues a caster with Elemental Rending (fire, cold, acid and lightning rending; no nether)
 --   Teak / Ebony: a melee weapon's missile / magic defense bonus +1%
@@ -105,7 +107,7 @@ INSERT INTO acx_remap_targets VALUES
     (46, 0x8101, 'Apply this material to a treasure-generated weapon or magic-casting implement to change its damage type to cold. Resistance cleaving on the item changes to cold as well.'),
     (24, 0x8101, 'Apply this material to a treasure-generated weapon or magic-casting implement to change its damage type to acid. Resistance cleaving on the item changes to acid as well.'),
     (12, 0x8101, 'Apply this material to a treasure-generated weapon or magic-casting implement to change its damage type to lightning. Resistance cleaving on the item changes to lightning as well.'),
-    (32, 0x0101, 'Apply this material to a treasure-generated weapon to change its damage type to piercing. Resistance cleaving on the weapon changes to piercing as well.'),
+    (32, 0x0101, 'Apply this material to a treasure-generated weapon that deals nether damage to imbue it with Nether Rending. Nether Rending gives the weapon the ability to make its opponent vulnerable to nether attacks. The amount of vulnerability depends on the attack skill of the wielder.'),
     (43, 0x0101, 'Apply this material to a treasure-generated weapon to change its damage type to slashing. Resistance cleaving on the weapon changes to slashing as well.'),
     (45, 0x0101, 'Apply this material to a treasure-generated weapon to change its damage type to bludgeoning. Resistance cleaving on the weapon changes to bludgeoning as well.'),
     (44, 0x810F, 'Apply this material to a treasure-generated item to lower its Arcane Lore requirement by 5.'),
@@ -135,13 +137,14 @@ INSERT INTO weenie_properties_string (object_Id, type, value)
 SELECT wcid, 14, description FROM acx_remap_bags
 ON DUPLICATE KEY UPDATE value = VALUES(value);
 
--- Onyx (32), Tourmaline (43) and White Jade (45) bags have no use: retail's unused state, as Satin's (no TargetType, not
+-- Tourmaline (43) and White Jade (45) bags have no use: retail's unused state, as Satin's (no TargetType, not
 -- usable, "This item has no apparent use."). Bags already in the world: acx/shard-migrations/2026-12-22-unused-salvage-bags.sql
+-- (Onyx was unused with them until 2027-01-02: acx/shard-migrations/2027-01-02-onyx-bags-usable.sql)
 DROP TEMPORARY TABLE IF EXISTS acx_unused_bags;
 CREATE TEMPORARY TABLE acx_unused_bags AS
 SELECT m.object_Id AS wcid FROM weenie_properties_int m
 JOIN weenie_properties_int it ON it.object_Id = m.object_Id AND it.type = 1 AND it.value = 0x40000000   -- TinkeringMaterial
-WHERE m.type = 131 AND m.value IN (32, 43, 45);
+WHERE m.type = 131 AND m.value IN (43, 45);
 DELETE FROM weenie_properties_int WHERE type = 94 AND object_Id IN (SELECT wcid FROM acx_unused_bags);
 INSERT INTO weenie_properties_int (object_Id, type, value) SELECT wcid, 16, 1 FROM acx_unused_bags
 ON DUPLICATE KEY UPDATE value = VALUES(value);

@@ -32,6 +32,12 @@ namespace ACE.Server.WorldObjects
         public bool IsWeaponSpell { get; set; }
 
         /// <summary>
+        /// Project ACX: a player's own cast in the bench, which flags it IsWeaponSpell only to make the resist roll itself
+        /// (AcxBench_Survival.SpellHit)
+        /// </summary>
+        public bool AcxBenchPlayerCast;
+
+        /// <summary>
         /// If a spell projectile is from a proc source,
         /// make sure there is no attempt to re-proc again when the spell projectile hits
         /// </summary>
@@ -565,6 +571,10 @@ namespace ACE.Server.WorldObjects
                 finalDamage = baseDamage + critDamageBonus + skillBonus;
 
                 finalDamage *= elementalDamageMod * slayerMod * resistanceMod * absorbMod;
+
+                // Project ACX: the war and void spells a player casts at monsters, not a weapon's own spells (JJ 2027-01-01: "Mage should do more")
+                if (sourcePlayer != null && targetPlayer == null && !FromProc && (!IsWeaponSpell || AcxBenchPlayerCast))
+                    finalDamage *= (float)PropertyManager.GetDouble("acx_spell_damage_mod").Item;
             }
 
             if (target.AcxEliteWardBlocks(CombatType.Magic))   // Project ACX: a Warded elite's ward

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using ACE.DatLoader;
 using ACE.DatLoader.FileTypes;
@@ -9,22 +10,51 @@ namespace ACE.Server.WorldObjects
 {
     /// <summary>
     /// Project ACX: nether is an endgame damage type.
-    /// Monsters without a retail nether resistance take acx_nether_resist_default (0.86, about what a war mage gets by always
-    /// picking the best element); Rynthid and Obsidian Plains monsters take acx_nether_resist_endgame (1.25).
-    /// Retail's deliberate values (anything other than the placeholder 1.0) are kept.
+    /// A monster with a retail nether resistance (anything other than the placeholder 1.0) keeps it. For the others nether
+    /// counts as a share of what the monster's weakest element takes, so it follows the best elemental pick from monster to
+    /// monster (JJ 2027-01-01/02, after the class bench at his hunting spots, /acxclasses): acx_nether_spell_share for void
+    /// spells (1.2: about level with a war mage's rended wand), acx_nether_weapon_share for nether weapons (0.86: one
+    /// weapon for everything, a little behind the right rended elemental one). Rynthid and Obsidian Plains monsters take
+    /// acx_nether_resist_endgame (1.25) on top. Nether damage over time, and the debuff it gives, take acx_nether_dot_share
+    /// (0.5) of the weakest element.
+    /// A share set to 0 gives the flat numbers ACX had before: acx_nether_resist_default (0.86), or
+    /// acx_nether_resist_endgame alone for Rynthid and Obsidian Plains monsters.
     /// </summary>
     partial class Creature
     {
-        public double GetAcxBaseNetherResist()
+        /// <param name="spell">the hit is a spell projectile's (a void bolt), not a weapon's</param>
+        public double GetAcxBaseNetherResist(bool spell = false)
         {
-            if (this is Player || (ResistNether.HasValue && Math.Abs(ResistNether.Value - 1.0) > 0.001))
+            if (this is Player)
                 return ResistNether ?? 1.0;
 
-            if (IsAcxNetherEndgame())
-                return PropertyManager.GetDouble("acx_nether_resist_endgame").Item;
+            if (ResistNether.HasValue && Math.Abs(ResistNether.Value - 1.0) > 0.001)
+                return ResistNether.Value;
 
-            return PropertyManager.GetDouble("acx_nether_resist_default").Item;
+            var endgame = IsAcxNetherEndgame();
+            var share = PropertyManager.GetDouble(spell ? "acx_nether_spell_share" : "acx_nether_weapon_share").Item;
+            if (share > 0)
+                return share * AcxWeakestResist() * (endgame ? PropertyManager.GetDouble("acx_nether_resist_endgame").Item : 1.0);
+
+            return PropertyManager.GetDouble(endgame ? "acx_nether_resist_endgame" : "acx_nether_resist_default").Item;
         }
+
+        /// <summary>
+        /// Nether damage over time on a monster, and the debuff it gives against direct hits (Creature.GetDamageResistRating):
+        /// acx_nether_dot_share of what the monster's weakest element takes. Retail never resists it (0).
+        /// </summary>
+        public double AcxNetherDotMod()
+        {
+            if (this is Player)
+                return 1.0;
+
+            var share = PropertyManager.GetDouble("acx_nether_dot_share").Item;
+            return share > 0 ? share * AcxWeakestResist() : 1.0;
+        }
+
+        /// <summary>The damage multiplier of the element the monster resists least</summary>
+        public double AcxWeakestResist() =>
+            new[] { ResistSlash ?? 1.0, ResistPierce ?? 1.0, ResistBludgeon ?? 1.0, ResistFire ?? 1.0, ResistCold ?? 1.0, ResistAcid ?? 1.0, ResistElectric ?? 1.0 }.Max();
 
         private bool IsAcxNetherEndgame()
         {

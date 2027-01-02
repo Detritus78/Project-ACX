@@ -128,6 +128,33 @@ namespace ACE.Server.Command.Handlers
             CommandHandlerHelper.WriteOutputInfo(session, $"XP tables written to {file} ({rows} rows).");
         }
 
+        /// <summary>/acxclasses: how fast each class kills, war and void with them (AcxBench_Classes.cs)</summary>
+        [CommandHandler("acxclasses", AccessLevel.Admin, CommandHandlerFlag.None, 0,
+            "Class damage bench: realistic characters of every weapon class, War and Void kill the level's most common monsters.",
+            "[levels=120,200,275] [fights=8] [mobs=24] [only=heavy,war,void] [gear=full] [veteran=1] [targets=<wcid,...>] [debuffed=0] [war=1.2] [void=1.4]")]
+        public static void HandleAcxClasses(Session session, params string[] parameters)
+        {
+            var o = new AcxBench.ClassOptions();
+            foreach (var p in parameters.Where(p => p.Contains('=')))
+            {
+                var kv = p.Split('=', 2);
+                switch (kv[0].ToLowerInvariant())
+                {
+                    case "levels": o.Levels = kv[1].Split(',').Select(v => int.TryParse(v, out var l) ? Math.Clamp(l, 20, 275) : 0).Where(l => l > 0).ToList(); break;
+                    case "fights": if (int.TryParse(kv[1], out var fights)) o.Fights = Math.Clamp(fights, 1, 200); break;
+                    case "mobs": if (int.TryParse(kv[1], out var mobs)) o.Mobs = Math.Clamp(mobs, 0, 200); break;
+                    case "only": o.Only = kv[1].ToLowerInvariant().Split(',').ToList(); break;
+                    case "gear": o.Gear = kv[1].Equals("full", StringComparison.OrdinalIgnoreCase) ? 3 : 0; break;
+                    case "veteran": o.Veteran = kv[1] != "0"; break;
+                    case "targets": o.Targets = kv[1].Split(',').Select(v => uint.TryParse(v, out var w) ? w : 0).Where(w => w != 0).ToList(); break;
+                    case "debuffed": o.Debuffed = kv[1] != "0"; break;
+                    case "war": if (double.TryParse(kv[1], System.Globalization.CultureInfo.InvariantCulture, out var war)) o.War = war; break;
+                    case "void": if (double.TryParse(kv[1], System.Globalization.CultureInfo.InvariantCulture, out var voidMod)) o.Void = voidMod; break;
+                }
+            }
+            CommandHandlerHelper.WriteOutputInfo(session, AcxBench.StartClasses(o, text => CommandHandlerHelper.WriteOutputInfo(session, text)));
+        }
+
         [CommandHandler("acxsurvival", AccessLevel.Admin, CommandHandlerFlag.None, 0,
             "End-game survival bench: realistic characters (XP spent per build) in median tinked loot, fully buffed, fight the top spawning monsters toe to toe through the server's combat code, without and with healing kits. Writes CSVs to Logs/acxbench.",
             "[levels=200,240,275] [builds=melee,meleeshield,archer,mage] [fights=20] [max=600 (seconds)] [healat=0.55] [mobs=<wcid,wcid,...> (replaces the default list)] [elites=0] [pets=0] [lum=<0-100> (luminance auras in percent; default by level)] [profiles=fresh,veteran] [gear=base|sets|aetheria|full] [set=Soldiers|Defenders|Archers|Adepts|Hearty|Wise|...] [aeth=defense|offense] [trinket=scarab|diamond|gromnie|ruby|amber|sapphire] | dummy items=0x...,0x... [levels=275] [builds=melee] [seconds=60] [transfers=1] [runs=10] [variants=0] [profile=veteran]")]

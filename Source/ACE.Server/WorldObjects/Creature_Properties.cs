@@ -201,7 +201,7 @@ namespace ACE.Server.WorldObjects
                 case ResistanceType.Electric:
                     return (ResistElectric ?? 1.0) * GetResistanceMod(DamageType.Electric, attacker, weapon, weaponResistanceMod);
                 case ResistanceType.Nether:
-                    return GetAcxBaseNetherResist() * GetResistanceMod(DamageType.Nether, attacker, weapon, weaponResistanceMod);    // Project ACX
+                    return GetAcxBaseNetherResist(attacker is SpellProjectile) * GetResistanceMod(DamageType.Nether, attacker, weapon, weaponResistanceMod);    // Project ACX
                 case ResistanceType.HealthBoost:
                     return (ResistHealthBoost ?? 1.0) * GetHealingRatingMod();
                 case ResistanceType.HealthDrain:
